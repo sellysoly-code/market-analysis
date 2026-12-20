@@ -498,7 +498,7 @@ main { padding-bottom: 74px; }
   bottom: 0;
   z-index: 50;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 4px;
   padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
   background: rgba(11,15,20,.94);
@@ -742,40 +742,11 @@ main { padding-bottom: 74px; }
 .bt-grid b.up { color: var(--up); }
 .bt-grid b.down { color: var(--down); }
 
+.oc-live, .tr-live, .bt-live { display: inline-flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--text); }
+.oc-live em, .tr-live em, .bt-live em { font-style: normal; font-size: 10px; color: var(--muted); }
+.oc-live em.live-stale, .tr-live em.live-stale, .bt-live em.live-stale { color: #FFB020; }
+.bt-live { margin-inline-start: auto; }
 
-/* ---------- الفريمات التلاتة ---------- */
-.fr-h { font-size: 12.5px; font-weight: 700; color: #CFE0F0; margin: 14px 4px 8px; }
-.fr-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
-.fr-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-.fr-top b { font-size: 14px; }
-.fr-badge { margin-inline-start: auto; font-size: 10.5px; color: #F5C451; background: rgba(245,196,81,.12); border: 1px solid rgba(245,196,81,.3); border-radius: 999px; padding: 2px 8px; }
-.fr-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
-.fr-grid > div { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.fr-grid span { font-size: 9.5px; color: var(--muted-2); }
-.fr-grid b { font-size: 12px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.fr-grid b.up { color: var(--up); }
-.fr-grid b.down { color: var(--down); }
-.fr-why { font-size: 10.5px; color: var(--muted-2); line-height: 1.6; margin: 7px 0 0; }
-.fr-row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; }
-.fr-row.is-ok { border-color: rgba(22,199,132,.35); }
-.fr-row-top { display: flex; align-items: center; gap: 8px; }
-.fr-row-top b { font-size: 12.5px; }
-.fr-dir { font-size: 10.5px; color: var(--muted); }
-.fr-chips { display: flex; gap: 5px; margin: 5px 0 4px; flex-wrap: wrap; }
-.fr-chip { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 7px; border: 1px solid var(--line); color: var(--muted); }
-.fr-chip.ok { color: #4FE0A6; border-color: rgba(22,199,132,.35); background: rgba(22,199,132,.10); }
-.fr-chip.no { color: #FF8F98; border-color: rgba(240,97,109,.3); background: rgba(240,97,109,.08); }
-.fr-chip.na { color: var(--muted-2); border-style: dashed; }
-.fr-row-why { font-size: 10.5px; color: var(--muted); line-height: 1.6; }
-.fr-step { display: grid; grid-template-columns: 24px 1fr; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; }
-.fr-n { width: 24px; height: 24px; border-radius: 8px; background: rgba(62,166,255,.14); color: #7CC4FF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
-.fr-step b { font-size: 12.5px; display: block; margin-bottom: 3px; }
-.fr-step p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.85; }
-.fr-rules { background: rgba(245,196,81,.06); border: 1px solid rgba(245,196,81,.25); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; }
-.fr-rules b { font-size: 12.5px; color: #F5C451; display: block; margin-bottom: 5px; }
-.fr-rules ol { margin: 0; padding-inline-start: 18px; font-size: 11.5px; color: var(--muted); line-height: 1.85; }
-.fr-src { font-size: 11px; color: #F5C451; line-height: 1.7; margin: 10px 4px 0; }
-main { padding-bottom: 128px; }
 </style>
 </head>
 <body>
@@ -910,42 +881,6 @@ main { padding-bottom: 128px; }
     <p class="an-fine">الحساب: مبلغ الخطر = رأس المال × النسبة. الكمية = مبلغ الخطر ÷ |الدخول − الاستوب|. قيمة الصفقة = الكمية × الدخول. لازم الاستوب يكون تحت الدخول في الشراء وفوق الدخول في البيع، وإلا الحاسبة بترفض. الأرقام من مدخلاتك، مش توصية.</p>
   </section>
 
-
-  <section id="view-frames" class="view" hidden>
-    <div class="panel-head"><h2>الفريمات التلاتة</h2><span class="hint">يومي → ٤ ساعات → ١٥ دقيقة</span></div>
-
-    <div class="fr-step"><div class="fr-n">1</div><div><b>اليومي — حدد نطاق امبارح واستنى الكسر</b>
-      <p>«افتح فريم اليومي، حدد هاي ولو البارحة، وانطر السعر يكسر واحد منهم. لو السعر كسر اللو والشمعة للحين داخل النطاق، معناها تدور على صفقات شراء.»</p></div></div>
-
-    <div class="fr-step"><div class="fr-n">2</div><div><b>٤ ساعات — نفس الشيء على الرينج الأصغر</b>
-      <p>«انزل لفريم الأربع ساعات وسو نفس الشيء، حدد الرينج وانطر تشوف السعر بيكسر الحد الفوقاني ولا التحتاني. الشمعة اللي قبل عطت رفض، يعني تدور على صعود من هالمنطقة.»</p></div></div>
-
-    <div class="fr-step"><div class="fr-n">3</div><div><b>١٥ دقيقة — الأوردر بلوك هو مكان الدخول</b>
-      <p>«انزل لفريم الربع ساعة، بتشوف نفس الرينج، انطر السعر يرتفع شوي وبتلقى أوردر بلوك هني، ومن هالمنطقة ادخل شراء.»</p></div></div>
-
-    <div class="fr-step"><div class="fr-n">◆</div><div><b>الأهداف</b>
-      <p>«هدفك الأول على فريم الربع ساعة، والهدف الأكبر على فريم الأربع ساعات.» — ومثال من الريل: BTC-USD، الستوب ١٨٤$ والسعر مشي ١٢٩٦$ للهدف الأكبر.</p></div></div>
-
-    <div class="fr-rules"><b>قواعدنا في الحالات اللي الريل سايبها</b>
-      <ol>
-        <li>«الكسر» = إغلاق شمعة تحت اللو أو فوق الهاي، مش لمسة.</li>
-        <li>الستوب = تحت لو شمعة الأوردر بلوك بهامش صغير، أو تحت لو الرينج لو الأوردر بلوك مش واضح.</li>
-        <li>الهدف الأول = الحد المقابل للرينج على ١٥ دقيقة؛ الهدف الأكبر = حد رينج ٤ ساعات المقابل.</li>
-        <li>إبطال = إغلاق يرجع جوه الرينج قبل الدخول، أو الاتجاه اليومي و٤ ساعات متعارضين.</li>
-      </ol>
-    </div>
-
-    <p class="an-fine">طريقة الحساب هنا: نطاق اليومي = هاي/لو آخر شمعة يومية مقفولة، ورينج ٤ ساعات = هاي/لو آخر شمعة ٤ ساعات مقفولة، ونطاق ١٥ دقيقة = هاي/لو آخر ٢٠ شمعة ١٥ دقيقة (الهدف الأول). الدخول عند حد الأوردر بلوك، والستوب وراه بهامش صغير، والـR = (الهدف − الدخول) ÷ (الدخول − الستوب).</p>
-
-    <div class="row-actions">
-      <button id="frames-refresh" class="btn primary small" type="button">تحديث الفحص</button>
-    </div>
-    <p id="frames-time" class="hint opps-time"></p>
-    <div id="frames-out" class="opps-list"></div>
-
-    <p class="fr-src">الاستراتيجية من ريل GenieFX Academy — الشرح تعليمي، مش توصية ولا تنفيذ، وإدارة المخاطرة عليك.</p>
-  </section>
-
   <footer>
     <p class="disclaimer">الأسعار من مصادر عامة (Binance للكريبتو، وبيانات مرجعية يومية للعملات). التحليل محسوب آليًا من نفس البيانات — أداة قراءة سوق، مش توصية ولا ضمان ربح. الورق التجريبي (Paper) بيسجل الفرص اللي الموقع طلعها ويتابعها على الأسعار، ونتايجه مش وعد بأداء حقيقي.</p>
   </footer>
@@ -959,7 +894,6 @@ main { padding-bottom: 128px; }
   <button class="nav-btn" data-view="test" type="button"><span>اختبار</span></button>
   <button class="nav-btn" data-view="log" type="button"><span>السجل</span></button>
   <button class="nav-btn" data-view="calc" type="button"><span>الحاسبة</span></button>
-  <button class="nav-btn" data-view="frames" type="button"><span>الفريمات التلاتة</span></button>
 </nav>
 
 <div id="sheet" class="sheet" hidden>
@@ -3104,6 +3038,7 @@ main { padding-bottom: 128px; }
     const tps = it.tps || [];
     const scoreCls = it.score >= 80 ? 'hi' : it.score >= 60 ? 'mid' : 'lo';
     const head = '<div class="oc-top"><b class="oc-sym">' + esc(it.code || it.sym) + '</b><span class="oc-name">' + esc(it.name || '') + '</span>' +
+      '<span class="oc-live"><span data-p="' + esc(it.id) + '">—</span><em data-live-at="' + esc(it.id) + '"></em></span>' +
       (up || it.dir === 'down' ? '<span class="oc-dir ' + (up ? 'up' : 'down') + '">' + (up ? 'شراء ▲' : 'بيع ▼') + '</span>' : '') +
       (it.kind === 'swing' ? '<span class="oc-kind">سوينج 1س/4س</span>' : '') +
       '<div class="score ' + scoreCls + '"><b>' + (it.score || 0) + '</b><span>/100</span></div></div>';
@@ -3675,16 +3610,35 @@ async function loadCryptoPrices() {
   return n > 0;
 }
 
+const priceStamp = {};
 function patchPrices() {
   document.querySelectorAll('[data-p]').forEach((el) => {
-    const v = priceFor(el.getAttribute('data-p'));
-    if (isFinite(v)) el.textContent = fmtPrice(v);
+    const id = el.getAttribute('data-p');
+    const v = priceFor(id);
+    if (isFinite(v) && v > 0) { el.textContent = fmtPrice(v); priceStamp[id] = Date.now(); }
   });
+  updateLiveStamps();
   document.querySelectorAll('[data-c]').forEach((el) => {
     const id = el.getAttribute('data-c');
     const v = changeFor(id);
     el.textContent = isFinite(v) ? fmtPct(v) : '—';
     el.className = 'chg ' + (!isFinite(v) ? 'flat' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat');
+  });
+}
+
+// وقت آخر تحديث قصاد كل أصل + تعليم السعر القديم/المش متاح
+function updateLiveStamps() {
+  document.querySelectorAll('[data-live-at]').forEach((el) => {
+    const id = el.getAttribute('data-live-at');
+    const ts = priceStamp[id];
+    if (!ts) { el.textContent = 'السعر مش متاح'; el.className = 'live-stale'; return; }
+    const age = Date.now() - ts;
+    const d = new Date(ts);
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const ss = String(d.getSeconds()).padStart(2, '0');
+    if (age > 90000) { el.textContent = 'آخر تحديث ' + hh + ':' + mm + ':' + ss + ' — قديم'; el.className = 'live-stale'; }
+    else { el.textContent = 'آخر تحديث ' + hh + ':' + mm + ':' + ss; el.className = 'live-ok'; }
   });
 }
 
@@ -4536,7 +4490,7 @@ async function openAnalyze(id) {
 }
 
 /* ---------- تابات الموقع ---------- */
-const VIEWS = ['market', 'opps', 'scalp', 'swing', 'test', 'log', 'calc', 'frames'];
+const VIEWS = ['market', 'opps', 'scalp', 'swing', 'test', 'log', 'calc'];
 let currentView = 'market';
 
 function setView(v) {
@@ -4554,7 +4508,6 @@ function setView(v) {
   if (v === 'swing') renderSwingTab();
   if (v === 'test') renderTestTab();
   if (v === 'log') renderLog();
-  if (v === 'frames' && window.TradeFrames) { window.TradeFrames.render(); window.TradeFrames.scan(false); }
   window.scrollTo(0, 0);
 }
 
@@ -4595,7 +4548,9 @@ function tradeRowHTML(t) {
   const res = t.status === 'open' ? 'مفتوحة' : t.status === 'win' ? 'ضرب الهدف' : 'ضرب الاستوب';
   const cls = t.status === 'open' ? '' : t.status === 'win' ? 'up' : 'down';
   return '<div class="trade-row">' +
-    '<div class="tr-top"><b>' + esc(t.name || t.sym) + '</b><span class="tr-dir ' + (t.dir === 'up' ? 'up' : 'down') + '">' + (t.dir === 'up' ? 'شراء' : 'بيع') + '</span>' +
+    '<div class="tr-top"><b>' + esc(t.name || t.sym) + '</b>' +
+    '<span class="tr-live"><span data-p="' + esc(t.assetId || t.sym) + '">—</span><em data-live-at="' + esc(t.assetId || t.sym) + '"></em></span>' +
+    '<span class="tr-dir ' + (t.dir === 'up' ? 'up' : 'down') + '">' + (t.dir === 'up' ? 'شراء' : 'بيع') + '</span>' +
     (t.score ? '<span class="tr-score">جودة ' + t.score + '</span>' : '') + '</div>' +
     '<div class="tr-mid" dir="ltr">دخول ' + fmtPrice(t.entry) + ' · استوب ' + fmtPrice(t.stop) + ' · هدف ' + fmtPrice(t.target) + '</div>' +
     '<div class="tr-bot"><span>' + fmtShort(t.at) + '</span><span class="' + cls + '">' + res + (t.r != null ? ' · R ' + (t.r > 0 ? '+' : '') + t.r : '') + (t.pnl != null ? ' · ' + (t.pnl > 0 ? '+' : '') + fmtNum(t.pnl, 2) + ' $' : '') + '</span>' +
@@ -4689,11 +4644,15 @@ function btRowHTML(name, st, days, meta) {
     (m.has1 ? 'الدقيقة: متاح (' + (m.n1 || 0) + ' شمعة أخيرة — للعرض بس، مش داخل الحساب)' : 'الدقيقة مش متاح') +
     '</div>';
   if (!st || !st.n) {
-    return '<div class="bt-row"><b>' + esc(name) + '</b><span class="bt-empty">مفيش صفقات مطابقة للقواعد في الفترة دي</span>' + tfLine + '</div>';
+    return '<div class="bt-row"><b>' + esc(name) + '</b>' +
+      '<span class="bt-live"><span data-p="' + esc((m && m.id) || '') + '">—</span><em data-live-at="' + esc((m && m.id) || '') + '"></em></span>' +
+      '<span class="bt-empty">مفيش صفقات مطابقة للقواعد في الفترة دي</span>' + tfLine + '</div>';
   }
   const wr = st.winRate == null ? '—' : st.winRate.toFixed(0) + '%';
   return '<div class="bt-row">' +
-    '<div class="bt-top"><b>' + esc(name) + '</b><span class="bt-sample">' + st.n + ' صفقة · ' + days + ' يوم</span></div>' +
+    '<div class="bt-top"><b>' + esc(name) + '</b>' +
+      '<span class="bt-live"><span data-p="' + esc((m && m.id) || '') + '">—</span><em data-live-at="' + esc((m && m.id) || '') + '"></em></span>' +
+      '<span class="bt-sample">' + st.n + ' صفقة · ' + days + ' يوم</span></div>' +
     '<div class="bt-grid">' +
       '<div><span>نسبة النجاح</span><b>' + wr + '</b></div>' +
       '<div><span>كسبت</span><b class="up">' + st.wins + '</b></div>' +
@@ -4750,7 +4709,7 @@ async function runBacktest() {
         if (!bars || bars.length < 2) return 0;
         return (bars[bars.length - 1].t - bars[0].t) / 86400000;
       };
-      rows.push(btRowHTML(asset.name, st, days, { has5: c5.length > 0, has1: c1.length > 0, n5: c5.length, n1: c1.length, cov5: cov(c5), cov1: cov(c1) }));
+      rows.push(btRowHTML(asset.name, st, days, { id: asset.id, has5: c5.length > 0, has1: c1.length > 0, n5: c5.length, n1: c1.length, cov5: cov(c5), cov1: cov(c1) }));
     } catch (e) {
       rows.push('<div class="bt-row"><b>' + esc(asset.name) + '</b><span class="bt-empty">الشمعات مش متاحة دلوقتي — مش هخترع نتايج</span></div>');
     }
@@ -5142,7 +5101,7 @@ const freshBtn = document.getElementById('fresh');
 if (freshBtn) {
   freshBtn.addEventListener('click', () => {
     try {
-      ['islam-opps-cache-v1', 'islam-opps-cache-v2', 'islam-opps-cache-v3', 'islam-opps-cache-v4', 'islam-opps-cache-v5', 'islam-opps-cache-v6', 'islam-opps-cache-v7', 'islam-opps-cache-v8', 'islam-frames-cache-v1'].forEach((k) => localStorage.removeItem(k));
+      ['islam-opps-cache-v1', 'islam-opps-cache-v2', 'islam-opps-cache-v3', 'islam-opps-cache-v4', 'islam-opps-cache-v5', 'islam-opps-cache-v6', 'islam-opps-cache-v7', 'islam-opps-cache-v8'].forEach((k) => localStorage.removeItem(k));
     } catch (e) { /* ignore */ }
     const u = new URL(location.href);
     u.searchParams.set('fresh', Date.now().toString(36));
@@ -5150,422 +5109,6 @@ if (freshBtn) {
   });
 }
 
-</script>
-
-<script>
-/* frames_core.js — استراتيجية الفريمات التلاتة (يومي → 4 ساعات → 15 دقيقة)
-   منطق خالص: بياخد شموع حقيقية ويرجّع حالة كل فريم + الصفقة لو الشروط كاملة.
-   مفيش أي رقم ثابت أو مخترع — كل حاجة محسوبة من الشموع. */
-
-(function (root) {
-  'use strict';
-
-  function atrOf(candles, period) {
-    period = period || 14;
-    if (!candles || candles.length < period + 1) return NaN;
-    const trs = [];
-    for (let i = 1; i < candles.length; i++) {
-      const c = candles[i], p = candles[i - 1];
-      trs.push(Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c)));
-    }
-    let a = trs.slice(0, period).reduce((x, y) => x + y, 0) / period;
-    for (let i = period; i < trs.length; i++) a = (a * (period - 1) + trs[i]) / period;
-    return a;
-  }
-
-  function pivotsOf(candles, L, R) {
-    const out = [];
-    for (let i = L; i < candles.length - R; i++) {
-      let isH = true, isL = true;
-      for (let j = i - L; j <= i + R; j++) {
-        if (j === i) continue;
-        if (candles[j].h >= candles[i].h) isH = false;
-        if (candles[j].l <= candles[i].l) isL = false;
-      }
-      if (isH) out.push({ i: i, type: 'H', price: candles[i].h, t: candles[i].t });
-      if (isL) out.push({ i: i, type: 'L', price: candles[i].l, t: candles[i].t });
-    }
-    return out;
-  }
-
-  // كسر الهيكل: قمة/قاع رئيسي اتكسر بقفلة
-  function structureOf(candles, majors, R) {
-    const ms = majors.slice().sort((a, b) => a.i - b.i);
-    let lastH = null, lastL = null, dir = 0, pi = 0;
-    const events = [];
-    for (let i = 0; i < candles.length; i++) {
-      while (pi < ms.length && ms[pi].i + R <= i) {
-        const p = ms[pi];
-        if (p.type === 'H') lastH = p; else lastL = p;
-        pi++;
-      }
-      const c = candles[i];
-      if (lastH && c.c > lastH.price) {
-        events.push({ i: i, kind: dir === 1 ? 'BOS' : 'CHoCH', dir: 1, level: lastH.price, t: c.t });
-        dir = 1; lastH = null;
-      } else if (lastL && c.c < lastL.price) {
-        events.push({ i: i, kind: dir === -1 ? 'BOS' : 'CHoCH', dir: -1, level: lastL.price, t: c.t });
-        dir = -1; lastL = null;
-      }
-    }
-    return { events: events, dir: dir };
-  }
-
-  // أوردر بلوك: آخر شمعة عكسية قبل الحركة اللي كسرت الهيكل
-  function orderBlocksOf(candles, events) {
-    const obs = [];
-    events.slice(-8).forEach((ev) => {
-      let found = null;
-      for (let j = ev.i - 1; j >= Math.max(0, ev.i - 20); j--) {
-        const c = candles[j];
-        const bear = c.c < c.o;
-        if ((ev.dir === 1 && bear) || (ev.dir === -1 && !bear)) { found = { c: c, j: j }; break; }
-      }
-      if (!found) return;
-      const c = found.c;
-      const top = Math.max(c.o, c.c, c.h);
-      const bottom = Math.min(c.o, c.c, c.l);
-      let touched = false, broken = false;
-      for (let k = ev.i; k < candles.length; k++) {
-        if (candles[k].l <= top && candles[k].h >= bottom) touched = true;
-        if (ev.dir === 1 && candles[k].c < bottom) { broken = true; break; }
-        if (ev.dir === -1 && candles[k].c > top) { broken = true; break; }
-      }
-      obs.push({
-        type: ev.dir === 1 ? 'bull' : 'bear',
-        top: top, bottom: bottom, mid: (top + bottom) / 2,
-        i: found.j, t: c.t, event: ev.kind, touched: touched, broken: broken
-      });
-    });
-    return obs;
-  }
-
-  function hiLo(candles, from, to) {
-    let hi = -Infinity, lo = Infinity;
-    for (let i = from; i < to; i++) {
-      if (candles[i].h > hi) hi = candles[i].h;
-      if (candles[i].l < lo) lo = candles[i].l;
-    }
-    return { hi: hi, lo: lo };
-  }
-
-  /* الفحص الكامل لأصل واحد.
-     inp = { d1: شموع اليومي, h4: شموع 4 ساعات, m15: شموع 15 دقيقة } (null لو الفريم مش متاح) */
-  function analyze(inp) {
-    const d1 = inp && inp.d1, h4 = inp && inp.h4, m15 = inp && inp.m15;
-    const res = {
-      ok: false,
-      dir: null,               // up = شراء، down = بيع
-      frames: { d1: 'na', h4: 'na', m15: 'na' },
-      missing: [],
-      daily: null, h4r: null, m15r: null,
-      entry: null, stop: null, tp1: null, tp2: null, r1: null, r2: null,
-      ob: null, stopWhy: '', entryWhy: ''
-    };
-
-    const d1ok = Array.isArray(d1) && d1.length >= 6;
-    const h4ok = Array.isArray(h4) && h4.length >= 6;
-    const m15ok = Array.isArray(m15) && m15.length >= 25;
-    if (!d1ok) res.missing.push('الفريم اليومي مش متاح');
-    if (!h4ok) res.missing.push('فريم ٤ ساعات مش متاح');
-    if (!m15ok) res.missing.push('فريم ١٥ دقيقة مش متاح');
-    if (!d1ok || !h4ok || !m15ok) return res;
-
-    res.frames.d1 = 'no'; res.frames.h4 = 'no'; res.frames.m15 = 'no';
-
-    const price = m15[m15.length - 1].c;
-    const atr15 = atrOf(m15, 14);
-
-    /* ---------- 1) اليومي: نطاق امبارح، والكسر بقفلة ---------- */
-    const dClosed = d1.slice(0, -1);                 // من غير شمعة اليوم اللي لسه مفتوحة
-    const y = dClosed[dClosed.length - 1];           // امبارح
-    const dH = y.h, dL = y.l;
-    res.daily = { high: dH, low: dL, t: y.t };
-    let dayState = 'inside';
-    if (price < dL) dayState = 'below';              // كسر اللو (بالسعر/القفلة الحالية، مش فتيل)
-    else if (price > dH) dayState = 'above';         // كسر الهاي
-    if (dayState !== 'inside') res.frames.d1 = 'ok';
-
-    /* ---------- 2) 4 ساعات: نطاق آخر شمعة مقفولة ---------- */
-    const h4Closed = h4.slice(0, -1);
-    const q = h4Closed[h4Closed.length - 1];
-    const h4H = q.h, h4L = q.l;
-    res.h4r = { high: h4H, low: h4L, t: q.t };
-
-    const m15Closed = m15.slice(0, -1);
-    const last15 = m15Closed[m15Closed.length - 1];
-    const r15 = hiLo(m15Closed, Math.max(0, m15Closed.length - 20), m15Closed.length);
-    res.m15r = { high: r15.hi, low: r15.lo };
-
-    // الاتجاه المطلوب: كسر اللو = سحب سيولة تحت ⇒ تدور على شراء. كسر الهاي ⇒ بيع.
-    const dir = dayState === 'below' ? 'up' : dayState === 'above' ? 'down' : null;
-    res.dir = dir;
-
-    if (!dir) {
-      res.missing.push('اليومي: السعر لسه جوه نطاق امبارح (' + fmt(dL) + ' – ' + fmt(dH) + ') — مفيش كسر بقفلة');
-      return res;
-    }
-
-    // ٤ ساعات: الكسر لازم يكون بقفلة ١٥ دقيقة والسعر لسه بره الرينج
-    const long = dir === 'up';
-    const boundary = long ? h4L : h4H;
-    const priceBeyond = long ? price < boundary : price > boundary;
-    const closeBeyond = long ? last15.c < boundary : last15.c > boundary;
-    if (priceBeyond && closeBeyond) {
-      res.frames.h4 = 'ok';
-    } else if (!priceBeyond) {
-      res.missing.push('٤ ساعات: السعر رجع جوه رينج آخر شمعة ٤ ساعات (' + fmt(h4L) + ' – ' + fmt(h4H) + ') — الكسر اتلغى');
-      return res;
-    } else {
-      res.missing.push('٤ ساعات: آخر قفلة ١٥ دقيقة لسه جوه الرينج (' + fmt(boundary) + ') — الكسر ما اتأكدش بقفلة');
-      return res;
-    }
-
-    /* ---------- 3) ١٥ دقيقة: أوردر بلوك في اتجاه الصفقة ---------- */
-    const majors = pivotsOf(m15, 5, 5);
-    const st = structureOf(m15, majors, 5);
-    const obs = orderBlocksOf(m15, st.events);
-    const want = long ? 'bull' : 'bear';
-    const cands = obs.filter((o) => o.type === want && !o.broken);
-    const reach = Math.max(atr15 * 8, price * 0.03);
-    let ob = null;
-    if (long) {
-      const below = cands.filter((o) => o.top < price + atr15 * 0.3 && o.bottom > boundary - reach && o.bottom <= price);
-      below.sort((a, b) => b.top - a.top);
-      ob = below[0] || null;
-    } else {
-      const above = cands.filter((o) => o.bottom > price - atr15 * 0.3 && o.top < boundary + reach && o.top >= price);
-      above.sort((a, b) => a.bottom - b.bottom);
-      ob = above[0] || null;
-    }
-
-    const margin = Math.max(atr15 * 0.25, price * 0.0015);
-
-    if (ob) {
-      res.ob = ob;
-      res.frames.m15 = 'ok';
-      res.entry = long ? ob.top : ob.bottom;
-      res.stop = long ? ob.bottom - margin : ob.top + margin;
-      res.stopWhy = long
-        ? 'تحت لو شمعة الأوردر بلوك (' + fmt(ob.bottom) + ') بهامش ' + fmt(margin)
-        : 'فوق هاي شمعة الأوردر بلوك (' + fmt(ob.top) + ') بهامش ' + fmt(margin);
-      const inside = long ? (price <= ob.top && price >= ob.bottom) : (price >= ob.bottom && price <= ob.top);
-      res.entryWhy = 'حد الأوردر بلوك ' + (long ? 'الفوقاني' : 'التحتاني') + ' (' + fmt(res.entry) + ')';
-      res.zone = { top: ob.top, bottom: ob.bottom, inside: inside };
-      res.status = inside ? 'now' : 'wait';
-    } else {
-      // قاعدة ٢: لو الأوردر بلوك مش واضح، الدخول عند الحد المكسور والستوب وراه
-      res.missing.push('١٥ دقيقة: مفيش أوردر بلوك ' + (long ? 'شرائي' : 'بيعي') + ' واضح ' + (long ? 'تحت' : 'فوق') + ' السعر');
-      res.entry = boundary;
-      res.stop = long ? boundary - Math.max(atr15 * 0.6, price * 0.002) : boundary + Math.max(atr15 * 0.6, price * 0.002);
-      res.stopWhy = (long ? 'تحت لو' : 'فوق هاي') + ' رينج ٤ ساعات (' + fmt(boundary) + ') — الأوردر بلوك مش واضح';
-      res.entryWhy = 'الحد المكسور لرينج ٤ ساعات (' + fmt(boundary) + ')';
-      res.status = 'wait';
-    }
-
-    /* ---------- الأهداف: TP1 نطاق ١٥ دقيقة، TP2 رينج ٤ ساعات ---------- */
-    res.tp1 = long ? res.m15r.high : res.m15r.low;
-    res.tp2 = long ? h4H : h4L;
-
-    const risk = Math.abs(res.entry - res.stop);
-    if (!(risk > 0)) {
-      res.missing.push('الستوب والدخول على نفس السعر — مفيش صفقة');
-      return res;
-    }
-    const okTp1 = long ? res.tp1 > res.entry : res.tp1 < res.entry;
-    const okTp2 = long ? res.tp2 > res.entry : res.tp2 < res.entry;
-    if (!okTp1) { res.tp1 = null; res.missing.push('هدف ١٥ دقيقة مش في اتجاه الصفقة'); }
-    if (!okTp2) { res.tp2 = null; res.missing.push('هدف ٤ ساعات مش في اتجاه الصفقة'); }
-    res.r1 = res.tp1 ? Math.abs(res.tp1 - res.entry) / risk : null;
-    res.r2 = res.tp2 ? Math.abs(res.tp2 - res.entry) / risk : null;
-
-    if (res.r2 != null && res.r2 < 1) {
-      res.missing.push('الهدف الأكبر أقرب من الاستوب (R = ' + res.r2.toFixed(2) + ') — مش صفقة تستاهل');
-    }
-
-    res.ok = res.frames.d1 === 'ok' && res.frames.h4 === 'ok' && res.frames.m15 === 'ok' && res.r2 != null && res.r2 >= 1;
-    return res;
-  }
-
-  // تنسيق رقم للعرض جوه الرسائل (الصفحة بتستبدله بـ fmtPrice)
-  function fmt(v) {
-    if (!isFinite(v)) return '—';
-    const a = Math.abs(v);
-    const d = a >= 100 ? 2 : a >= 1 ? 4 : a >= 0.01 ? 5 : a >= 0.0001 ? 6 : 8;
-    return v.toFixed(d);
-  }
-
-  root.TradeFramesCore = { analyze: analyze, atrOf: atrOf };
-})(typeof window !== 'undefined' ? window : globalThis);
-
-</script>
-<script>
-/* frames.js — تاب «الفريمات التلاتة»: شرح الاستراتيجية + الصفقات المكتملة الشروط دلوقتي */
-(function () {
-  'use strict';
-  const CACHE = 'islam-frames-cache-v1';
-  const TTL = 5 * 60 * 1000;
-  const IDS = ['f-xau', 'c-btc', 'f-eurusd', 'f-usdcad', 'f-dxy', 'f-wti'];
-  let busy = false;
-
-  function money(v) {
-    if (!isFinite(v)) return '—';
-    return (typeof fmtPrice === 'function') ? fmtPrice(v) : String(v);
-  }
-  function num2(v) { return isFinite(v) ? v.toFixed(2) : '—'; }
-
-  function readCache() {
-    try {
-      const r = localStorage.getItem(CACHE);
-      const o = r ? JSON.parse(r) : null;
-      return o && Array.isArray(o.items) ? o : null;
-    } catch (e) { return null; }
-  }
-  function writeCache(o) {
-    try { localStorage.setItem(CACHE, JSON.stringify(o)); } catch (e) { /* ignore */ }
-  }
-
-  function chip(state, label) {
-    const cls = state === 'ok' ? 'ok' : state === 'no' ? 'no' : 'na';
-    const txt = state === 'ok' ? '✓ ' + label : state === 'no' ? '✗ ' + label : label + ': مش متاح';
-    return '<span class="fr-chip ' + cls + '">' + txt + '</span>';
-  }
-
-  function cardHTML(it) {
-    const r = it.r;
-    const up = r.dir === 'up';
-    const zone = r.zone ? money(r.zone.bottom) + ' – ' + money(r.zone.top) : 'مش واضح';
-    const st = it.status === 'now' ? 'دخول متاح دلوقتي' : 'منتظرة رجوع للسعر';
-    return '<div class="fr-card">' +
-      '<div class="fr-top"><b>' + esc(it.name) + '</b>' +
-        '<span class="oc-dir ' + (up ? 'up' : 'down') + '">' + (up ? 'شراء ▲' : 'بيع ▼') + '</span>' +
-        '<span class="fr-badge">' + st + '</span></div>' +
-      '<div class="fr-grid">' +
-        '<div><span>الأصل</span><b>' + esc(it.code || it.name) + '</b></div>' +
-        '<div><span>الاتجاه</span><b class="' + (up ? 'up' : 'down') + '">' + (up ? 'شراء' : 'بيع') + '</b></div>' +
-        '<div><span>مكان الأوردر بلوك</span><b dir="ltr">' + zone + '</b></div>' +
-        '<div><span>الدخول</span><b dir="ltr">' + money(r.entry) + '</b></div>' +
-        '<div><span>الستوب</span><b dir="ltr" class="down">' + money(r.stop) + '</b></div>' +
-        '<div><span>الهدف الأول (١٥د)</span><b dir="ltr" class="up">' + money(r.tp1) + '</b></div>' +
-        '<div><span>الهدف الأكبر (٤س)</span><b dir="ltr" class="up">' + money(r.tp2) + '</b></div>' +
-        '<div><span>R المحسوب</span><b dir="ltr">' + num2(r.r2) + '</b></div>' +
-      '</div>' +
-      '<p class="fr-why">الستوب: ' + esc(r.stopWhy) + ' · الدخول: ' + esc(r.entryWhy) +
-        ' · R الأول ' + num2(r.r1) + ' والـR للأكبر ' + num2(r.r2) + '</p>' +
-    '</div>';
-  }
-
-  function rowHTML(it) {
-    const r = it.r;
-    const dirTxt = r.dir === 'up' ? 'شراء' : r.dir === 'down' ? 'بيع' : '—';
-    const why = it.ok ? 'الشروط كاملة' : (r.missing && r.missing.length ? r.missing[0] : 'الشروط مش مكتملة');
-    return '<div class="fr-row' + (it.ok ? ' is-ok' : '') + '">' +
-      '<div class="fr-row-top"><b>' + esc(it.name) + '</b>' +
-        '<span class="fr-dir">' + dirTxt + '</span></div>' +
-      '<div class="fr-chips">' + chip(r.frames.d1, 'يومي') + chip(r.frames.h4, '٤ ساعات') + chip(r.frames.m15, '١٥ دقيقة') + '</div>' +
-      '<div class="fr-row-why">' + esc(why) + '</div>' +
-    '</div>';
-  }
-
-  function nearest(items) {
-    // أقرب أصل للاكتمال: اللي عدّى أكبر عدد شروط
-    let best = null, bestN = 0;
-    items.forEach((it) => {
-      const n = ['d1', 'h4', 'm15'].filter((k) => it.r.frames[k] === 'ok').length;
-      if (n > bestN && !it.ok) { bestN = n; best = it; }
-    });
-    return best;
-  }
-
-  function render(cacheObj) {
-    const out = document.getElementById('frames-out');
-    const when = document.getElementById('frames-time');
-    if (!out) return;
-    const c = cacheObj || readCache();
-    if (!c || !c.items.length) {
-      out.innerHTML = '<div class="empty">بيفحص الأصول على الفريمات التلاتة…</div>';
-      return;
-    }
-    const items = c.items;
-    const okItems = items.filter((x) => x.ok);
-    let html = '';
-    if (okItems.length) {
-      html += '<div class="fr-h">صفقات مكتملة الشروط دلوقتي (' + okItems.length + ')</div>' + okItems.map(cardHTML).join('');
-    } else {
-      const nb = nearest(items);
-      html += '<div class="no-plan-box"><b>مفيش صفقة مكتملة الشروط دلوقتي</b><span>' +
-        (nb ? 'أقرب أصل للاكتمال: ' + esc(nb.name) + ' — ' + esc((nb.r.missing && nb.r.missing[0]) || 'ناقص شرط') : 'مفيش أصل عدّى أي شرط في اللحظة دي') +
-        '</span></div>';
-    }
-    html += '<div class="fr-h">حالة كل أصل (يومي → ٤ ساعات → ١٥ دقيقة)</div>' + items.map(rowHTML).join('');
-    html += '<p class="an-fine">الأصول المفحوصة: ' + items.length + ' — الفحص بيتعمل من نفس مصدر أسعار الموقع (Binance للكريبتو، وياهو للذهب والمؤشرات والعملات). مفيش أرقام مخترعة: أي شرط ناقص مكتوب، وأي فريم مش متاح مكتوب «الفريم مش متاح».</p>';
-    out.innerHTML = html;
-    if (when) {
-      when.textContent = 'آخر فحص: ' + new Date(c.at).toLocaleTimeString('ar-EG', { timeZone: 'Africa/Cairo', hour12: false, hour: '2-digit', minute: '2-digit' }) +
-        ' — بيتحدث كل ٥ دقايق أو بزرار «تحديث الفحص»';
-    }
-  }
-
-  async function scan(force) {
-    if (busy) return;
-    const cache = readCache();
-    if (!force && cache && Date.now() - cache.at < TTL) { render(cache); return; }
-    busy = true;
-    const out = document.getElementById('frames-out');
-    const btn = document.getElementById('frames-refresh');
-    if (btn) { btn.disabled = true; btn.textContent = 'بيفحص…'; }
-    const items = [];
-    const core = window.TradeFramesCore;
-    for (let i = 0; i < IDS.length; i++) {
-      const a = byId(IDS[i]);
-      if (!a) continue;
-      if (out) {
-        out.innerHTML = '<div class="scan-box"><div class="scan-bar"><i style="width:' + Math.round((i / IDS.length) * 100) + '%"></i></div>' +
-          '<p>بيفحص ' + (i + 1) + ' من ' + IDS.length + ' — ' + esc(a.name) + '</p></div>' +
-          (items.length ? items.map(rowHTML).join('') : '');
-      }
-      // مصدر الياهو (عن طريق وسيط) بيرفض لو الطلبات طلعت ورا بعض بسرعة — بنفصل بينها وبنجرب تاني مرة
-      const grab = async (tf, lim, gap) => {
-        if (gap) await new Promise((r) => setTimeout(r, gap));
-        try { return await window.TradeData.candlesFor(a, tf, lim); }
-        catch (e) {
-          await new Promise((r) => setTimeout(r, 1200));
-          try { return await window.TradeData.candlesFor(a, tf, lim); } catch (e2) { return null; }
-        }
-      };
-      let got;
-      if (a.prov === 'yahoo') {
-        got = [await grab('1d', 60, 0), await grab('4h', 120, 600), await grab('15m', 200, 600)];
-      } else {
-        got = await Promise.all([grab('1d', 60, 0), grab('4h', 120, 0), grab('15m', 200, 0)]);
-      }
-      const d1 = got[0], h4 = got[1], m15 = got[2];
-      const r = core.analyze({ d1: d1, h4: h4, m15: m15 });
-      items.push({
-        id: a.id, name: a.name, code: a.code || a.label || a.sym,
-        ok: r.ok, status: r.status || 'wait', r: r
-      });
-    }
-    const c = { at: Date.now(), items: items };
-    writeCache(c);
-    busy = false;
-    if (btn) { btn.disabled = false; btn.textContent = 'تحديث الفحص'; }
-    render(c);
-  }
-
-  window.TradeFrames = { scan: scan, render: render };
-})();
-
-/* ربط زرار التحديث + فحص كل ٥ دقايق وانت في التاب */
-(function () {
-  const b = document.getElementById('frames-refresh');
-  if (b) b.addEventListener('click', () => { if (window.TradeFrames) window.TradeFrames.scan(true); });
-  setInterval(() => {
-    if (document.hidden) return;
-    if (currentView !== 'frames') return;
-    if (window.TradeFrames) window.TradeFrames.scan(false);
-  }, 5 * 60 * 1000);
-})();
 </script>
 </body>
 </html>
