@@ -889,6 +889,9 @@ main { padding-bottom: 150px; }
 .sub-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .sub-input { flex: 1; min-width: 160px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 8px 10px; font-size: 12px; }
 .sub-msg { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+.sub-preview { background: #2a1d0b; border: 1px solid #6b4a12; color: #FFB020; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.sub-preview .sub-fine { color: #d8b878; font-weight: 400; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
 .locked-screen { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-align: center; }
 .locked-screen b { display: block; font-size: 15px; margin-bottom: 8px; }
 .locked-screen p { color: var(--muted); font-size: 12px; line-height: 1.7; }
@@ -1022,11 +1025,13 @@ main { padding-bottom: 150px; }
 
   <section id="view-sub" class="view" hidden>
   <h2 class="vh">الاشتراك</h2>
+  <div class="sub-preview">معاينة — التسجيل والدفع مش متاحين لسه<div class="sub-fine">الصفحة دي للعرض بس. الأسعار وطرق الدفع والتفعيل لسه بتتراجع، ومفيش أي مبلغ محتاج تدفعه دلوقتي. أي تحويل بيتبعت في الفترة دي مش هيتحسب.</div></div>
+
   <div id="sub-state" class="sub-state">بحسب حالة الحساب…</div>
 
   <div class="sub-card">
-    <div class="sub-price">١٥ دولار شهريًا</div>
-    <div class="sub-fine">التجربة ٥ أيام من أول تسجيل. التفعيل يدوي بعد ما يوصل الإثبات.</div>
+    <div class="sub-price">١٥ USDT شهريًا</div>
+    <div class="sub-fine">التجربة ٥ أيام من أول التسجيل (العد بيبدأ من السيرفر مش من المتصفح). بعد الخمس أيام الوصول بيتقفل لحد ما التفعيل يتم.</div>
   </div>
 
   <div class="sub-card">
@@ -1036,8 +1041,8 @@ main { padding-bottom: 150px; }
     <div class="sub-warn">تحويل على شبكة تانية = ضياع الفلوس. اكتب «BEP20 (BSC)» مع التحويل.</div>
     <div class="sub-fine">بعد التحويل ابعت الإثبات (رقم العملية أو صورة) — التفعيل يدوي.</div>
     <div class="sub-actions">
-      <button id="sub-send" class="btn primary small" type="button">أرسل إثبات الدفع</button>
-      <a class="btn ghost small" href="https://t.me/tdaol_market_bot" target="_blank" rel="noopener">ابعته على البوت</a>
+      <button id="sub-send" class="btn primary small" type="button" disabled>الدفع مش متاح لسه</button>
+      <a class="btn ghost small" href="https://t.me/tdaol_market_bot" target="_blank" rel="noopener">البوت (إشعارات بس)</a>
     </div>
   </div>
 
@@ -4997,7 +5002,7 @@ async function runBacktest() {
     }
   }
   if (out) {
-    out.innerHTML = '<div class="bt-note">نتيجة اختبار على بيانات تاريخية — مش توقع ولا وعد. إجمالي الصفقات المختبرة: ' + totalN + ' صفقة على ' + days + ' يوم.</div>' + rows.join('');
+    out.innerHTML = '<div class="bt-note">نتيجة اختبار على بيانات تاريخية — مش توقع ولا وعد. إجمالي الصفقات المختبرة: ' + totalN + ' صفقة على ' + days + ' يوم.</div>' + '<div class="bt-note" style="color:#FFB020">كل صفقة في المحاكاة بتتقفل عند الهدف الأول (1R) — يعني الأرقام دي مش أداء الاستراتيجية الكاملة بتلات أهداف (1R/2R/3R).</div>' + rows.join('');
   }
   if (btn) { btn.disabled = false; btn.textContent = 'شغّل الاختبار'; }
 }
