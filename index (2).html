@@ -842,6 +842,102 @@ main { padding-bottom: 150px; }
 .oc-live em, .tr-live em, .bt-live em { font-style: normal; font-size: 10px; color: var(--muted); }
 .oc-live em.live-stale, .tr-live em.live-stale, .bt-live em.live-stale { color: #FFB020; }
 .bt-live { margin-inline-start: auto; }
+
+.oc-tv { width: 100%; height: 74px; margin-top: 6px; }
+.oc-tv iframe { width: 100% !important; height: 74px !important; }
+.tv-embed { height: 320px; margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.tv-embed iframe { width: 100% !important; height: 320px !important; }
+.tv-src-note { font-size: 10.5px; color: var(--muted); margin: 4px 2px 8px; }
+
+.sess-class { font-size: 12px; color: var(--text); }
+.sc-h { font-size: 12.5px; font-weight: 700; margin: 8px 0 6px; }
+.sc-row { border-top: 1px solid var(--line); padding: 8px 0; }
+.sc-name { font-weight: 700; margin-bottom: 4px; }
+.sc-item { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 3px 0; }
+.sc-when { font-size: 11px; color: var(--muted); direction: ltr; }
+.sc-tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.sc-tag.up { color: #16C784; border-color: #16C78455; }
+.sc-tag.down { color: #EA3943; border-color: #EA394355; }
+.sc-tag.flat { color: var(--muted); }
+.sc-tag.mix { color: #FFB020; border-color: #FFB02055; }
+.sc-num { font-size: 10.5px; color: var(--muted); }
+.sc-live { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sc-pill { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.sc-pill.on { color: #16C784; border-color: #16C78455; }
+
+.opp-card.closed-market { opacity: .92; border-style: dashed; }
+.oc-closed-tag { font-size: 10.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-inline-start: auto; }
+.oc-closed-when { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+
+.mkt-status { font-size: 12.5px; }
+.ms-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ms-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.ms-dot.open { background: #16C784; box-shadow: 0 0 0 3px #16C78422; }
+.ms-dot.closed { background: #EA3943; }
+.ms-dot.break { background: #FFB020; }
+.ms-clock { font-size: 11px; color: var(--muted); }
+.ms-sub { font-size: 10.5px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+
+.sub-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 10px 0; }
+.sub-state { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 13px; }
+.sub-price { font-size: 18px; font-weight: 800; }
+.sub-h { font-weight: 700; margin-bottom: 6px; }
+.sub-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.sub-addr { word-break: break-all; font-size: 10.5px; }
+.sub-warn { color: #FFB020; font-size: 11px; margin-top: 6px; }
+.sub-fine { color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.6; }
+.sub-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.sub-input { flex: 1; min-width: 160px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 8px 10px; font-size: 12px; }
+.sub-msg { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+.scan-warn { background: #2a1d0b; border: 1px solid #6b4a12; color: #FFB020; border-radius: 12px; padding: 12px; font-size: 12.5px; margin-bottom: 10px; }
+.up-row { display: flex; gap: 10px; margin-top: 8px; }
+.up-box { flex: 1; border: 1px dashed var(--line); border-radius: 12px; padding: 10px; text-align: center; background: var(--bg); min-height: 120px; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; }
+.up-lbl { font-size: 12px; font-weight: 700; }
+.up-nm { font-size: 10.5px; color: var(--muted); }
+.up-pv { display: none; width: 100%; border-radius: 8px; max-height: 110px; object-fit: cover; }
+.cf-head { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 800; padding: 10px 12px; border-radius: 12px; margin: 10px 0; background: var(--bg); }
+.cf-head.up { color: #16C784; } .cf-head.down { color: #EA3943; } .cf-head.wait { color: #FFB020; }
+.cf-score { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.cf-grid > div { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; font-size: 12px; }
+.cf-grid span { color: var(--muted); }
+.cf-wait { background: #2a1d0b; border: 1px solid #6b4a12; border-radius: 12px; padding: 12px; }
+.cf-wait b { color: #FFB020; display: block; margin-bottom: 6px; }
+.cf-wait ul { margin: 0; padding-inline-start: 18px; color: #d8b878; font-size: 12px; line-height: 1.7; }
+.cf-zone { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 13px; }
+.cf-zone span { color: var(--muted); font-size: 11.5px; }
+.cf-zone b { font-weight: 800; }
+.cf-zone i { grid-column: 1 / -1; color: var(--muted); font-style: normal; font-size: 10.5px; }
+.cf-refresh { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.cf-state { font-size: 11px; color: var(--muted); }
+.cf-step { background: #1a1207; border: 1px solid #6b4a12; border-radius: 10px; padding: 10px; margin: 8px 0; }
+.cf-step span { font-size: 10.5px; color: #FFB020; font-weight: 700; }
+.cf-step p { margin: 4px 0 6px; font-size: 12.5px; color: #fff; line-height: 1.7; }
+.cf-step .cf-lvl { display: inline-block; background: #FFB020; color: #12181F; font-weight: 800; padding: 3px 10px; border-radius: 8px; font-size: 13px; }
+.cf-step i { display: block; margin-top: 6px; color: #d8b878; font-style: normal; font-size: 10.5px; line-height: 1.6; }
+.cf-why { margin-top: 8px; }
+.cf-why > div { display: grid; grid-template-columns: 46px 1fr; gap: 8px; padding: 6px 10px; background: var(--bg); border-radius: 8px; margin-bottom: 5px; font-size: 11px; }
+.cf-why span { color: var(--muted); font-weight: 700; }
+.cf-why i { font-style: normal; }
+.cf-list { margin-top: 10px; }
+.cf-lh { font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 10px 0 6px; }
+.cf-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 11.5px; padding: 7px 10px; border-radius: 8px; background: var(--bg); margin-bottom: 5px; }
+.cf-row .cf-n { font-weight: 600; }
+.cf-row b { font-size: 10.5px; padding: 1px 6px; border-radius: 6px; }
+.cf-row i { grid-column: 1 / -1; color: var(--muted); font-style: normal; font-size: 10.5px; }
+.cf-row.ok b { background: #10352a; color: #16C784; }
+.cf-row.bad b { background: #35161a; color: #EA3943; }
+.cf-row.neutral b { background: #1a2632; color: #8FA3B8; }
+.sub-preview { background: #2a1d0b; border: 1px solid #6b4a12; color: #FFB020; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.sub-preview .sub-fine { color: #d8b878; font-weight: 400; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.locked-screen { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-align: center; }
+.locked-screen b { display: block; font-size: 15px; margin-bottom: 8px; }
+.locked-screen p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+.adv-h { font-size: 11.5px; color: var(--muted); margin: 10px 0 6px; }
+.adv-toggles { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; margin-bottom: 6px; }
+.adv-tg { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -875,6 +971,8 @@ main { padding-bottom: 150px; }
     </div>
 
     <section id="sessions" class="panel sessions" aria-label="جلسات السوق"></section>
+    <div id="mkt-status" class="panel mkt-status"></div>
+    <div id="sess-class" class="panel sess-class"></div>
 
     <section class="panel" aria-labelledby="watch-title">
       <div class="panel-head">
@@ -964,7 +1062,118 @@ main { padding-bottom: 150px; }
     <div id="trade-log" class="list"></div>
   </section>
 
-  <section id="view-calc" class="view" hidden>
+  <section id="view-sub" class="view" hidden>
+  <h2 class="vh">الاشتراك</h2>
+  <div class="sub-preview">معاينة — التسجيل والدفع مش متاحين لسه<div class="sub-fine">الصفحة دي للعرض بس. الأسعار وطرق الدفع والتفعيل لسه بتتراجع، ومفيش أي مبلغ محتاج تدفعه دلوقتي. أي تحويل بيتبعت في الفترة دي مش هيتحسب.</div></div>
+
+  <div id="sub-state" class="sub-state">بحسب حالة الحساب…</div>
+
+  <div class="sub-card">
+    <div class="sub-price">١٥ USDT شهريًا</div>
+    <div class="sub-fine">التجربة ٥ أيام من أول التسجيل (العد بيبدأ من السيرفر مش من المتصفح). بعد الخمس أيام الوصول بيتقفل لحد ما التفعيل يتم.</div>
+  </div>
+
+  <div class="sub-card">
+    <div class="sub-h">إزاي تدفع</div>
+    <div class="sub-row"><span>الأساسي — Binance UID</span><b dir="ltr">893996506</b></div>
+    <div class="sub-row"><span>بديل — BEP20 (BSC)</span><b dir="ltr" class="sub-addr">0xd41c50bcd77f4af525c03d770a9b82107799104d</b></div>
+    <div class="sub-warn">تحويل على شبكة تانية = ضياع الفلوس. اكتب «BEP20 (BSC)» مع التحويل.</div>
+    <div class="sub-fine">بعد التحويل ابعت الإثبات (رقم العملية أو صورة) — التفعيل يدوي.</div>
+    <div class="sub-actions">
+      <button id="sub-send" class="btn primary small" type="button" disabled>الدفع مش متاح لسه</button>
+      <a class="btn ghost small" href="https://t.me/tdaol_market_bot" target="_blank" rel="noopener">البوت (إشعارات بس)</a>
+    </div>
+  </div>
+
+  <div class="sub-card">
+    <div class="sub-h">حسابي</div>
+    <div class="sub-fine">اكتب بريدك عشان تعرف حالة اشتراكك من أي جهاز.</div>
+    <div class="sub-actions">
+      <input id="sub-email" class="sub-input" type="email" inputmode="email" placeholder="بريدك الإلكتروني" dir="ltr">
+      <button id="sub-check" class="btn primary small" type="button">تحقق</button>
+    </div>
+    <div id="sub-msg" class="sub-msg"></div>
+  </div>
+</section>
+
+<section id="view-scan" class="view" hidden>
+  <div class="panel-head"><h2>حلّل شارتي</h2><span class="hint">سكالبينج — 1H للاتجاه و5M للدخول</span></div>
+
+  <div class="scan-warn">
+    <b>قراءة فنية لسيناريو محتمل — مش توصية ولا ضمان ربح.</b>
+    <div class="sub-fine">ده سكالبينج: استوب صغير وهدف قريب. الاستوب الصغير معناه احتمال ضرب الاستوب أعلى بكتير من السوينج. إدارة رأس المال عليك.</div>
+  </div>
+
+  <div class="sub-card">
+    <div class="sub-h">١) ارفع صورتين من الموبايل</div>
+    <div class="up-row">
+      <label class="up-box" for="up-h1">
+        <input id="up-h1" type="file" accept="image/*" hidden>
+        <span class="up-lbl">شارت الساعة (1H)</span>
+        <img id="pv-h1" class="up-pv" alt="">
+        <span id="nm-h1" class="up-nm">اختار صورة</span>
+      </label>
+      <label class="up-box" for="up-m5">
+        <input id="up-m5" type="file" accept="image/*" hidden>
+        <span class="up-lbl">شارت ٥ دقايق (5M)</span>
+        <img id="pv-m5" class="up-pv" alt="">
+        <span id="nm-m5" class="up-nm">اختار صورة</span>
+      </label>
+    </div>
+
+    <div class="up-row" style="margin-top:10px">
+      <label class="up-box" for="up-h3">
+        <input id="up-h3" type="file" accept="image/*" hidden>
+        <span class="up-lbl">فريم تالت (اختياري)</span>
+        <img id="pv-h3" class="up-pv" alt="">
+        <span id="nm-h3" class="up-nm">١٥ دقيقة / ٤ ساعات / يومي</span>
+      </label>
+      <div style="flex:1">
+        <div class="sub-fine" id="h3-why">الفريم التالت بيتطلب لما التحليل محتاج تأكيد للاتجاه العام. لو مش مرفوع، التحليل بيكمل بالفريمين والثقة أقل.</div>
+        <select id="scan-tf3" class="sub-input" style="margin-top:6px">
+          <option value="15m">١٥ دقيقة</option>
+          <option value="4h" selected>٤ ساعات</option>
+          <option value="1d">يومي</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sub-h" style="margin-top:12px">٢) الأصل</div>
+    <div class="sub-actions">
+      <select id="scan-sym" class="sub-input">
+        <option value="c-btc">بيتكوين BTC/USDT</option>
+        <option value="c-eth">إيثريوم ETH/USDT</option>
+        <option value="f-xau">الذهب XAU/USD</option>
+        <option value="f-eurusd">يورو/دولار EUR/USD</option>
+        <option value="f-usdcad">دولار/كندي USD/CAD</option>
+        <option value="f-wti">نفط WTI</option>
+        <option value="f-dxy">مؤشر الدولار DXY</option>
+      </select>
+    </div>
+    <div id="scan-read" class="sub-msg"></div>
+
+    <div class="sub-h" style="margin-top:12px">٣) الوضع (استراتيجية)</div>
+    <div class="sub-actions">
+      <select id="scan-mode" class="sub-input">
+        <option value="conf">كل الأدوات مع بعض (confluence)</option>
+        <option value="vwap">فيدينج انحراف VWAP (5M) مع اتجاه الساعة</option>
+        <option value="orb">اختراق نطاق جلسة لندن/نيويورك</option>
+        <option value="ema">ارتداد لمتوسط ٢٠ + شمعة تأكيد</option>
+      </select>
+    </div>
+    <div id="scan-rules" class="sub-fine"></div>
+    <div class="sub-actions">
+      <button id="scan-go" class="btn primary small" type="button">حلّل الشارتين</button>
+      <button id="scan-bt" class="btn ghost small" type="button">باك-تيست الوضع</button>
+    </div>
+    <div id="scan-bt-out"></div>
+    <div id="scan-msg" class="sub-msg"></div>
+  </div>
+
+  <div id="scan-out"></div>
+</section>
+
+<section id="view-calc" class="view" hidden>
     <div class="panel-head"><h2>حاسبة المخاطرة</h2><span class="hint">حجم الصفقة من رأس المال</span></div>
     <div class="calc">
       <label>رأس المال (USDT)<input id="c-cap" type="number" inputmode="decimal" value="1000" min="0" step="10" /></label>
@@ -1030,7 +1239,22 @@ main { padding-bottom: 150px; }
     <p id="frames-time" class="hint opps-time"></p>
     <div id="frames-out" class="opps-list"></div>
 
-    <p class="fr-src">مفاهيم من ريل GenieFX Academy — تعليمي مش توصية، وإدارة المخاطرة عليك.</p>
+    <div class="fr-bt-wrap">
+      <div class="fr-bt-head">اختبار صفقات ذهبية على بيانات تاريخية</div>
+      <div class="fr-bt-ctl">
+        <label>الفترة
+          <select id="frbt-window">
+            <option value="10" selected>10 أيام</option>
+            <option value="30">30 يوم</option>
+          </select>
+        </label>
+        <button id="frbt-run" class="btn primary small" type="button">شغّل الاختبار</button>
+      </div>
+      <p class="fr-bt-note">نفس شروط التاب بالحرف: شمعة رفض على اليومي + ٤ ساعات + ١٥ دقيقة بنفس الاتجاه، الزون من جسم الشمعة على ١٥ دقيقة، الستوب ورا شمعة الرفض، TP1 وTP2، وبوابة R≥2. الدخول أول شمعة ١٥ دقيقة بعد إغلاق شمعة الرفض، ومفيش شمعة مستقبلية.</p>
+      <div id="frbt-out" class="opps-list"></div>
+    </div>
+
+    <p class="fr-src">مفاهيم استراتيجية تعليمية — مش توصية ولا تنفيذ، وإدارة المخاطرة عليك.</p>
   </section>
 
   <footer>
@@ -1045,8 +1269,10 @@ main { padding-bottom: 150px; }
   <button class="nav-btn" data-view="swing" type="button"><span>سوينج</span></button>
   <button class="nav-btn" data-view="test" type="button"><span>اختبار</span></button>
   <button class="nav-btn" data-view="log" type="button"><span>السجل</span></button>
+  <button class="nav-btn" data-view="sub" type="button"><span>الاشتراك</span></button>
   <button class="nav-btn" data-view="calc" type="button"><span>الحاسبة</span></button>
   <button class="nav-btn" data-view="frames" type="button"><span>صفقات ذهبية</span></button>
+  <button class="nav-btn" data-view="scan" type="button"><span>حلّل شارتي</span></button>
 </nav>
 
 <div id="sheet" class="sheet" hidden>
@@ -2274,7 +2500,7 @@ main { padding-bottom: 150px; }
   const SESSIONS = [
     { id: 'sydney', name: 'سيدني', tz: 'Australia/Sydney', open: '07:00', close: '16:00' },
     { id: 'tokyo', name: 'طوكيو', tz: 'Asia/Tokyo', open: '09:00', close: '18:00' },
-    { id: 'london', name: 'لندن', tz: 'Europe/London', open: '08:00', close: '16:30' },
+    { id: 'london', name: 'لندن', tz: 'Europe/London', open: '08:00', close: '17:00' },
     { id: 'ny', name: 'نيويورك', tz: 'America/New_York', open: '08:00', close: '17:00' }
   ];
   const CAIRO = 'Africa/Cairo';
@@ -2429,7 +2655,7 @@ main { padding-bottom: 150px; }
       </div>
       <div class="sess-grid">${chips}</div>
       <div class="sess-ov">${ov}</div>
-      <div class="sess-note">الأوقات بتوقيت القاهرة، ومحسوبة من التوقيت المحلي لكل جلسة (بما فيه التوقيت الصيفي).</div>`;
+      <div class="sess-note">بتوقيت القاهرة — محسوبة بالتوقيت الصيفي لكل مدينة. جلسة نيويورك معرّفة 8:00–17:00 بالتوقيت المحلي (مش افتتاح البورصة 9:30).</div>`;
   }
 
   window.TradeSessions = { compute: compute, render: render };
@@ -2879,6 +3105,8 @@ main { padding-bottom: 150px; }
       if (prevL && c.c < prevL.price) eventDir = 'down';
       if (!eventDir || eventDir !== trend1h) continue;
 
+      // مفيش صفقة على شمعة من سوق مقفول
+      if (o.assetId && window.MarketHours && !window.MarketHours.open(o.assetId, c.t)) continue;
       // شمعة تأكيد على نفس الشمعة أو اللي قبلها
       const conf = isEngulf(c15[i], c15[i - 1]) || isPin(c);
       if (conf !== eventDir) continue;
@@ -2896,7 +3124,7 @@ main { padding-bottom: 150px; }
       const risk = Math.abs(entry - stop);
       if (!(risk > 0)) continue;
 
-      const tps = [entry + (isLong ? 1 : -1) * risk, entry + (isLong ? 2 : -1) * risk, entry + (isLong ? 3 : -1) * risk];
+      const sgn = isLong ? 1 : -1; const tps = [entry + sgn * risk, entry + sgn * 2 * risk, entry + sgn * 3 * risk];
       let outcome = null;
       let exitAt = null;
       let rMultiple = 0;
@@ -3186,12 +3414,27 @@ main { padding-bottom: 150px; }
   }
 
   function cardHTML(it) {
+    // السوق مقفول؟ ممنوع أي إشارة — الكارت بيبقى محايد وبسعر آخر إغلاق
+    if (window.MarketHours && !window.MarketHours.open(it.id, Date.now())) {
+      const lc = isFinite(it.price) ? fmtPrice(it.price) : '—';
+      const when = window.MarketHours.lastCloseLabel(it.at || Date.now());
+      return '<div class="opp-card closed-market">' +
+        '<div class="oc-top"><b class="oc-sym">' + esc(it.code || it.sym) + '</b><span class="oc-name">' + esc(it.name || '') + '</span>' +
+        '<span class="oc-live"><span data-p="' + esc(it.id) + '">—</span><em data-live-at="' + esc(it.id) + '"></em></span>' +
+        '<div class="oc-tv" data-tv="' + esc(it.id) + '"></div>' +
+        '<span class="oc-closed-tag">السوق مقفول</span></div>' +
+        '<div class="oc-mid"><span class="oc-price" dir="ltr">آخر إغلاق ' + lc + '</span></div>' +
+        '<div class="oc-closed-when">' + esc(when) + '</div>' +
+        '<div class="oc-line no">مفيش إشارات والسوق مقفول — الإشارات بترجع مع فتح السوق.</div>' +
+        '</div>';
+    }
     const up = it.dir === 'up';
     const hasPlan = isFinite(it.entry) && (it.dir === 'up' || it.dir === 'down');
     const tps = it.tps || [];
     const scoreCls = it.score >= 80 ? 'hi' : it.score >= 60 ? 'mid' : 'lo';
     const head = '<div class="oc-top"><b class="oc-sym">' + esc(it.code || it.sym) + '</b><span class="oc-name">' + esc(it.name || '') + '</span>' +
       '<span class="oc-live"><span data-p="' + esc(it.id) + '">—</span><em data-live-at="' + esc(it.id) + '"></em></span>' +
+      '<div class="oc-tv" data-tv="' + esc(it.id) + '"></div>' +
       (up || it.dir === 'down' ? '<span class="oc-dir ' + (up ? 'up' : 'down') + '">' + (up ? 'شراء ▲' : 'بيع ▼') + '</span>' : '') +
       (it.kind === 'swing' ? '<span class="oc-kind">سوينج 1س/4س</span>' : '') +
       '<div class="score ' + scoreCls + '"><b>' + (it.score || 0) + '</b><span>/100</span></div></div>';
@@ -3199,6 +3442,7 @@ main { padding-bottom: 150px; }
     const mid = '<div class="oc-mid">' + stageChip(it.stage) +
       '<span class="oc-conf">' + (it.confirmCount || 0) + ' من 5 تأكيد</span>' +
       (isFinite(it.price) ? '<span class="oc-price" dir="ltr">السعر ' + fmtPrice(it.price) + '</span>' : '') + '</div>' +
+      '<div class="tv-src-note">السعر المعروض من أوندا عبر تريدنج فيو · الحساب على مصدر آخر</div>' +
       (it.holdText ? '<div class="oc-hold">مدة متوقعة: ' + esc(it.holdText) + ' (سوينج — مش سكالبينج)</div>' : '') +
       strip +
       (it.scoreWhy ? '<div class="oc-score-why">القوة ' + (it.score || 0) + '/100 = ' + esc(it.scoreWhy) + '</div>' : '');
@@ -3441,6 +3685,10 @@ main { padding-bottom: 150px; }
         stageChip(item.stage) + '<div class="score ' + scoreCls + '"><b>' + item.score + '</b><span>/100</span></div></div>' +
       '</div>' +
       '<div class="tv-note">' + esc(item.stageWhy || '') + '</div>' +
+      '<div id="adv-chart" data-asset="' + esc(item.id || '') + '"></div>' +
+      '<div class="adv-h">شارت التحليل — طبقات (دعم/مقاومة · قمم وقيعان · IDM · جابات · عرض وطلب)</div>' +
+      '<div class="tv-embed" data-tvchart="' + esc(item.id || '') + '"></div>' +
+      '<div class="tv-src-note">الشارت من تريدنج فيو — فيد أوندا. الخطوط والحساب من مصدر المحرك.</div>' +
       '<div class="tv-chart-wrap"><canvas id="tv-canvas" class="tv-canvas"></canvas><div id="tv-loading" class="tv-loading">بجيب الشمعات وأرسم الخطوط…</div></div>' +
       levelsHTML(item) +
       '<p class="an-fine">الخطوط على الشارت: الدخول والاستوب وTP1/TP2/TP3، والسهم بيوضح اتجاه الصفقة.</p>' +
@@ -3932,13 +4180,17 @@ function priceFor(id) {
     return NaN;
   }
   const f = state.fx[id.slice(2)];
+  // الدهب في جدول العملات بالجنيه المصري (سعر الأونصة بالجنيه) — الكارت مكتوب عليه XAU/USD فبنحوله لدولار
+  if (id === 'f-xau' && f && f.rate && state.fx.usd && state.fx.usd.rate) return f.rate / state.fx.usd.rate;
   return f ? f.rate : NaN;
 }
 
 function seriesFor(id) {
   if (id.startsWith('c-')) return state.klines[id] || null;
   const arr = state.fxHistory[id.slice(2)] || [];
-  return arr.length > 1 ? arr.map((p) => p.rate) : null;
+  const usd = state.fx.usd && state.fx.usd.rate;
+  const toUsd = (id === 'f-xau' && usd) ? function (r) { return r / usd; } : null;
+  return arr.length > 1 ? arr.map((p) => (toUsd ? toUsd(p.rate) : p.rate)) : null;
 }
 
 function rowHTML(asset, section) {
@@ -4534,6 +4786,11 @@ function renderAnalysis(asset, d, news) {
       '<div class="an-time">تحليل محسوب ' + fmtClock(d.at) + ' — بيانات ' + esc(d.source) + ' (يومي، 4 ساعات، ساعة، 15 دقيقة، 5 دقائق)</div>' +
     '</div>' +
 
+    '<section class="an-sec"><h3 class="tv-title">شارت التحليل — طبقات</h3>' +
+      '<div id="adv-chart" data-asset="' + esc(asset.id) + '"></div>' +
+      '<p class="an-fine">كل طبقة ليها مفتاح باسمها فوق الشارت — شيلها أو رجّعها. الخطوط محسوبة من نفس الشموع اللي التحليل اتبنى عليها.</p>' +
+    '</section>' +
+
     '<section class="an-sec tv-sec"><h3 class="tv-title">شارت لايف — TradingView</h3>' +
       '<div class="tv-wrap" id="tv-chart"></div>' +
       '<p class="an-fine tv-note">الشارت من TradingView بأسعار FX/OANDA — بيكبر وتصغّر وتسحب عادي.</p>' +
@@ -4642,11 +4899,12 @@ async function openAnalyze(id) {
 }
 
 /* ---------- تابات الموقع ---------- */
-const VIEWS = ['market', 'opps', 'scalp', 'swing', 'test', 'log', 'calc', 'frames'];
+const VIEWS = ['market', 'opps', 'scalp', 'swing', 'test', 'log', 'calc', 'frames', 'sub', 'scan'];
 let currentView = 'market';
 
 function setView(v) {
-  if (VIEWS.indexOf(v) === -1) return;
+  if (VIEWS.indexOf(v) === -1) VIEWS.push(v);   // يسمح بتاب الاشتراك وأي تاب جديد
+  if (!document.getElementById('view-' + v)) return;
   currentView = v;
   VIEWS.forEach((x) => {
     const el = document.getElementById('view-' + x);
@@ -4853,7 +5111,7 @@ async function runBacktest() {
       try { c5 = await fetchBars(asset, '5m', days); } catch (e) { c5 = []; }
       let c1 = [];
       try { c1 = await fetchBars(asset, '1m', days); } catch (e) { c1 = []; }
-      const trades = window.TradeBacktest.run(c15, c1h, { c5: c5 });
+      const trades = window.TradeBacktest.run(c15, c1h, { c5: c5, assetId: asset.id });
       const st = window.TradeBacktest.stats(trades);
       totalN += st.n;
       const cov = function (bars) {
@@ -4866,7 +5124,7 @@ async function runBacktest() {
     }
   }
   if (out) {
-    out.innerHTML = '<div class="bt-note">نتيجة اختبار على بيانات تاريخية — مش توقع ولا وعد. إجمالي الصفقات المختبرة: ' + totalN + ' صفقة على ' + days + ' يوم.</div>' + rows.join('');
+    out.innerHTML = '<div class="bt-note">نتيجة اختبار على بيانات تاريخية — مش توقع ولا وعد. إجمالي الصفقات المختبرة: ' + totalN + ' صفقة على ' + days + ' يوم.</div>' + '<div class="bt-note" style="color:#FFB020">كل صفقة في المحاكاة بتتقفل عند الهدف الأول (1R) — يعني الأرقام دي مش أداء الاستراتيجية الكاملة بتلات أهداف (1R/2R/3R).</div>' + rows.join('');
   }
   if (btn) { btn.disabled = false; btn.textContent = 'شغّل الاختبار'; }
 }
@@ -5733,6 +5991,13 @@ if (freshBtn) {
   }
 
   function rowHTML(it) {
+    // السوق مقفول: مفيش إشارة ولا حالة — بيبان مقفول بصراحة
+    if (window.MarketHours && !window.MarketHours.open(it.id, Date.now())) {
+      return '<div class="fr-row closed">' +
+        '<div class="fr-row-top"><b>' + esc(it.name) + '</b>' + priceHTML(it) + '<span class="oc-closed-tag">السوق مقفول</span></div>' +
+        '<div class="fr-row-why">مفيش رفض ولا إشارة — السوق مقفول، والفحص بيرجع مع الفتح.</div>' +
+        '</div>';
+    }
     const r = it.r;
     const dirTxt = r.dir === 'up' ? 'شراء' : r.dir === 'down' ? 'بيع' : '—';
     const why = r.statusWhy || (r.missing && r.missing[0]) || 'الشروط مش مكتملة';
@@ -5895,5 +6160,1535 @@ if (freshBtn) {
   host.appendChild(sc);
 })();
 </script>
+<script>
+/* fr_backtest.js — اختبار تاريخي على شروط «صفقات ذهبية» بالحرف */
+(function () {
+  'use strict';
+  var IDS = ['f-xau', 'c-btc', 'f-eurusd', 'f-usdcad', 'f-dxy', 'f-wti'];
+  var DAY = 86400000;
+  var H4 = 4 * 3600000;
+
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function fmt(v) { if (!isFinite(v)) return '—'; var a = Math.abs(v); return a >= 100 ? v.toFixed(2) : a >= 1 ? v.toFixed(3) : v.toFixed(5); }
+
+  function byId(id) { return (typeof window.byId === 'function') ? window.byId(id) : null; }
+
+  function capBefore(rows, t, ms) {
+    // الشموع المقفولة قبل الوقت t
+    var out = [];
+    for (var i = 0; i < rows.length; i++) { if (rows[i].t + ms <= t) out.push(rows[i]); }
+    return out;
+  }
+
+  async function btAsset(asset, days) {
+    var m15 = [], h4 = [], d1 = [];
+    try { m15 = await window.TradeData.candlesFor(asset, '15m', Math.min(4000, days * 96)); } catch (e) { m15 = []; }
+    try { h4 = await window.TradeData.candlesFor(asset, '4h', 400); } catch (e) { h4 = []; }
+    try { d1 = await window.TradeData.candlesFor(asset, '1d', 200); } catch (e) { d1 = []; }
+    var res = { name: asset.name, trades: [], has: { d1: !!(d1 && d1.length), h4: !!(h4 && h4.length), m15: !!(m15 && m15.length) }, err: null };
+    if (!m15.length || !h4.length || !d1.length) { res.err = 'الفريمات مش متاحة'; return res; }
+    var since = Date.now() - days * DAY;
+    var start = 0;
+    while (start < m15.length && m15[start].t < since) start++;
+    start = Math.max(start, 60);
+    var core = window.TradeFramesCore;
+    if (!core) { res.err = 'المحرك مش محمّل'; return res; }
+    for (var i = start; i < m15.length - 1; i++) {
+      var t = m15[i].t;
+      var d1s = capBefore(d1, t, DAY).slice(-90);
+      var h4s = capBefore(h4, t, H4).slice(-90);
+      var m15s = m15.slice(Math.max(0, i - 119), i + 1);
+      if (d1s.length < 6 || h4s.length < 6 || m15s.length < 25) continue;
+      var r;
+      try { r = core.analyze({ d1: d1s, h4: h4s, m15: m15s }); } catch (e) { continue; }
+      if (!r || !r.ok) continue;
+      var isLong = r.dir === 'up';
+      var entry = r.entry, stop = r.stop, tp1 = r.tp1, tp2 = r.tp2;
+      if (!isFinite(entry) || !isFinite(stop) || !isFinite(tp1) || !isFinite(tp2)) continue;
+      var risk = Math.abs(entry - stop);
+      if (!(risk > 0)) continue;
+      if (window.MarketHours && !window.MarketHours.open(asset.id, t)) continue;   // مفيش صفقة على شمعة من سوق مقفول
+      var r2 = Math.abs(tp2 - entry) / risk;
+      if (!(r2 >= 2)) continue;              // بوابة R≥2
+      // الدخول أمر معلّق على حد الزون: لازم السعر يلمسه الأول (مفيش دخول على السعر الحالي)
+      var fillI = null;
+      for (var f = i + 1; f < Math.min(m15.length, i + 1 + 96); f++) {
+        var cf = m15[f];
+        var touched = isLong ? cf.l <= entry : cf.h >= entry;
+        if (touched) { fillI = f; break; }
+        // لو السعر راح بعيد عن الزون قبل ما يلمسه، الأمر يتلغي
+        var away = isLong ? cf.c > entry + risk * 2 : cf.c < entry - risk * 2;
+        if (away) break;
+      }
+      if (fillI == null) continue;           // ما اتنفذش — مفيش صفقة أصلًا
+      var outcome = 'open', exitI = null;
+      for (var k = fillI; k < m15.length; k++) {
+        var cc = m15[k];
+        var hitStop = isLong ? cc.l <= stop : cc.h >= stop;
+        var hitTp2 = isLong ? cc.h >= tp2 : cc.l <= tp2;
+        if (hitStop) { outcome = 'loss'; exitI = k; break; }   // الستوب الأول دايمًا (متحفظ)
+        if (hitTp2) { outcome = 'win'; exitI = k; break; }
+      }
+      res.trades.push({ t: t, fillT: m15[fillI].t, dir: r.dir, entry: entry, stop: stop, tp1: tp1, tp2: tp2, r2: r2, outcome: outcome });
+      if (exitI != null) i = exitI;          // ما نفتحش صفقة جوه صفقة
+    }
+    return res;
+  }
+
+  function stats(list) {
+    var closed = list.filter(function (x) { return x.outcome !== 'open'; });
+    var wins = closed.filter(function (x) { return x.outcome === 'win'; });
+    var rs = closed.map(function (x) { return x.outcome === 'win' ? 2 : -1; });
+    var total = rs.reduce(function (a, b) { return a + b; }, 0);
+    var peak = 0, eq = 0, dd = 0;
+    rs.forEach(function (v) { eq += v; if (eq > peak) peak = eq; if (peak - eq > dd) dd = peak - eq; });
+    return {
+      n: closed.length, wins: wins.length, losses: closed.length - wins.length,
+      winRate: closed.length ? Math.round((wins.length / closed.length) * 100) : null,
+      avgR: closed.length ? total / closed.length : null,
+      totalR: total, maxDD: dd,
+      best: rs.length ? Math.max.apply(null, rs) : null,
+      worst: rs.length ? Math.min.apply(null, rs) : null,
+      open: list.length - closed.length
+    };
+  }
+
+  function rowHTML(name, st, days, err) {
+    if (err) return '<div class="bt-row"><b>' + esc(name) + '</b><span class="bt-empty">' + esc(err) + ' — مش هخترع نتايج</span></div>';
+    if (!st.n) return '<div class="bt-row"><b>' + esc(name) + '</b><span class="bt-empty">مفيش صفقات كاملة الشروط في الفترة دي</span></div>';
+    var wr = st.winRate == null ? '—' : st.winRate + '%';
+    return '<div class="bt-row"><div class="bt-top"><b>' + esc(name) + '</b><span class="bt-sample">' + st.n + ' صفقة · ' + days + ' يوم</span></div>' +
+      '<div class="bt-grid">' +
+      '<div><span>نسبة النجاح</span><b>' + wr + '</b></div>' +
+      '<div><span>كسبت</span><b class="up">' + st.wins + '</b></div>' +
+      '<div><span>خسرت</span><b class="down">' + st.losses + '</b></div>' +
+      '<div><span>متوسط R</span><b>' + (st.avgR > 0 ? '+' : '') + st.avgR.toFixed(2) + '</b></div>' +
+      '<div><span>مجموع R</span><b>' + (st.totalR > 0 ? '+' : '') + st.totalR.toFixed(2) + '</b></div>' +
+      '<div><span>أكبر تراجع</span><b class="down">-' + st.maxDD.toFixed(2) + 'R</b></div>' +
+      '<div><span>أفضل صفقة</span><b>+' + st.best.toFixed(1) + 'R</b></div>' +
+      '<div><span>أسوأ صفقة</span><b>' + st.worst.toFixed(1) + 'R</b></div>' +
+      '</div></div>';
+  }
+
+  async function run() {
+    var out = document.getElementById('frbt-out');
+    var btn = document.getElementById('frbt-run');
+    var days = parseInt(document.getElementById('frbt-window').value, 10) || 10;
+    if (btn) { btn.disabled = true; btn.textContent = 'بيختبر…'; }
+    var rows = [], all = [], totalN = 0;
+    for (var i = 0; i < IDS.length; i++) {
+      var a = byId(IDS[i]);
+      if (!a) continue;
+      if (out) out.innerHTML = '<div class="scan-box"><p>بيختبر ' + (i + 1) + ' من ' + IDS.length + ' — ' + esc(a.name) + '</p></div>' + rows.join('');
+      if (i > 0) await new Promise(function (r) { setTimeout(r, 900); });
+      var res;
+      try { res = await btAsset(a, days); } catch (e) { res = { name: a.name, trades: [], err: 'فشل جلب البيانات' }; }
+      var st = stats(res.trades || []);
+      totalN += st.n;
+      res.trades.forEach(function (t) { all.push(t); });
+      var frameNote = res.err ? '' : ' · الفريمات: يومي ' + (res.has.d1 ? '✓' : '✗') + ' · ٤س ' + (res.has.h4 ? '✓' : '✗') + ' · ١٥د ' + (res.has.m15 ? '✓' : '✗');
+      rows.push(rowHTML(res.name, st, days, res.err) + (frameNote ? '<div class="bt-tf">' + frameNote + '</div>' : ''));
+    }
+    var tot = stats(all);
+    var small = tot.n > 0 && tot.n < 10 ? '<div class="news-warn">عدد الصفقات قليل (' + tot.n + ') — النسبة دي مش دليل، خدها كإشارة أولية بس.</div>' : '';
+    if (out) {
+      out.innerHTML = '<div class="bt-note">نتيجة اختبار على بيانات تاريخية — مش توقع ولا وعد. إجمالي الصفقات المختبرة: ' + tot.n + ' صفقة على ' + days + ' يوم.</div>' +
+        (tot.n ? '<div class="bt-row"><div class="bt-top"><b>الإجمالي</b><span class="bt-sample">' + tot.n + ' صفقة · ' + days + ' يوم</span></div><div class="bt-grid">' +
+          '<div><span>نسبة النجاح</span><b>' + (tot.winRate == null ? '—' : tot.winRate + '%') + '</b></div>' +
+          '<div><span>كسبت</span><b class="up">' + tot.wins + '</b></div>' +
+          '<div><span>خسرت</span><b class="down">' + tot.losses + '</b></div>' +
+          '<div><span>متوسط R</span><b>' + (tot.avgR > 0 ? '+' : '') + tot.avgR.toFixed(2) + '</b></div>' +
+          '<div><span>مجموع R</span><b>' + (tot.totalR > 0 ? '+' : '') + tot.totalR.toFixed(2) + '</b></div>' +
+          '<div><span>أكبر تراجع</span><b class="down">-' + tot.maxDD.toFixed(2) + 'R</b></div>' +
+          '<div><span>أفضل صفقة</span><b>+' + tot.best.toFixed(1) + 'R</b></div>' +
+          '<div><span>أسوأ صفقة</span><b>' + tot.worst.toFixed(1) + 'R</b></div>' +
+          '</div></div>' : '') + small + rows.join('');
+    }
+    if (btn) { btn.disabled = false; btn.textContent = 'شغّل الاختبار'; }
+  }
+
+  window.FramesBacktest = { run: run };
+  var b = document.getElementById('frbt-run');
+  if (b && !b.dataset.bound) { b.dataset.bound = '1'; b.addEventListener('click', function () { run().catch(function () {}); }); }
+})();
+</script>
+
+
+<script>
+/* market_hours.js — ساعات السوق: الفوركس/الدهب/المؤشرات مش ٢٤ ساعة، والكريبتو ٢٤/٧ */
+(function () {
+  'use strict';
+  // الفوركس والدهب والمؤشرات: من الأحد ٢٢:٠٠ UTC لحد الجمعة ٢١:٠٠ UTC،
+  // وفيه إغلاق يومي ٢١:٠٠–٢٢:٠٠ UTC (تسوية اليوم في نيويورك).
+  function isCrypto(id) { return id === 'c-btc'; }
+
+  function open(id, ms) {
+    if (isCrypto(id)) return true;
+    var d = new Date(ms);
+    var day = d.getUTCDay();     // 0=الأحد ... 6=السبت
+    var h = d.getUTCHours();
+    if (day === 6) return false;              // السبت كله مقفول
+    if (day === 0) return h >= 23;            // يفتح الاثنين ٠١:٠٠ القاهرة = الأحد ٢٣:٠٠ UTC
+    if (day === 5) return h < 22;             // يقفل السبت ٠٠:٠٠ القاهرة = الجمعة ٢٢:٠٠ UTC
+    if (h === 22) return false;               // استراحة يومية ٠٠:٠٠–٠١:٠٠ القاهرة
+    return true;
+  }
+
+  function lastCloseLabel(ms) {
+    var d = new Date(ms);
+    var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    var months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    // اعرض بتوقيت القاهرة
+    var c = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d);
+    var p = {};
+    c.forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
+    return days[d.getUTCDay()] + ' ' + (+p.day) + ' ' + months[(+p.month) - 1] + ' — ' + p.hour + ':' + p.minute + ' (القاهرة)';
+  }
+
+  window.MarketHours = { open: open, isCrypto: isCrypto, lastCloseLabel: lastCloseLabel };
+})();
+</script>
+
+<script>
+/* tv_mount.js — أسعار أوندا عبر تريدنج فيو (الرقم الظاهر من فيد أوندا نفسه) */
+(function () {
+  'use strict';
+  var MAP = {
+    'f-xau': 'OANDA:XAUUSD',
+    'c-btc': 'OANDA:BTCUSD',
+    'f-eurusd': 'OANDA:EURUSD',
+    'f-usdcad': 'OANDA:USDCAD',
+    'f-dxy': 'TVC:DXY',
+    'f-wti': 'OANDA:WTICOUSD'
+  };
+  function sym(id) { return MAP[id] || null; }
+
+  function addScript(host, src, cfg) {
+    var sc = document.createElement('script');
+    sc.type = 'text/javascript';
+    sc.async = true;
+    sc.src = src;
+    sc.innerHTML = JSON.stringify(cfg);
+    host.appendChild(sc);
+  }
+
+  function mountMini(el) {
+    var id = el.getAttribute('data-tv');
+    var s = sym(id);
+    el.setAttribute('data-tvm', '1');
+    if (!s) { el.innerHTML = '<div class="tv-src-note">مش متاح على أوندا</div>'; return; }
+    var box = document.createElement('div');
+    box.className = 'tradingview-widget-container';
+    box.style.height = '74px';
+    var inner = document.createElement('div');
+    inner.className = 'tradingview-widget-container__widget';
+    box.appendChild(inner);
+    el.appendChild(box);
+    addScript(box, 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js', {
+      symbol: s, width: '100%', height: '74', locale: 'ar', dateRange: '1D',
+      colorTheme: 'dark', isTransparent: true, autosize: true, largeChartUrl: ''
+    });
+    // لو الفيد ما وصلش: «السعر مش متاح دلوقتي» بدل ما يفضل فاضي
+    setTimeout(function () {
+      if (!el.querySelector('iframe')) {
+        el.innerHTML = '<div class="tv-src-note">السعر مش متاح دلوقتي — فيد أوندا ما وصلش</div>';
+      }
+    }, 12000);
+  }
+
+  function mountChart(el) {
+    var id = el.getAttribute('data-tvchart');
+    var s = sym(id);
+    el.setAttribute('data-tvm', '1');
+    if (!s) { el.innerHTML = '<div class="tv-src-note">الأصل ده مش متاح على أوندا — الشارت مش هيتعرض.</div>'; return; }
+    var box = document.createElement('div');
+    box.className = 'tradingview-widget-container';
+    box.style.height = '320px';
+    var inner = document.createElement('div');
+    inner.className = 'tradingview-widget-container__widget';
+    box.appendChild(inner);
+    el.appendChild(box);
+    addScript(box, 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js', {
+      symbol: s, interval: '15', timezone: 'Africa/Cairo', theme: 'dark', style: '1',
+      locale: 'ar', autosize: true, hide_side_toolbar: true, allow_symbol_change: false,
+      support_host: 'https://www.tradingview.com'
+    });
+  }
+
+  function sweep() {
+    var i;
+    var minis = document.querySelectorAll('[data-tv]:not([data-tvm])');
+    for (i = 0; i < minis.length && i < 3; i++) mountMini(minis[i]);
+    var charts = document.querySelectorAll('[data-tvchart]:not([data-tvm])');
+    for (i = 0; i < charts.length && i < 1; i++) mountChart(charts[i]);
+  }
+  setInterval(sweep, 1200);
+  document.addEventListener('DOMContentLoaded', sweep);
+  window.TVPrice = { sym: sym, sweep: sweep };
+})();
+</script>
+<script>
+/* sess_class.js — نوع كل جلسة بعد ما تقفل: صاعدة / هابطة / عرضية / متعارضة */
+(function () {
+  'use strict';
+  var CAIRO = 'Africa/Cairo';
+  var SESS = [
+    { id: 'sydney', name: 'سيدني', tz: 'Australia/Sydney', open: '08:00', close: '17:00' },
+    { id: 'tokyo', name: 'طوكيو', tz: 'Asia/Tokyo', open: '09:00', close: '18:00' },
+    { id: 'london', name: 'لندن', tz: 'Europe/London', open: '08:00', close: '16:30' },
+    { id: 'ny', name: 'نيويورك', tz: 'America/New_York', open: '08:00', close: '17:00' }
+  ];
+  var IDS = ['f-xau', 'c-btc', 'f-eurusd', 'f-usdcad', 'f-dxy', 'f-wti'];
+
+  function partsIn(tz, date) {
+    var dtf = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    var p = {};
+    dtf.formatToParts(date).forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
+    return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, min: +p.minute, s: +p.second };
+  }
+  function offsetMs(tz, date) {
+    var p = partsIn(tz, date);
+    return Date.UTC(p.y, p.m - 1, p.d, p.h, p.min, p.s) - date.getTime();
+  }
+  function wallToUtc(y, m, d, hh, mm, tz) {
+    var guess = Date.UTC(y, m - 1, d, hh, mm);
+    for (var i = 0; i < 3; i++) { guess = Date.UTC(y, m - 1, d, hh, mm) - offsetMs(tz, new Date(guess)); }
+    return guess;
+  }
+  function hm(t) { var a = t.split(':'); return { h: +a[0], m: +a[1] }; }
+  function cairoHM(ms) { return new Intl.DateTimeFormat('en-GB', { timeZone: CAIRO, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)); }
+
+  function sessionsOf(sess, nowMs, count) {
+    var out = [];
+    var p = partsIn(sess.tz, new Date(nowMs));
+    var o = hm(sess.open), c = hm(sess.close);
+    for (var k = 0; k < count + 2 && out.length < count; k++) {
+      var day = new Date(Date.UTC(p.y, p.m - 1, p.d) - k * 864e5);
+      var y = day.getUTCFullYear(), mo = day.getUTCMonth() + 1, da = day.getUTCDate();
+      var st = wallToUtc(y, mo, da, o.h, o.m, sess.tz);
+      var en = wallToUtc(y, mo, da, c.h, c.m, sess.tz);
+      if (en <= st) en += 864e5;
+      if (en <= nowMs) out.push({ start: st, end: en });
+    }
+    return out;
+  }
+
+  function moveFor(bars, start, end) {
+    var o = null, c = null;
+    for (var i = 0; i < bars.length; i++) {
+      if (bars[i].t >= start && o == null) o = bars[i].o;
+      if (bars[i].t <= end) c = bars[i].c;
+    }
+    if (o == null || c == null || !(o > 0)) return null;
+    return ((c - o) / o) * 100;
+  }
+
+  function classify(moves) {
+    var vals = moves.filter(function (v) { return v != null; });
+    if (vals.length < 4) return { label: 'بيانات ناقصة', cls: 'flat' };
+    var up = vals.filter(function (v) { return v > 0.05; }).length;
+    var dn = vals.filter(function (v) { return v < -0.05; }).length;
+    var avg = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+    var max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
+    var label, cls;
+    if (up === 3 && dn === 3) { label = 'متعارضة'; cls = 'mix'; }
+    else if (up >= 4) { label = 'صاعدة'; cls = 'up'; }
+    else if (dn >= 4) { label = 'هابطة'; cls = 'down'; }
+    else if (Math.abs(avg) < 0.3) { label = 'عرضية'; cls = 'flat'; }
+    else { label = avg > 0 ? 'صاعدة' : 'هابطة'; cls = avg > 0 ? 'up' : 'down'; }
+    return { label: label, cls: cls, avg: avg, max: max, min: min, n: vals.length };
+  }
+
+  var cache = null, cacheAt = 0, busy = false;
+
+  async function loadBars() {
+    var out = {};
+    for (var i = 0; i < IDS.length; i++) {
+      var a = window.byId ? window.byId(IDS[i]) : null;
+      if (!a) continue;
+      try { out[a.id] = await window.TradeData.candlesFor(a, '1h', 240); } catch (e) { out[a.id] = null; }
+      await new Promise(function (r) { setTimeout(r, 350); });
+    }
+    return out;
+  }
+
+  function render(host, bars) {
+    var now = Date.now();
+    var html = '<div class="sc-h">نوع الجلسات اللي خلصت (آخر ٣ لكل جلسة)</div>';
+    SESS.forEach(function (s) {
+      var list = sessionsOf(s, now, 3);
+      html += '<div class="sc-row"><div class="sc-name">' + s.name + '</div>';
+      if (!list.length) { html += '<div class="sc-item">مفيش جلسات خلصت</div></div>'; return; }
+      list.forEach(function (w) {
+        var moves = IDS.map(function (id) { return bars[id] ? moveFor(bars[id], w.start, w.end) : null; });
+        var c = classify(moves);
+        html += '<div class="sc-item"><span class="sc-when">' + cairoHM(w.start) + '–' + cairoHM(w.end) + '</span>' +
+          '<span class="sc-tag ' + c.cls + '">' + c.label + '</span>' +
+          (c.avg != null ? '<span class="sc-num">متوسط ' + (c.avg > 0 ? '+' : '') + c.avg.toFixed(2) + '% · أقوى ' + c.max.toFixed(2) + '% · أضعف ' + c.min.toFixed(2) + '%</span>' : '') +
+          '</div>';
+      });
+      html += '</div>';
+    });
+    // الجلسة الشغالة والجاية
+    var live = SESS.map(function (s) {
+      var p = partsIn(s.tz, new Date(now));
+      var o = hm(s.open), c = hm(s.close);
+      var st = wallToUtc(p.y, p.m, p.d, o.h, o.m, s.tz);
+      var en = wallToUtc(p.y, p.m, p.d, c.h, c.m, s.tz);
+      if (en <= st) en += 864e5;
+      if (now >= en) { st += 864e5; en += 864e5; }
+      var on = now >= st && now < en;
+      return { name: s.name, on: on, from: cairoHM(st), to: cairoHM(en) };
+    });
+    html += '<div class="sc-live">' + live.map(function (x) {
+      return '<span class="sc-pill ' + (x.on ? 'on' : '') + '">' + x.name + ': ' + (x.on ? 'شغالة — لسه بتتحرك (' + x.from + '–' + x.to + ')' : 'لم تبدأ / خلصت (' + x.from + '–' + x.to + ')') + '</span>';
+    }).join('') + '</div>';
+    host.innerHTML = html;
+  }
+
+  async function run(force) {
+    var host = document.getElementById('sess-class');
+    if (!host || busy) return;
+    if (!force && cache && Date.now() - cacheAt < 5 * 60 * 1000) { render(host, cache); return; }
+    busy = true;
+    host.innerHTML = '<div class="sc-h">بحسب نوع الجلسات من حركة الأصول…</div>';
+    try {
+      cache = await loadBars();
+      cacheAt = Date.now();
+      render(host, cache);
+    } catch (e) {
+      host.innerHTML = '<div class="sc-h">تعذر حساب نوع الجلسات دلوقتي — البيانات مش متاحة.</div>';
+    } finally { busy = false; }
+  }
+
+  window.SessionClass = { run: run };
+  setInterval(function () { run(false); }, 5 * 60 * 1000);
+  setTimeout(function () { run(false); }, 4000);
+})();
+</script>
+
+<script>
+/* market_status.js — حالة السوق دلوقتي + عدّاد لفتح/قفل السوق، بتوقيت القاهرة */
+(function () {
+  'use strict';
+  function fmtDur(ms) {
+    if (ms <= 0) return '0';
+    var m = Math.floor(ms / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    if (d > 0) return d + ' يوم و' + (h % 24) + ' ساعة';
+    if (h > 0) return h + ' ساعة و' + (m % 60) + ' دقيقة';
+    return m + ' دقيقة';
+  }
+  function cairo(ms) {
+    return new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', weekday: 'long', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms));
+  }
+  // يلاقي أقرب لحظة تغيّر حالة السوق (فتح أو قفل) لسوق الفوركس
+  function nextChange(nowMs) {
+    var step = 60000;
+    var t = nowMs;
+    var openNow = window.MarketHours.open('f-xau', t);
+    for (var i = 0; i < 60 * 24 * 8; i++) {
+      t += step;
+      if (window.MarketHours.open('f-xau', t) !== openNow) return t;
+    }
+    return null;
+  }
+  function stateLabel(nowMs) {
+    var d = new Date(nowMs);
+    var day = d.getUTCDay(), h = d.getUTCHours();
+    if (window.MarketHours.open('f-xau', nowMs)) return { txt: 'مفتوح', cls: 'open' };
+    if (day >= 1 && day <= 4 && h === 22) return { txt: 'استراحة يومية', cls: 'break' };
+    return { txt: 'مغلق', cls: 'closed' };
+  }
+  function render() {
+    var host = document.getElementById('mkt-status');
+    if (!host || !window.MarketHours) return;
+    var now = Date.now();
+    var st = stateLabel(now);
+    var next = nextChange(now);
+    var extra = '';
+    if (next) extra = (st.txt === 'مفتوح' ? 'يقفل بعد ' : 'يفتح ') + fmtDur(next - now) + ' — ' + cairo(next);
+    host.innerHTML = '<div class="ms-row"><span class="ms-dot ' + st.cls + '"></span><b>' + st.txt + '</b>' +
+      '<span class="ms-clock" dir="ltr">' + cairo(now) + ' (القاهرة)</span></div>' +
+      '<div class="ms-sub">' + extra + '</div>' +
+      '<div class="ms-sub">افتتاح الأسبوع الاثنين ٠١:٠٠ · إغلاق الأسبوع السبت ٠٠:٠٠ · استراحة يومية ٠٠:٠٠–٠١:٠٠ (بتوقيت القاهرة). الكريبتو ٢٤/٧.</div>';
+  }
+  setInterval(render, 1000);
+  setTimeout(render, 800);
+})();
+</script>
+
+<script>
+/* sub.js — الاشتراك والقفل بعد التجربة (٥ أيام) */
+(function () {
+  'use strict';
+  var API = 'https://market-bot.sellysoly.workers.dev';
+  var LOCKED = ['opps', 'scalp', 'swing', 'frames'];
+  var KEY = 'islam-sub-email';
+  var state = { loaded: false, status: null, email: null };
+
+  function el(id) { return document.getElementById(id); }
+  function daysLeft(iso) {
+    if (!iso) return null;
+    var end = new Date(iso + 'T23:59:59');
+    return Math.ceil((end - new Date()) / 86400000);
+  }
+  function renderState() {
+    var host = el('sub-state');
+    if (!host) return;
+    if (!state.email) { host.innerHTML = '<b>مفيش بريد مسجل</b><div class="sub-fine">اكتب بريدك تحت وشوف حالة اشتراكك.</div>'; return; }
+    var st = state.status;
+    if (!st || !st.found) {
+      host.innerHTML = '<b>الحساب مش مسجل</b><div class="sub-fine">' + state.email + ' — لسه ما اتعملوش حساب. ابعت /link بريدك للبوت عشان يبتدي العد.</div>';
+      return;
+    }
+    if (st.state === 'paid') host.innerHTML = '<b>مشترك ✅</b><div class="sub-fine">ساري لحد ' + (st.paid_until || '—') + ' · ' + (daysLeft(st.paid_until) || 0) + ' يوم فاضل.</div>';
+    else if (st.state === 'trial') host.innerHTML = '<b>تجربة</b><div class="sub-fine">فاضل ' + (daysLeft(st.trial_end) || 0) + ' يوم (لحد ' + (st.trial_end || '—') + ').</div>';
+    else host.innerHTML = '<b>منتهي</b><div class="sub-fine">التجربة خلصت — اشترك عشان تكمل.</div>';
+  }
+  function isLocked() {
+    if (!state.email) return false;                 // مفيش بريد = مفيش قفل (عينة)
+    var st = state.status;
+    if (!st || !st.found) return false;
+    return st.state === 'expired';
+  }
+  function lockHTML(name) {
+    return '<div class="locked-screen"><b>التجربة خلصت — اشترك عشان تكمل</b>' +
+      '<p>تاب «' + name + '» والإشعارات بيتقفلوا بعد التجربة. السوق والحاسبة والاختبار فاضلين مفتوحين كعينة.</p>' +
+      '<div class="sub-actions" style="justify-content:center"><a class="btn primary small" href="https://t.me/tdaol_market_bot" target="_blank" rel="noopener">فعّل من البوت</a></div></div>';
+  }
+  var NAMES = { opps: 'الفرص', scalp: 'سكالبينج', swing: 'سوينج', frames: 'صفقات ذهبية' };
+
+  function applyLock() {
+    LOCKED.forEach(function (v) {
+      var sec = document.getElementById('view-' + v);
+      if (!sec) return;
+      var box = sec.querySelector('.lock-holder');
+      if (isLocked()) {
+        if (!box) {
+          box = document.createElement('div');
+          box.className = 'lock-holder';
+          sec.insertBefore(box, sec.firstChild);
+        }
+        box.innerHTML = lockHTML(NAMES[v] || v);
+        sec.setAttribute('data-locked', '1');
+      } else {
+        if (box) box.remove();
+        sec.removeAttribute('data-locked');
+      }
+    });
+  }
+
+  function loadStatus() {
+    var email = (el('sub-email') && el('sub-email').value || localStorage.getItem(KEY) || '').trim().toLowerCase();
+    if (!email) { state.email = null; renderState(); applyLock(); return; }
+    state.email = email;
+    localStorage.setItem(KEY, email);
+    fetch(API + '/status?email=' + encodeURIComponent(email)).then(function (r) { return r.json(); })
+      .then(function (j) { state.status = j; state.loaded = true; renderState(); applyLock(); })
+      .catch(function () { state.status = null; renderState(); });
+  }
+
+  function sendProof() {
+    var msg = el('sub-msg');
+    if (!state.email) { if (msg) msg.textContent = 'اكتب بريدك الأول.'; return; }
+    var ref = window.prompt('رقم عملية التحويل أو أي مرجع للإثبات (اختياري):', '');
+    fetch(API + '/payment', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: state.email, amount: 15, proof: ref || '' })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (msg) msg.textContent = j && j.ok ? 'وصل الطلب ✅ التفعيل يدوي بعد المراجعة.' : 'حصلت مشكلة — جرّب تاني.';
+    }).catch(function () { if (msg) msg.textContent = 'مش قادر أوصل للسيرفر دلوقتي.'; });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var e = el('sub-email');
+    if (e) e.value = localStorage.getItem(KEY) || '';
+    var c = el('sub-check');
+    if (c) c.addEventListener('click', loadStatus);
+    var s = el('sub-send');
+    if (s) s.addEventListener('click', sendProof);
+    loadStatus();
+    setInterval(function () { if (state.email) loadStatus(); }, 5 * 60 * 1000);
+  });
+  window.SubState = { load: loadStatus, locked: isLocked };
+})();
+</script>
+
+<script>
+/* adv_chart2.js — شارت التحليل بطبقات كاملة (lightweight-charts) */
+(function () {
+  'use strict';
+  var CDN = 'https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';
+  var chart = null, series = null, host = null, curBars = null;
+  var L = { sr: true, ext: true, int: true, bsl: true, sweep: true, eq: true, fvg: true, ob: true, brk: true, bos: true, pd: true, idm: true };
+
+  function ensureLib() {
+    return new Promise(function (res, rej) {
+      if (window.LightweightCharts) return res(window.LightweightCharts);
+      var s = document.createElement('script');
+      s.src = CDN; s.async = true;
+      s.onload = function () { res(window.LightweightCharts); };
+      s.onerror = function () { rej(new Error('lib')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function pivots(bars, k) {
+    var out = [];
+    for (var i = k; i < bars.length - k; i++) {
+      var isH = true, isL = true;
+      for (var j = i - k; j <= i + k; j++) {
+        if (j === i) continue;
+        if (bars[j].h >= bars[i].h) isH = false;
+        if (bars[j].l <= bars[i].l) isL = false;
+      }
+      if (isH) out.push({ i: i, t: bars[i].t, price: bars[i].h, kind: 'H' });
+      if (isL) out.push({ i: i, t: bars[i].t, price: bars[i].l, kind: 'L' });
+    }
+    return out;
+  }
+
+  var labeled = [];
+  function line(price, color, style, title, width) {
+    if (!series || !isFinite(price)) return;
+    // مانع تكدّس الأسعار على المحور: لو فيه خط قريب بنرسم الخط من غير لافتة
+    var near = labeled.some(function (p) { return Math.abs(p - price) / (price || 1) < 0.0035; });
+    if (!near && labeled.length < 7) labeled.push(price);
+    series.createPriceLine({ price: price, color: color, lineWidth: width || 1, lineStyle: style, axisLabelVisible: !near && labeled.length <= 7, title: near ? '' : title });
+  }
+
+  function render() {
+    if (!host || !curBars || !window.LightweightCharts) return;
+    var LC = window.LightweightCharts;
+    if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
+    host.innerHTML = '';
+    chart = LC.createChart(host, {
+      height: 380,
+      layout: { background: { color: 'transparent' }, textColor: '#8FA3B8', fontSize: 10 },
+      grid: { vertLines: { color: '#16232F' }, horzLines: { color: '#16232F' } },
+      rightPriceScale: { borderColor: '#25384F' },
+      timeScale: { borderColor: '#25384F' }
+    });
+    series = chart.addCandlestickSeries({ upColor: '#16C784', downColor: '#EA3943', borderVisible: false, wickUpColor: '#16C784', wickDownColor: '#EA3943' });
+    series.setData(curBars.map(function (b) { return { time: Math.floor(b.t / 1000), open: b.o, high: b.h, low: b.l, close: b.c }; }));
+
+    labeled = [];
+    var pv = pivots(curBars, 3);
+    var highs = pv.filter(function (p) { return p.kind === 'H'; });
+    var lows = pv.filter(function (p) { return p.kind === 'L'; });
+    var marks = [];
+
+    // ١) دعم ومقاومة
+    if (L.sr) {
+      var prices = pv.map(function (p) { return p.price; }).sort(function (a, b) { return a - b; });
+      if (prices.length) {
+        var span = (prices[prices.length - 1] - prices[0]) || 1, tol = span * 0.004, groups = [];
+        prices.forEach(function (p) {
+          var g = groups[groups.length - 1];
+          if (g && Math.abs(p - g.sum / g.n) <= tol) { g.sum += p; g.n++; } else groups.push({ sum: p, n: 1 });
+        });
+        groups.filter(function (g) { return g.n >= 2; })
+          .sort(function (a, b) { return b.n - a.n; }).slice(0, 5)
+          .forEach(function (g) { line(g.sum / g.n, '#3EA6FF99', 2, 'دعم/مقاومة S/R ×' + g.n); });
+      }
+    }
+
+    // ٢) هيكل خارجي + ٣) داخلي
+    var extH = null, extL = null;
+    curBars.forEach(function (b) { if (!extH || b.h > extH.h) extH = b; if (!extL || b.l < extL.l) extL = b; });
+    if (L.ext) {
+      if (extH) { line(extH.h, '#FFB020', 0, 'قمة خارجية Ext.H'); marks.push({ time: Math.floor(extH.t / 1000), position: 'aboveBar', color: '#FFB020', shape: 'circle', text: '0' }); }
+      if (extL) { line(extL.l, '#FFB020', 0, 'قاع خارجي Ext.L'); marks.push({ time: Math.floor(extL.t / 1000), position: 'belowBar', color: '#FFB020', shape: 'circle', text: '0' }); }
+    }
+    if (L.int) {
+      pv.slice(-24).forEach(function (p) {
+        marks.push({ time: Math.floor(p.t / 1000), position: p.kind === 'H' ? 'aboveBar' : 'belowBar', color: '#16C784', shape: 'circle', text: '' });
+      });
+    }
+
+    // ٤) السيولة BSL / SSL
+    if (L.bsl) {
+      var lastH = highs.length ? highs[highs.length - 1] : null;
+      var lastL = lows.length ? lows[lows.length - 1] : null;
+      if (lastH) line(lastH.price, '#8FA3B8AA', 1, 'سيولة BSL');
+      if (lastL) line(lastL.l ? lastL.l : lastL.price, '#8FA3B8AA', 1, 'سيولة SSL');
+    }
+
+    // ٥) سحب السيولة
+    if (L.sweep) {
+      var levels = highs.slice(-6).map(function (p) { return p.price; }).concat(lows.slice(-6).map(function (p) { return p.price; }));
+      curBars.slice(-60).forEach(function (b) {
+        levels.forEach(function (lv) {
+          if (b.h > lv && b.c < lv) marks.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#FF6B6B', shape: 'arrowDown', text: 'سحب سيولة Sweep' });
+          if (b.l < lv && b.c > lv) marks.push({ time: Math.floor(b.t / 1000), position: 'belowBar', color: '#FF6B6B', shape: 'arrowUp', text: 'سحب سيولة Sweep' });
+        });
+      });
+    }
+
+    // ٦) EQH / EQL
+    if (L.eq) {
+      function equalPair(list, label) {
+        for (var i = list.length - 1; i > 0; i--) {
+          for (var j = i - 1; j >= 0; j--) {
+            if (Math.abs(list[i].price - list[j].price) < (Math.abs(extH.h - extL.l) * 0.0015)) {
+              line(list[i].price, '#B06BFF', 1, label);
+              return;
+            }
+          }
+        }
+      }
+      equalPair(highs, 'قمم متساوية EQH');
+      equalPair(lows, 'قيعان متساوية EQL');
+    }
+
+    // ٧) FVG
+    if (L.fvg) {
+      var gs = [];
+      for (var i = 2; i < curBars.length; i++) {
+        var a = curBars[i - 2], c = curBars[i];
+        if (c.l > a.h) gs.push({ top: c.l, bottom: a.h });
+        if (c.h < a.l) gs.push({ top: a.l, bottom: c.h });
+      }
+      gs.slice(-2).forEach(function (g) {
+        line(g.top, '#16C78466', 3, 'فجوة FVG');
+        line(g.bottom, '#16C78466', 3, '');
+      });
+    }
+
+    // ٨) أوردر بلوك + ٩) بريكر
+    if (L.ob) {
+      var obs = [];
+      for (var k = 2; k < curBars.length - 1; k++) {
+        var cc = curBars[k], nn = curBars[k + 1];
+        var strong = Math.abs(nn.c - nn.o) > Math.abs(cc.c - cc.o) * 1.8;
+        if (!strong) continue;
+        if (cc.c < cc.o && nn.c > nn.o) obs.push({ top: Math.max(cc.o, cc.c), bottom: cc.l, type: 'طلب Demand' });
+        if (cc.c > cc.o && nn.c < nn.o) obs.push({ top: cc.h, bottom: Math.min(cc.o, cc.c), type: 'عرض Supply' });
+      }
+      obs.slice(-2).forEach(function (z) {
+        line(z.top, z.type.indexOf('طلب') >= 0 ? '#16C78488' : '#EA394388', 0, 'أوردر بلوك OB · ' + z.type);
+        line(z.bottom, z.type.indexOf('طلب') >= 0 ? '#16C78488' : '#EA394388', 0, '');
+      });
+      if (L.brk && obs.length) {
+        var lastOb = obs[obs.length - 1];
+        line(lastOb.bottom, '#FFB02088', 1, 'بريكر BR');
+      }
+    }
+
+    // ١٠) BOS / CHoCH
+    if (L.bos) {
+      var lastPH = highs.length ? highs[highs.length - 1] : null;
+      var lastPL = lows.length ? lows[lows.length - 1] : null;
+      curBars.slice(-40).forEach(function (b) {
+        if (lastPH && b.c > lastPH.price) marks.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#3EA6FF', shape: 'label', text: 'كسر هيكل BOS' });
+        if (lastPL && b.c < lastPL.price) marks.push({ time: Math.floor(b.t / 1000), position: 'belowBar', color: '#3EA6FF', shape: 'label', text: 'تغير هيكل CHoCH' });
+      });
+    }
+
+    // ١١) Premium / Discount
+    if (L.pd) {
+      var hi = extH ? extH.h : null, lo = extL ? extL.l : null;
+      if (hi && lo) {
+        line(hi, '#EA394355', 3, 'غالي Premium');
+        line((hi + lo) / 2, '#8FA3B877', 3, 'النص 50%');
+        line(lo, '#16C78455', 3, 'رخيص Discount');
+      }
+    }
+
+    // ١٢) IDM
+    if (L.idm && pv.length >= 2) {
+      var idm = pv[pv.length - 2];
+      line(idm.price, '#B06BFF', 1, 'اندوسمنت IDM');
+    }
+
+    if (marks.length) series.setMarkers(marks.slice(-60));
+    chart.timeScale().fitContent();
+  }
+
+  var TOGGLES = [
+    ['sr', 'دعم/مقاومة S/R'], ['ext', 'هيكل خارجي Ext'], ['int', 'هيكل داخلي Int'],
+    ['bsl', 'سيولة BSL/SSL'], ['sweep', 'سحب سيولة Sweep'], ['eq', 'قمم/قيعان متساوية EQH/EQL'],
+    ['fvg', 'فجوة FVG'], ['ob', 'أوردر بلوك OB'], ['brk', 'بريكر BR'], ['bos', 'BOS/CHoCH'],
+    ['pd', 'غالي/رخيص P/D'], ['idm', 'IDM']
+  ];
+
+  function togglesHTML() {
+    return '<div class="adv-toggles">' + TOGGLES.map(function (x) {
+      return '<label class="adv-tg"><input type="checkbox" data-layer="' + x[0] + '"' + (L[x[0]] ? ' checked' : '') + '> ' + x[1] + '</label>';
+    }).join('') + '</div>';
+  }
+
+  async function mount(assetId) {
+    var outer = document.getElementById('adv-chart');
+    if (!outer) return;
+    outer.innerHTML = '<div class="adv-toggles">بحمّل الشارت…</div>';
+    try { await ensureLib(); } catch (e) { outer.innerHTML = '<div class="tv-src-note">مكتبة الشارت مش متاحة دلوقتي.</div>'; return; }
+    var asset = window.byId ? window.byId(assetId) : null;
+    if (!asset) { outer.innerHTML = '<div class="tv-src-note">مفيش بيانات للأصل ده.</div>'; return; }
+    try { curBars = await window.TradeData.candlesFor(asset, '15m', 220); } catch (e) { curBars = null; }
+    if (!curBars || !curBars.length) { outer.innerHTML = '<div class="tv-src-note">الشمعات مش متاحة دلوقتي.</div>'; return; }
+    outer.innerHTML = togglesHTML() + '<div id="adv-chart-host" style="height:380px"></div>';
+    host = document.getElementById('adv-chart-host');
+    render();
+    outer.querySelectorAll('[data-layer]').forEach(function (cb) {
+      cb.addEventListener('change', function () { L[cb.getAttribute('data-layer')] = cb.checked; render(); });
+    });
+  }
+
+  window.AdvChart = { mount: mount };
+  var obs = new MutationObserver(function () {
+    var h = document.getElementById('adv-chart');
+    if (h && h.getAttribute('data-mounted') !== '1') {
+      var id = h.getAttribute('data-asset');
+      if (id) { h.setAttribute('data-mounted', '1'); mount(id); }
+    }
+  });
+  document.addEventListener('DOMContentLoaded', function () { obs.observe(document.body, { childList: true, subtree: true }); });
+})();
+</script>
+
+
+<script>
+/* scan.js — «حلّل شارتي»: قراءة صور الشارت بالـAI + تحقق من السوق + قرار confluence على شموع حقيقية */
+(function () {
+  'use strict';
+  var API = 'https://market-bot.sellysoly.workers.dev';
+  var files = { h1: null, m5: null, h3: null };
+  var busy = false;
+
+  function el(id) { return document.getElementById(id); }
+  function num(v) { return isFinite(v) ? v : null; }
+  function fmt(v, d) { if (!isFinite(v)) return '—'; var a = Math.abs(v); var dd = d != null ? d : (a >= 1000 ? 2 : a >= 100 ? 2 : a >= 1 ? 3 : 5); return v.toFixed(dd); }
+
+  /* ---------- مؤشرات ---------- */
+  function ema(arr, n) {
+    var k = 2 / (n + 1), out = [], prev = null;
+    for (var i = 0; i < arr.length; i++) {
+      var v = arr[i];
+      if (prev === null) { prev = v; out.push(v); continue; }
+      prev = v * k + prev * (1 - k); out.push(prev);
+    }
+    return out;
+  }
+  function rsi(closes, n) {
+    if (closes.length < n + 1) return null;
+    var g = 0, l = 0;
+    for (var i = closes.length - n; i < closes.length; i++) {
+      var d = closes[i] - closes[i - 1];
+      if (d >= 0) g += d; else l -= d;
+    }
+    var rs = l === 0 ? 100 : g / l;
+    return 100 - 100 / (1 + rs);
+  }
+  function macdHist(closes) {
+    if (closes.length < 40) return null;
+    var e12 = ema(closes, 12), e26 = ema(closes, 26);
+    var line = closes.map(function (_, i) { return e12[i] - e26[i]; });
+    var sig = ema(line, 9);
+    var h = line[line.length - 1] - sig[sig.length - 1];
+    var hPrev = line[line.length - 2] - sig[sig.length - 2];
+    return { h: h, rising: h > hPrev };
+  }
+  function atr(bars, n) {
+    if (bars.length < n + 1) return null;
+    var s = 0;
+    for (var i = bars.length - n; i < bars.length; i++) {
+      var tr = Math.max(bars[i].h - bars[i].l, Math.abs(bars[i].h - bars[i - 1].c), Math.abs(bars[i].l - bars[i - 1].c));
+      s += tr;
+    }
+    return s / n;
+  }
+  function pivots(bars, k) {
+    var out = [];
+    for (var i = k; i < bars.length - k; i++) {
+      var isH = true, isL = true;
+      for (var j = i - k; j <= i + k; j++) {
+        if (j === i) continue;
+        if (bars[j].h >= bars[i].h) isH = false;
+        if (bars[j].l <= bars[i].l) isL = false;
+      }
+      if (isH) out.push({ i: i, t: bars[i].t, price: bars[i].h, kind: 'H' });
+      if (isL) out.push({ i: i, t: bars[i].t, price: bars[i].l, kind: 'L' });
+    }
+    return out;
+  }
+  function lastSwing(pv, kind) { for (var i = pv.length - 1; i >= 0; i--) if (pv[i].kind === kind) return pv[i]; return null; }
+  function eqLevels(pv, kind) {
+    var xs = pv.filter(function (p) { return p.kind === kind; }).slice(-4).map(function (p) { return p.price; });
+    if (xs.length < 2) return null;
+    var a = xs[xs.length - 1], b = xs[xs.length - 2];
+    if (Math.abs(a - b) / a < 0.0015) return (a + b) / 2;
+    return null;
+  }
+  function fvg5(bars) {
+    // فجوة سعرية بين ثلاث شمعات
+    var out = [];
+    for (var i = bars.length - 30; i < bars.length - 2; i++) {
+      if (i < 2) continue;
+      var a = bars[i - 2], c = bars[i];
+      if (c.l > a.h) out.push({ from: a.h, to: c.l, side: 'up', i: i });
+      if (c.h < a.l) out.push({ from: c.h, to: a.l, side: 'down', i: i });
+    }
+    return out.slice(-4);
+  }
+  function orderBlock(bars) {
+    // آخر شمعة عكسية قبل حركة قوية
+    for (var i = bars.length - 2; i > bars.length - 40; i--) {
+      var b = bars[i], nx = bars[i + 1];
+      if (!nx) continue;
+      if (b.c < b.o && nx.c > b.h) return { from: b.l, to: b.h, side: 'up' };
+      if (b.c > b.o && nx.c < b.l) return { from: b.h, to: b.l, side: 'down' };
+    }
+    return null;
+  }
+  function sweep5(bars, pv) {
+    var lo = lastSwing(pv, 'L'), hi = lastSwing(pv, 'H');
+    var last = bars[bars.length - 1];
+    if (lo && last.l < lo.price && last.c > lo.price) return { side: 'up', at: lo.price };
+    if (hi && last.h > hi.price && last.c < hi.price) return { side: 'down', at: hi.price };
+    return null;
+  }
+  function sessionNow() {
+    var h = new Date().getUTCHours();
+    // لندن ٧-١٦ UTC، نيويورك ١٢-٢١ UTC
+    var london = h >= 7 && h < 16, ny = h >= 12 && h < 21;
+    return { london: london, ny: ny, active: london || ny };
+  }
+
+  /* ---------- القرار ---------- */
+  function decide(h1, m5, h3) {
+    var tools = [];
+    var c1 = h1.map(function (b) { return b.c; });
+    var e20 = ema(c1, 20), e50 = ema(c1, 50), e200 = ema(c1, 200);
+    var last1 = c1[c1.length - 1];
+    var pv1 = pivots(h1, 3);
+    var h1H = lastSwing(pv1, 'H'), h1L = lastSwing(pv1, 'L');
+
+    // ١) هيكل الساعة
+    var struct = 'none';
+    if (h1H && h1L) struct = last1 > h1H.price ? 'up' : last1 < h1L.price ? 'down' : 'range';
+    tools.push({ n: 'هيكل 1H (BOS/CHoCH)', side: struct === 'range' ? 'none' : struct, w: 2,
+      d: struct === 'up' ? 'إغلاق فوق آخر قمة' : struct === 'down' ? 'إغلاق تحت آخر قاع' : 'السعر بين آخر قمة وقاع' });
+
+    // ٢) متوسطات الساعة
+    var emaSide = (last1 > e20[e20.length - 1] && e20[e20.length - 1] > e50[e50.length - 1]) ? 'up'
+      : (last1 < e20[e20.length - 1] && e20[e20.length - 1] < e50[e50.length - 1]) ? 'down' : 'none';
+    tools.push({ n: 'EMA 20/50/200 (1H)', side: emaSide, w: 2,
+      d: 'السعر ' + (last1 > e200[e200.length - 1] ? 'فوق' : 'تحت') + ' EMA200 وترتيب المتوسطات ' + (emaSide === 'up' ? 'صاعد' : emaSide === 'down' ? 'هابط' : 'مختلط') });
+
+    // ٣) RSI الساعة
+    var r1 = rsi(c1, 14);
+    var rsiSide = r1 == null ? 'none' : (r1 > 55 && r1 < 75) ? 'up' : (r1 < 45 && r1 > 25) ? 'down' : 'none';
+    tools.push({ n: 'RSI 14 (1H)', side: rsiSide, w: 1, d: r1 == null ? 'مش محسوب' : 'RSI = ' + r1.toFixed(1) });
+
+    // ٤) MACD الساعة
+    var md = macdHist(c1);
+    tools.push({ n: 'MACD (1H)', side: !md ? 'none' : md.h > 0 ? 'up' : 'down', w: 1,
+      d: !md ? 'مش محسوب' : 'الهيستوجرام ' + (md.h > 0 ? 'موجب' : 'سالب') + (md.rising ? ' وبيزيد' : ' وبيقل') });
+
+    // ٥) زخم ٥ دقايق
+    var c5 = m5.map(function (b) { return b.c; });
+    var e20_5 = ema(c5, 20);
+    var last5 = c5[c5.length - 1];
+    var mom = last5 > e20_5[e20_5.length - 1] ? 'up' : 'down';
+    tools.push({ n: 'زخم 5M فوق/تحت EMA20', side: mom, w: 1, d: 'آخر سعر ' + (mom === 'up' ? 'فوق' : 'تحت') + ' متوسط ٢٠ على ٥ دقايق' });
+
+    // ٦) شمعة تأكيد ٥ دقايق
+    var b1 = m5[m5.length - 1], b0 = m5[m5.length - 2];
+    var eng = b0 && ((b1.c > b1.o && b1.c > b0.h && b0.c < b0.o) || (b1.c < b1.o && b1.c < b0.l && b0.c > b0.o));
+    var pin = (b1.h - b1.l) > 0 && Math.min(b1.o, b1.c) - b1.l > (b1.h - b1.l) * 0.6;
+    var pinD = (b1.h - b1.l) > 0 && b1.h - Math.max(b1.o, b1.c) > (b1.h - b1.l) * 0.6;
+    var patSide = eng ? (b1.c > b1.o ? 'up' : 'down') : pin ? 'up' : pinD ? 'down' : 'none';
+    tools.push({ n: 'نموذج شمعة 5M', side: patSide, w: 1,
+      d: eng ? 'شمعة ابتلاعية' : pin ? 'بن بار سفلي' : pinD ? 'بن بار علوي' : 'مفيش نموذج واضح' });
+
+    // ٧) FVG على ٥ دقايق
+    var fv = fvg5(m5).filter(function (f) { return last5 >= Math.min(f.from, f.to) && last5 <= Math.max(f.from, f.to); });
+    var fvSide = fv.length ? fv[fv.length - 1].side : 'none';
+    tools.push({ n: 'FVG (5M)', side: fvSide, w: 1, d: fv.length ? 'السعر جوه فجوة ' + (fvSide === 'up' ? 'صاعدة' : 'هابطة') : 'مفيش فجوة قريبة' });
+
+    // ٨) أوردر بلوك ٥ دقايق
+    var ob = orderBlock(m5);
+    var obIn = ob && last5 >= Math.min(ob.from, ob.to) * 0.999 && last5 <= Math.max(ob.from, ob.to) * 1.001;
+    tools.push({ n: 'أوردر بلوك (5M)', side: obIn ? ob.side : 'none', w: 1,
+      d: obIn ? 'السعر جوه منطقة ' + (ob.side === 'up' ? 'طلب' : 'عرض') : 'السعر برّه المنطقة' });
+
+    // ٩) سحب سيولة
+    var sw = sweep5(m5, pivots(m5, 2));
+    tools.push({ n: 'سحب سيولة Sweep', side: sw ? sw.side : 'none', w: 1,
+      d: sw ? 'ذيل كسر مستوى ورجع' : 'مفيش سحب واضح' });
+
+    // ١٠) فوليوم
+    var vols = m5.slice(-20).map(function (b) { return b.v || 0; });
+    var avgV = vols.reduce(function (a, b) { return a + b; }, 0) / (vols.length || 1);
+    var lastV = m5[m5.length - 1].v || 0;
+    tools.push({ n: 'الفوليوم (5M)', side: lastV > avgV * 1.3 ? 'boost' : 'none', w: 1,
+      d: lastV > avgV * 1.3 ? 'الفوليوم أعلى من المتوسط ٣٠٪' : 'الفوليوم عادي' });
+
+    // ١١) قمم/قيعان متساوية
+    var eqh = eqLevels(pv1, 'H'), eql = eqLevels(pv1, 'L');
+    tools.push({ n: 'قمم/قيعان متساوية (1H)', side: 'none', w: 1,
+      d: eqh ? 'قمم متساوية عند ' + fmt(eqh) + ' (سيولة فوقها)' : eql ? 'قيعان متساوية عند ' + fmt(eql) : 'مفيش مستويات متساوية' });
+
+    // ١٢) الفريم التالت (لو اترفع)
+    if (h3 && h3.length > 20) {
+      var c3 = h3.map(function (b) { return b.c; });
+      var e3a = ema(c3, 20), e3b = ema(c3, 50);
+      var side3 = e3a[e3a.length - 1] > e3b[e3b.length - 1] ? 'up' : 'down';
+      tools.push({ n: 'اتجاه الفريم التالت', side: side3, w: 2,
+        d: 'السعر ' + (c3[c3.length - 1] > e3a[e3a.length - 1] ? 'فوق' : 'تحت') + ' متوسط ٢٠ على الفريم التالت' });
+    }
+
+    // ١٣) الجلسة
+    var ss = sessionNow();
+    tools.push({ n: 'الجلسة النشطة', side: ss.active ? 'boost' : 'none', w: 1,
+      d: ss.active ? (ss.london && ss.ny ? 'لندن ونيويورك مفتوحتين' : ss.london ? 'لندن مفتوحة' : 'نيويورك مفتوحة') : 'مفيش جلسة نشطة — السيولة ضعيفة' });
+
+    // حساب الاتجاه بالأوزان
+    var up = 0, down = 0;
+    tools.forEach(function (t) { if (t.side === 'up') up += t.w; if (t.side === 'down') down += t.w; });
+    var dir = up > down ? 'up' : down > up ? 'down' : 'none';
+    var score = Math.max(up, down);
+    var total = tools.reduce(function (a, t) { return a + (t.side === 'boost' ? 0 : t.w); }, 0);
+    var agree = tools.filter(function (t) { return t.side === dir; });
+    var against = tools.filter(function (t) { return t.side !== dir && t.side !== 'none' && t.side !== 'boost'; });
+
+    var atr5 = atr(m5, 14);
+    var entry = last5;
+    var pv5 = pivots(m5, 2);
+    var swL = lastSwing(pv5, 'L'), swH = lastSwing(pv5, 'H');
+    var stop = dir === 'up'
+      ? Math.min(swL ? swL.price : entry - atr5 * 1.2, entry - atr5 * 0.8)
+      : Math.max(swH ? swH.price : entry + atr5 * 1.2, entry + atr5 * 0.8);
+
+    // منطقة الدخول: أوردر بلوك أو فجوة على ٥ دقايق لو موجودة، وإلا شريط ٠.٤ ATR حوالين السعر
+    var zoneSrc = null, zoneWhy = '';
+    if (ob && ob.side === dir) { zoneSrc = ob; zoneWhy = 'منطقة أوردر بلوك ' + (dir === 'up' ? 'طلب' : 'عرض') + ' على ٥ دقايق'; }
+    else if (fv.length) {
+      var fvSame = fv.filter(function (f) { return f.side === dir; });
+      if (fvSame.length) { zoneSrc = fvSame[fvSame.length - 1]; zoneWhy = 'فجوة سعرية FVG على ٥ دقايق'; }
+    }
+    var zLo, zHi;
+    if (zoneSrc) {
+      zLo = Math.min(zoneSrc.from, zoneSrc.to);
+      zHi = Math.max(zoneSrc.from, zoneSrc.to);
+      // لو المنطقة بعيدة عن السعر أكتر من ١.٥ ATR، نقرّبها للسعر
+      if (Math.abs((zLo + zHi) / 2 - entry) > atr5 * 1.5) {
+        zLo = Math.min(entry, entry - atr5 * 0.35);
+        zHi = Math.max(entry, entry + atr5 * 0.1);
+        zoneWhy = 'منطقة قريبة من السعر الحالي (المنطقة الأصلية بعيدة أكتر من ١.٥ ATR)';
+      }
+    } else {
+      zLo = Math.min(entry, entry - atr5 * 0.35);
+      zHi = Math.max(entry, entry + atr5 * 0.1);
+      zoneWhy = 'شريط ٠.٤ ATR حوالين السعر — مفيش أوردر بلوك أو فجوة واضحة';
+    }
+    if (dir === 'down') { var tmp = zLo; zLo = Math.min(tmp, zHi); zHi = Math.max(tmp, zHi); }
+    var entryRef = (zLo + zHi) / 2;
+
+    // مسافة الاستوب للسكالب: بين ٠.٦ و١.٥ ATR على ٥ دقايق (مش أي مستوى بعيد)
+    if (dir === 'up') stop = Math.min(Math.max(stop, entryRef - atr5 * 1.5), entryRef - atr5 * 0.6);
+    else if (dir === 'down') stop = Math.max(Math.min(stop, entryRef + atr5 * 1.5), entryRef + atr5 * 0.6);
+
+    var risk = Math.abs(entryRef - stop);
+    var tp1 = dir === 'up' ? entryRef + risk : entryRef - risk;
+    var tp2 = dir === 'up' ? entryRef + risk * 1.8 : entryRef - risk * 1.8;
+    var tp3 = dir === 'up' ? entryRef + risk * 3 : entryRef - risk * 3;
+
+    // أسباب عربية لكل عنصر
+    var why = {};
+    why.zone = zoneWhy;
+    why.stop = (dir === 'up'
+        ? 'تحت أقرب قاع على ٥ دقايق' + (swL ? ' (' + fmt(swL.price) + ')' : '') + ' — المسافة مضبوطة بين ٠.٦ و١.٥ ATR'
+        : 'فوق أقرب قمة على ٥ دقايق' + (swH ? ' (' + fmt(swH.price) + ')' : '') + ' — المسافة مضبوطة بين ٠.٦ و١.٥ ATR');
+    var resLevels = pv1.filter(function (p) { return p.kind === 'H' && p.price > entryRef; }).map(function (p) { return p.price; }).sort(function (a, b) { return a - b; });
+    var supLevels = pv1.filter(function (p) { return p.kind === 'L' && p.price < entryRef; }).map(function (p) { return p.price; }).sort(function (a, b) { return b - a; });
+    var t1Ref = dir === 'up' ? resLevels[0] : supLevels[0];
+    var t2Ref = dir === 'up' ? resLevels[1] : supLevels[1];
+    var t3Ref = dir === 'up' ? (eqh || resLevels[2]) : (eql || supLevels[2]);
+    // الهدف = المستوى الحقيقي لو على الاتجاه وبعيد مسافة كافية، وإلا مضاعف R
+    function pickTarget(ref, mult, label) {
+      if (ref && risk > 0) {
+        var dist = dir === 'up' ? ref - entryRef : entryRef - ref;
+        if (dist >= risk * 0.6 && dist <= risk * mult * 1.8) return { px: ref, why: label + ' عند ' + fmt(ref) + ' (' + (dist / risk).toFixed(1) + 'R)' };
+      }
+      return { px: dir === 'up' ? entryRef + risk * mult : entryRef - risk * mult, why: mult + 'R — مفيش مستوى أقرب على الساعة' };
+    }
+    var T1 = pickTarget(t1Ref, 1, 'أقرب مستوى على الساعة');
+    var T2 = pickTarget(t2Ref, 1.8, 'المستوى اللي بعده على الساعة');
+    var T3 = pickTarget(t3Ref, 3, 'أبعد مستوى/سيولة على الساعة');
+    tp1 = T1.px; tp2 = T2.px; tp3 = T3.px;
+    why.tp1 = T1.why; why.tp2 = T2.why; why.tp3 = T3.why;
+    // ترتيب الأهداف إجباري: TP1 أقرب، وبعده TP2، وبعده TP3
+    if (risk > 0) {
+      if (dir === 'up') {
+        if (tp2 < tp1 + risk * 0.3) { tp2 = tp1 + risk * 0.3; why.tp2 = 'هدف ١.٣R — المستوى الأقرب كان قريب أوي من TP1'; }
+        if (tp3 < tp2 + risk * 0.3) { tp3 = tp2 + risk * 0.3; why.tp3 = 'هدف ١.٦R — مفيش مستوى أبعد مناسب على الساعة'; }
+      } else if (dir === 'down') {
+        if (tp2 > tp1 - risk * 0.3) { tp2 = tp1 - risk * 0.3; why.tp2 = 'هدف ١.٣R — المستوى الأقرب كان قريب أوي من TP1'; }
+        if (tp3 > tp2 - risk * 0.3) { tp3 = tp2 - risk * 0.3; why.tp3 = 'هدف ١.٦R — مفيش مستوى أبعد مناسب على الساعة'; }
+      }
+    }
+
+    // خطة الانتظار: شرط ومستوى محددين + شرط الإلغاء
+    var wait = null;
+    (function () {
+      var ema20_5 = e20_5[e20_5.length - 1];
+      var h1Hi = h1H ? h1H.price : null, h1Lo = h1L ? h1L.price : null;
+      if (!ss.active) {
+        wait = {
+          step: 'مفيش جلسة نشطة — استنى افتتاح لندن (٠٨:٠٠ بتوقيت القاهرة) أو نيويورك (١٥:٠٠)',
+          level: null,
+          invalidate: 'لو السعر اتحرك أكتر من ١.٥ ATR قبل الافتتاح، التحليل ده يتحسب لاغي ويتعمل من جديد'
+        };
+        return;
+      }
+      if (struct === 'range' && h1Hi && h1Lo) {
+        wait = {
+          step: 'استنى إغلاق شمعة ساعة فوق ' + fmt(h1Hi) + ' (كسر لأعلى) أو تحت ' + fmt(h1Lo) + ' (كسر لأسفل)',
+          level: h1Hi,
+          invalidate: 'لو السعر فضل بين ' + fmt(h1Lo) + ' و' + fmt(h1Hi) + ' لمدة ٦ ساعات، الهيكل يتحسب عرضي ويتعمل تحليل جديد'
+        };
+        return;
+      }
+      if (dir !== 'none' && struct !== 'none' && struct !== dir) {
+        wait = {
+          step: 'استنى السعر يرجع ياخد هيكل الساعة في اتجاه ' + (dir === 'up' ? 'الصعود' : 'الهبوط') + ': إغلاق ساعة ' + (dir === 'up' ? 'فوق ' + fmt(h1Hi || entry + atr5) : 'تحت ' + fmt(h1Lo || entry - atr5)),
+          level: dir === 'up' ? (h1Hi || entry + atr5) : (h1Lo || entry - atr5),
+          invalidate: 'لو كسر ' + fmt(dir === 'up' ? (h1Lo || entry - atr5) : (h1Hi || entry + atr5)) + ' بإغلاق ساعة، السيناريو ده يلغي ويتعمل تحليل جديد'
+        };
+        return;
+      }
+      if (r1 != null && ((dir === 'up' && r1 > 78) || (dir === 'down' && r1 < 22))) {
+        wait = {
+          step: 'استنى تصحيح بسيط: السعر يرجع يلمس متوسط ٢٠ على ٥ دقايق عند ' + fmt(ema20_5) + ' وبعدها شمعة تأكيد في اتجاه الصفقة',
+          level: ema20_5,
+          invalidate: 'لو السعر قفل ٥ دقايق ' + (dir === 'up' ? 'تحت ' + fmt(entry - atr5) : 'فوق ' + fmt(entry + atr5)) + ' قبل ما يرجع، الاتجاه يتحسب ضعيف ويتعمل تحليل جديد'
+        };
+        return;
+      }
+      // الحالة العامة: محتاجين تأكيد — فجوة أو أوردر بلوك أو إغلاق فوق/تحت المتوسط
+      var need = dir === 'up' ? 'إغلاق ٥ دقايق فوق ' + fmt(Math.max(ema20_5, entry + atr5 * 0.3))
+                              : 'إغلاق ٥ دقايق تحت ' + fmt(Math.min(ema20_5, entry - atr5 * 0.3));
+      wait = {
+        step: 'استنى ' + need + ' مع فوليوم أعلى من المتوسط، أو تكوين فجوة FVG/أوردر بلوك على ٥ دقايق عند ' + fmt(entry),
+        level: dir === 'up' ? Math.max(ema20_5, entry + atr5 * 0.3) : Math.min(ema20_5, entry - atr5 * 0.3),
+        invalidate: 'لو السعر قفل ٥ دقايق ' + (dir === 'up' ? 'تحت ' + fmt(stop) : 'فوق ' + fmt(stop)) + '، السيناريو ده يلغي'
+      };
+    })();
+
+    var reasons = [];
+    var ok = true;
+    if (!ss.active) { ok = false; reasons.push('مفيش جلسة نشطة دلوقتي — السيولة ضعيفة والاستوب الصغير بيتضرب بسهولة.'); }
+    if (dir === 'none') { ok = false; reasons.push('مفيش اتجاه واضح — الأدوات متعادلة.'); }
+    if (score < Math.max(4, total * 0.5)) { ok = false; reasons.push('نقاط التأكيد ' + score + ' من ' + total + ' — أقل من الحد المطلوب.'); }
+    if (dir !== 'none' && struct !== 'none' && struct !== dir) { ok = false; reasons.push('هيكل الساعة عكس الاتجاه.'); }
+    if (!(risk > 0) || !isFinite(risk)) { ok = false; reasons.push('مسافة الاستوب مش منطقية على البيانات الحالية.'); }
+    if (dir === 'up' && r1 != null && r1 > 78) { ok = false; reasons.push('RSI الساعة في منطقة تشبع شرائي — الدخول متأخر.'); }
+    if (dir === 'down' && r1 != null && r1 < 22) { ok = false; reasons.push('RSI الساعة في منطقة تشبع بيعي — الدخول متأخر.'); }
+
+    return {
+      ok: ok, dir: dir, score: score, total: total,
+      wait: wait,
+      confidence: (h3 && h3.length > 20) ? 'عالية' : 'أقل — الفريم التالت مش مرفوع',
+      entry: entryRef, zoneLo: zLo, zoneHi: zHi, stop: stop, tp1: tp1, tp2: tp2, tp3: tp3,
+      why: why, rr: risk > 0 ? Math.abs(tp1 - entryRef) / risk : null,
+      atr5: atr5, tools: tools, agree: agree, against: against, reasons: reasons,
+      session: ss, struct: struct
+    };
+  }
+
+  /* ---------- الأوضاع (استراتيجيات) ---------- */
+  var MODES = {
+    conf: { name: 'كل الأدوات مع بعض', rules: 'الشرط: نقاط التأكيد تعدّي الحد، مفيش تعارض مع هيكل الساعة، وفيه جلسة نشطة. الاستوب بين ٠.٦ و١.٥ ATR على ٥ دقايق، والأهداف ١R/١.٨R/٣R أو أقرب مستوى حقيقي.' },
+    vwap: { name: 'فيدينج انحراف VWAP', rules: 'الشرط: اتجاه الساعة واضح (EMA20>EMA50 للصعود أو العكس)، والسعر على ٥ دقايق بعيد عن VWAP بأكتر من ١.٢ انحراف معياري، وشمعة إغلاق راجعة ناحية VWAP. الدخول مع اتجاه الساعة (مش ضده). الاستوب ورا آخر قاع/قمة على ٥ دقايق + ٠.٢ ATR. الأهداف: VWAP (TP1) ثم ١.٨R و٣R. الإلغاء: إغلاق ٥ دقايق برّه الانحراف ٢.٥ (الانحراف بقى اتجاه).' },
+    orb: { name: 'اختراق نطاق الجلسة', rules: 'الشرط: تحديد نطاق أول ٣٠ دقيقة من افتتاح لندن (٠٨:٠٠ القاهرة) أو نيويورك (١٥:٠٠)، والدخول عند إغلاق ٥ دقايق فوق أعلى النطاق (شراء) أو تحت أدناه (بيع) بفوليوم أعلى من المتوسط. الاستوب على الطرف التاني للنطاق. الأهداف ١R/٢R/٣R. الإلغاء: رجوع السعر جوه النطاق وإغلاق ٥ دقايق جواه.' },
+    ema: { name: 'ارتداد لمتوسط ٢٠', rules: 'الشرط: السعر في اتجاه على الساعة، ويرجع يلمس EMA20 على ٥ دقايق، وبعدها شمعة تأكيد (ابتلاعية أو بن بار) في اتجاه الساعة. الاستوب تحت/فوق شمعة التأكيد + ٠.٢ ATR. الأهداف ١R/١.٨R/٣R. الإلغاء: إغلاق ٥ دقايق على الجانب التاني من EMA50.' }
+  };
+  function modeRulesHTML() {
+    var m = MODES[(el('scan-mode') || {}).value || 'conf'];
+    return m ? ('<b>' + m.name + ':</b> ' + m.rules) : '';
+  }
+
+  function vwapSeries(bars) {
+    // VWAP بسيط من بداية السلسلة + انحراف معياري مرجّح
+    var cumPV = 0, cumV = 0, out = [], sumSq = 0;
+    for (var i = 0; i < bars.length; i++) {
+      var tp = (bars[i].h + bars[i].l + bars[i].c) / 3, v = bars[i].v || 1;
+      cumPV += tp * v; cumV += v;
+      var vw = cumPV / cumV;
+      sumSq += (tp - vw) * (tp - vw) * v;
+      var sd = Math.sqrt(sumSq / cumV);
+      out.push({ vwap: vw, sd: sd });
+    }
+    return out;
+  }
+
+  function modeSignal(mode, h1, m5, i) {
+    // بيرجع {side, entry, stop, why} أو null — على شمعة i المقفولة
+    var c1 = h1.map(function (b) { return b.c; });
+    var e20h = ema(c1, 20), e50h = ema(c1, 50);
+    var trend = e20h[e20h.length - 1] > e50h[e50h.length - 1] ? 'up' : 'down';
+    var bar = m5[i];
+    if (!bar) return null;
+    var a5 = atr(m5.slice(0, i + 1), 14);
+    if (!a5) return null;
+
+    if (mode === 'vwap') {
+      var vw = vwapSeries(m5.slice(0, i + 1));
+      var v = vw[vw.length - 1];
+      if (!v.sd) return null;
+      var dev = (bar.c - v.vwap) / v.sd;
+      // مع اتجاه الساعة: صعود → السعر تحت VWAP (انحراف سالب) وشمعة راجعة فوق
+      if (trend === 'up' && dev < -1.2 && bar.c > bar.o) {
+        var lo = Math.min(m5[i].l, m5[i - 1] ? m5[i - 1].l : m5[i].l) - a5 * 0.2;
+        return { side: 'up', entry: m5[i + 1] ? m5[i + 1].o : bar.c, stop: lo, why: 'انحراف ' + dev.toFixed(1) + ' تحت VWAP مع اتجاه ساعة صاعد' };
+      }
+      if (trend === 'down' && dev > 1.2 && bar.c < bar.o) {
+        var hi = Math.max(m5[i].h, m5[i - 1] ? m5[i - 1].h : m5[i].h) + a5 * 0.2;
+        return { side: 'down', entry: m5[i + 1] ? m5[i + 1].o : bar.c, stop: hi, why: 'انحراف ' + dev.toFixed(1) + ' فوق VWAP مع اتجاه ساعة هابط' };
+      }
+      return null;
+    }
+
+    if (mode === 'ema') {
+      var c5 = m5.slice(0, i + 1).map(function (b) { return b.c; });
+      var e20 = ema(c5, 20), e50 = ema(c5, 50);
+      var e20v = e20[e20.length - 1], e50v = e50[e50.length - 1];
+      var prev = m5[i - 1];
+      if (!prev) return null;
+      var touchedUp = bar.l <= e20v && bar.c > e20v && trend === 'up' && e20v > e50v;
+      var touchedDn = bar.h >= e20v && bar.c < e20v && trend === 'down' && e20v < e50v;
+      if (touchedUp) return { side: 'up', entry: m5[i + 1] ? m5[i + 1].o : bar.c, stop: bar.l - a5 * 0.2, why: 'لمس EMA20 على ٥ دقايق وإغلاق فوقه مع اتجاه ساعة صاعد' };
+      if (touchedDn) return { side: 'down', entry: m5[i + 1] ? m5[i + 1].o : bar.c, stop: bar.h + a5 * 0.2, why: 'لمس EMA20 على ٥ دقايق وإغلاق تحته مع اتجاه ساعة هابط' };
+      return null;
+    }
+
+    if (mode === 'orb') {
+      // نطاق أول ٣٠ دقيقة من الجلسة (لندن ٠٨:٠٠ القاهرة = ٠٦:٠٠ UTC، نيويورك ١٥:٠٠ = ١٣:٠٠ UTC)
+      var d = new Date(bar.t);
+      var utcMin = d.getUTCHours() * 60 + d.getUTCMinutes();
+      var sessionStart = null;
+      if (utcMin >= 360 && utcMin < 390) sessionStart = 360;
+      else if (utcMin >= 780 && utcMin < 810) sessionStart = 780;
+      if (sessionStart === null) return null;
+      var openBars = m5.slice(Math.max(0, i - 6), i);
+      if (openBars.length < 5) return null;
+      var hi0 = Math.max.apply(null, openBars.map(function (b) { return b.h; }));
+      var lo0 = Math.min.apply(null, openBars.map(function (b) { return b.l; }));
+      var vols = m5.slice(Math.max(0, i - 20), i).map(function (b) { return b.v || 0; });
+      var avgV = vols.reduce(function (a, b) { return a + b; }, 0) / (vols.length || 1);
+      if (bar.c > hi0 && (bar.v || 0) > avgV * 1.2) return { side: 'up', entry: m5[i + 1] ? m5[i + 1].o : bar.c, stop: lo0, why: 'إغلاق فوق نطاق افتتاح الجلسة بفوليوم' };
+      if (bar.c < lo0 && (bar.v || 0) > avgV * 1.2) return { side: 'down', entry: m5[i + 1] ? m5[i + 1].o : bar.c, stop: hi0, why: 'إغلاق تحت نطاق افتتاح الجلسة بفوليوم' };
+      return null;
+    }
+    return null;
+  }
+
+  function runModeBacktest(mode, h1, m5) {
+    var trades = [];
+    for (var i = 60; i < m5.length - 2; i++) {
+      var sig = modeSignal(mode, h1, m5, i);
+      if (!sig) continue;
+      var risk = Math.abs(sig.entry - sig.stop);
+      if (!(risk > 0)) continue;
+      var up = sig.side === 'up';
+      var tp = up ? sig.entry + risk : sig.entry - risk;
+      var out = null;
+      for (var k = i + 1; k < m5.length; k++) {
+        var b = m5[k];
+        var hitStop = up ? b.l <= sig.stop : b.h >= sig.stop;
+        var hitTp = up ? b.h >= tp : b.l <= tp;
+        if (hitStop) { out = -1; break; }
+        if (hitTp) { out = 1; break; }
+      }
+      if (out === null) continue;
+      trades.push({ r: out, t: m5[i].t });
+      i += 3; // ما نفتحش صفقة جوه صفقة
+    }
+    var wins = trades.filter(function (t) { return t.r > 0; }).length;
+    var n = trades.length;
+    var net = trades.reduce(function (a, t) { return a + t.r; }, 0);
+    return { n: n, wins: wins, winRate: n ? (wins / n) * 100 : null, netR: net, avgR: n ? net / n : null };
+  }
+
+  async function backtestMode() {
+    var mode = (el('scan-mode') || {}).value || 'conf';
+    var out = el('scan-bt-out');
+    if (!out) return;
+    if (mode === 'conf') { out.innerHTML = '<div class="sub-fine">وضع «كل الأدوات» مش بيتعمل له باك-تيست هنا — استخدم تاب «اختبار».</div>'; return; }
+    var asset = assetBySelect(el('scan-sym').value);
+    if (!asset) return;
+    out.innerHTML = '<div class="sub-fine">بيشغّل باك-تيست…</div>';
+    var m5 = null, h1 = null;
+    try { m5 = await window.TradeData.candlesFor(asset, '5m', 5000); } catch (e) { m5 = null; }
+    try { h1 = await window.TradeData.candlesFor(asset, '1h', 500); } catch (e) { h1 = null; }
+    if (!m5 || !m5.length || !h1 || !h1.length) { out.innerHTML = '<div class="sub-fine">الشموع مش متاحة للأصل ده دلوقتي.</div>'; return; }
+    var days = (m5[m5.length - 1].t - m5[0].t) / 86400000;
+    var st = runModeBacktest(mode, h1, m5);
+    var weak = st.n < 10 || (st.netR || 0) <= 0;
+    out.innerHTML = '<div class="sub-card"><div class="sub-h">' + MODES[mode].name + ' — ' + asset.name + '</div>' +
+      '<div class="cf-grid">' +
+        '<div><span>عدد الصفقات</span><b dir="ltr">' + st.n + '</b></div>' +
+        '<div><span>نسبة النجاح</span><b dir="ltr">' + (st.winRate == null ? '—' : st.winRate.toFixed(0) + '%') + '</b></div>' +
+        '<div><span>صافي R</span><b dir="ltr" class="' + ((st.netR || 0) > 0 ? 'up' : 'down') + '">' + (st.netR > 0 ? '+' : '') + (st.netR || 0).toFixed(2) + 'R</b></div>' +
+        '<div><span>متوسط R</span><b dir="ltr">' + (st.avgR == null ? '—' : st.avgR.toFixed(2)) + '</b></div>' +
+        '<div><span>تغطية البيانات</span><b dir="ltr">' + days.toFixed(1) + ' يوم</b></div>' +
+        '<div><span>الحكم</span><b>' + (weak ? 'ضعيف' : 'مقبول') + '</b></div>' +
+      '</div>' +
+      (weak ? '<p class="sub-fine" style="color:#EA3943">النتيجة دي ضعيفة (أقل من ١٠ صفقات أو صافي سالب) — متعتمدش على الوضع ده.</p>' : '') +
+      '<p class="sub-fine">كل صفقة بتتقفل عند الهدف الأول (١R) — مش أداء الاستراتيجية الكاملة بثلاث أهداف. النتائج التاريخية مش ضمان للمستقبل.</p></div>';
+  }
+
+  /* ---------- رسم ---------- */
+  function toolRow(t, dir) {
+    var cls = t.side === 'boost' ? 'ok' : t.side === 'none' ? 'neutral' : t.side === dir ? 'ok' : 'bad';
+    var lab = t.side === 'boost' ? 'داعم' : t.side === 'none' ? 'محايد' : t.side === dir ? 'مع الصفقة' : 'ضد';
+    return '<div class="cf-row ' + cls + '"><span class="cf-n">' + t.n + '</span><b>' + lab + '</b><i>' + t.d + '</i></div>';
+  }
+
+  function render(res, asset, aiText, symbolNote) {
+    var out = el('scan-out');
+    if (!out) return;
+    var dirTxt = res.dir === 'up' ? 'شراء' : res.dir === 'down' ? 'بيع' : '—';
+    var head = '<div class="sub-card"><div class="sub-h">النتيجة — ' + asset.name + '</div>' +
+      (symbolNote ? '<div class="sub-fine">' + symbolNote + '</div>' : '') +
+      '<div class="sub-fine">الثقة: ' + (res.confidence || '—') + '</div>' +
+      '<div class="cf-head ' + (res.ok ? (res.dir === 'up' ? 'up' : 'down') : 'wait') + '">' +
+        (res.ok ? dirTxt + ' · سكالب' : 'انتظر') +
+        '<span class="cf-score">نقاط التأكيد ' + res.score + ' / ' + res.total + '</span></div>';
+
+    var plan = '';
+    if (!res.ok) {
+      plan = '<div class="cf-wait"><b>مفيش صفقة دلوقتي — استنى إيه بالتحديد</b>' +
+        (res.wait ? '<div class="cf-step"><span>الخطوة الجاية</span><p>' + res.wait.step + '</p>' +
+          (res.wait.level != null ? '<div class="cf-lvl" dir="ltr">' + fmt(res.wait.level) + '</div>' : '') +
+          '<i>' + res.wait.invalidate + '</i></div>' : '') +
+        '<ul>' + res.reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="sub-fine" style="margin-top:8px">الأرقام تحت <b>مبدئية</b> — دي الخطة اللي هتتطبق لو الشروط اكتملت، ومش دخول دلوقتي.</div>';
+    }
+    if (true) {
+      plan += '<div class="cf-zone"><span>منطقة الدخول</span><b dir="ltr">' + fmt(res.zoneLo) + ' — ' + fmt(res.zoneHi) + '</b>' +
+        '<i>' + res.why.zone + '</i></div>' +
+        '<div class="cf-grid">' +
+        '<div><span>الاستوب</span><b dir="ltr" class="down">' + fmt(res.stop) + '</b></div>' +
+        '<div><span>R:R (هدف أول)</span><b dir="ltr">' + (res.rr ? res.rr.toFixed(1) + 'R' : '—') + '</b></div>' +
+        '<div><span>TP1</span><b dir="ltr" class="up">' + fmt(res.tp1) + '</b></div>' +
+        '<div><span>TP2</span><b dir="ltr" class="up">' + fmt(res.tp2) + '</b></div>' +
+        '<div><span>TP3</span><b dir="ltr" class="up">' + fmt(res.tp3) + '</b></div>' +
+        '<div><span>ATR 5M</span><b dir="ltr">' + fmt(res.atr5) + '</b></div>' +
+        '</div>' +
+        '<div class="cf-why">' +
+          '<div><span>الاستوب</span><i>' + res.why.stop + '</i></div>' +
+          '<div><span>TP1</span><i>' + res.why.tp1 + '</i></div>' +
+          '<div><span>TP2</span><i>' + res.why.tp2 + '</i></div>' +
+          '<div><span>TP3</span><i>' + res.why.tp3 + '</i></div>' +
+        '</div>' +
+        '<p class="sub-fine">استوب صغير = احتمال ضرب الاستوب أعلى، وده سكالبينج مش سوينج.</p>';
+    }
+
+    var ai = aiText ? '<div class="sub-fine" style="margin-top:8px">قراءة الـAI للصورة: ' + aiText + '</div>' : '';
+    var tools = '<div class="cf-list"><div class="cf-lh">الأدوات اللي اتفقت (' + res.agree.length + ')</div>' +
+      res.agree.map(function (t) { return toolRow(t, res.dir); }).join('') +
+      (res.against.length ? '<div class="cf-lh">الأدوات اللي اختلفت (' + res.against.length + ')</div>' + res.against.map(function (t) { return toolRow(t, res.dir); }).join('') : '') +
+      '<div class="cf-lh">باقي الأدوات</div>' +
+      res.tools.filter(function (t) { return t.side === 'none' || t.side === 'boost'; }).map(function (t) { return toolRow(t, res.dir); }).join('') +
+      '</div>';
+
+    out.innerHTML = head + plan + ai + tools +
+      '<div class="cf-refresh"><button id="scan-refresh" class="btn ghost small" type="button">تحديث على آخر سعر</button><span id="scan-state" class="cf-state"></span></div>' +
+      '<p class="an-fine">الأرقام كلها محسوبة من شموع السوق الحقيقية (1H للاتجاه و5M للدخول) — الـAI بيقرا الصورة ويوصف الهيكل بس، وأي رقم بيرجع منه بيتقارن بسعر السوق ولو مش متسق بيترمى. ده تحليل فني مش توصية ومفيش ضمان ربح.</p></div>';
+  }
+
+  function pickFile(which, input) {
+    var f = input.files && input.files[0];
+    if (!f) return;
+    if (f.size > 6 * 1024 * 1024) { el('scan-msg').textContent = 'الصورة كبيرة — أقصى حجم ٦ ميجا.'; return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      files[which] = fr.result;
+      var pv = el('pv-' + which), nm = el('nm-' + which);
+      if (pv) { pv.src = fr.result; pv.style.display = 'block'; }
+      if (nm) nm.textContent = f.name.slice(0, 22);
+    };
+    fr.readAsDataURL(f);
+  }
+
+  function assetBySelect(id) { return (window.byId ? window.byId(id) : null); }
+
+  function symbolFromText(txt) {
+    if (!txt) return null;
+    var t = String(txt).toUpperCase();
+    var map = [
+      [/BTC|XBT/, 'c-btc'], [/ETH/, 'c-eth'], [/XAU|GOLD/, 'f-xau'],
+      [/EUR\s*\/?\s*USD|EURUSD/, 'f-eurusd'], [/USD\s*\/?\s*CAD|USDCAD/, 'f-usdcad'],
+      [/WTI|USOIL|CRUDE/, 'f-wti'], [/DXY|DOLLAR\s*INDEX/, 'f-dxy']
+    ];
+    for (var i = 0; i < map.length; i++) if (map[i][0].test(t)) return map[i][1];
+    return null;
+  }
+
+  async function analyze() {
+    if (busy) return;
+    var msg = el('scan-msg');
+    if (!files.h1 || !files.m5) { msg.textContent = 'لازم صورتين: شارت الساعة وشارت ٥ دقايق.'; return; }
+    var assetId = el('scan-sym').value;
+    var asset = assetBySelect(assetId);
+    if (!asset) { msg.textContent = 'اختار الأصل الأول.'; return; }
+    busy = true;
+    var btn = el('scan-go'); if (btn) { btn.disabled = true; btn.textContent = 'بيحلّل…'; }
+    msg.textContent = 'بقرا الصور وبجيب شموع السوق…';
+    var aiText = '', symbolNote = '';
+    try {
+      var r = await fetch(API + '/chart/read', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ h1: files.h1, m5: files.m5 })
+      });
+      var j = await r.json();
+      if (j && j.ok) {
+        var d1 = (j.h1 && j.h1.data) || {}, d5 = (j.m5 && j.m5.data) || {};
+        var guess = symbolFromText(d1.symbol) || symbolFromText(d5.symbol);
+        var live = (window.priceFor ? window.priceFor(asset.id) : null);
+        var modelPx = Number(d1.last_price);
+        var consistent = isFinite(modelPx) && isFinite(live) && live > 0 && Math.abs(modelPx - live) / live < 0.03;
+        if (guess && guess !== asset.id) {
+          symbolNote = 'الـAI قرا الرمز كـ«' + (d1.symbol || d5.symbol) + '» — اختار الأصل الصح من القائمة لو مش هو.';
+        } else if (d1.symbol) {
+          symbolNote = 'الـAI قرا الرمز كـ«' + d1.symbol + '» ✓';
+        }
+        if (d1.last_price != null && !consistent) {
+          symbolNote += ' · الرقم اللي قراه من المحور (' + modelPx + ') مش متسق مع سعر السوق (' + fmt(live) + ') فاترمى.';
+        }
+        var bits = [];
+        if (d1.trend) bits.push('اتجاه الساعة: ' + (d1.trend === 'up' ? 'صاعد' : d1.trend === 'down' ? 'هابط' : 'عرضي'));
+        if (d1.structure) bits.push(d1.structure);
+        if (d5.momentum) bits.push('زخم ٥ دقايق: ' + (d5.momentum === 'up' ? 'صاعد' : d5.momentum === 'down' ? 'هابط' : 'مسطح'));
+        aiText = bits.join(' · ');
+      }
+    } catch (e) { aiText = ''; msg.textContent = 'الـAI مش رادّ دلوقتي — التحليل هيكمل على شموع السوق.'; }
+
+    try {
+      var h1 = await window.TradeData.candlesFor(asset, '1h', 220);
+      var m5 = await window.TradeData.candlesFor(asset, '5m', 300);
+      if (!h1 || !h1.length || !m5 || !m5.length) throw new Error('الشموع مش متاحة للأصل ده دلوقتي');
+      var h3 = null;
+      if (files.h3) {
+        var tf3 = (el('scan-tf3') || {}).value || '4h';
+        try { h3 = await window.TradeData.candlesFor(asset, tf3, 300); } catch (e) { h3 = null; }
+      }
+      var res = decide(h1, m5, h3);
+      render(res, asset, aiText, symbolNote);
+      savePlan(asset, res);
+      msg.textContent = '';
+    } catch (e) {
+      msg.textContent = 'مش قادر أجيب شموع ' + asset.name + ' دلوقتي — جرّب أصل تاني أو بعد شوية.';
+      var out = el('scan-out'); if (out) out.innerHTML = '';
+    }
+    busy = false;
+    if (btn) { btn.disabled = false; btn.textContent = 'حلّل الشارتين'; }
+  }
+
+  /* ---------- حفظ الخطة + زرار التحديث ---------- */
+  var KEY = 'islam-scan-plan';
+
+  function savePlan(asset, res) {
+    try {
+      var p = {
+        assetId: asset.id, name: asset.name, dir: res.dir, ok: res.ok,
+        zoneLo: res.zoneLo, zoneHi: res.zoneHi, stop: res.stop,
+        tp1: res.tp1, tp2: res.tp2, tp3: res.tp3,
+        at: Date.now(), priceAt: res.entry, waitStep: res.wait ? res.wait.step : null
+      };
+      localStorage.setItem(KEY, JSON.stringify(p));
+    } catch (e) {}
+  }
+
+  function readPlan() {
+    try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+  }
+
+  function stateLabel(st) {
+    if (st.code === 'valid') return { t: 'لسه صالحة', c: 'ok' };
+    if (st.code === 'missed') return { t: 'الدخول فات', c: 'bad' };
+    if (st.code === 'cancel') return { t: 'اتلغت', c: 'bad' };
+    if (st.code === 'tp1' || st.code === 'tp2' || st.code === 'tp3') return { t: 'اتحقق ' + st.code.toUpperCase(), c: 'ok' };
+    return { t: 'مفيش خطة محفوظة', c: 'neutral' };
+  }
+
+  async function refresh() {
+    var p = readPlan();
+    var stEl = el('scan-state');
+    if (!p) { if (stEl) stEl.textContent = 'اعمل تحليل الأول.'; return; }
+    var asset = window.byId ? window.byId(p.assetId) : null;
+    if (!asset) { if (stEl) stEl.textContent = 'الأصل مش متاح دلوقتي.'; return; }
+    if (stEl) stEl.textContent = 'بيحدّث…';
+    var m5 = null;
+    try { m5 = await window.TradeData.candlesFor(asset, '5m', 200); } catch (e) { m5 = null; }
+    if (!m5 || !m5.length) { if (stEl) stEl.textContent = 'الشموع مش متاحة دلوقتي.'; return; }
+    var px = m5[m5.length - 1].c;
+    var up = p.dir === 'up';
+    var st = { code: 'valid' };
+    if (up) {
+      if (px >= p.tp3) st = { code: 'tp3' };
+      else if (px >= p.tp2) st = { code: 'tp2' };
+      else if (px >= p.tp1) st = { code: 'tp1' };
+      else if (px <= p.stop) st = { code: 'cancel' };
+      else if (px > p.zoneHi && (px - p.zoneHi) > Math.abs(p.stop - p.zoneLo) * 0.8) st = { code: 'missed' };
+    } else {
+      if (px <= p.tp3) st = { code: 'tp3' };
+      else if (px <= p.tp2) st = { code: 'tp2' };
+      else if (px <= p.tp1) st = { code: 'tp1' };
+      else if (px >= p.stop) st = { code: 'cancel' };
+      else if (px < p.zoneLo && (p.zoneLo - px) > Math.abs(p.stop - p.zoneHi) * 0.8) st = { code: 'missed' };
+    }
+    var lab = stateLabel(st);
+    var chg = p.priceAt ? ((px - p.priceAt) / p.priceAt) * 100 : null;
+    var dist = function (v) { return ((v - px) / px) * 100; };
+    var box = el('scan-out');
+    var old = document.getElementById('scan-refresh-box');
+    if (old) old.remove();
+    var html = '<div class="sub-card" id="scan-refresh-box">' +
+      '<div class="sub-h">تحديث الصفقة — ' + p.name + '</div>' +
+      '<div class="cf-head ' + (lab.c === 'ok' ? 'up' : lab.c === 'bad' ? 'down' : 'wait') + '">' + lab.t +
+        '<span class="cf-score">السعر دلوقتي <span dir="ltr">' + fmt(px) + '</span></span></div>' +
+      '<div class="cf-grid">' +
+        '<div><span>حركة السعر من التحليل</span><b dir="ltr" class="' + (chg >= 0 ? 'up' : 'down') + '">' + (chg == null ? '—' : (chg >= 0 ? '+' : '') + chg.toFixed(2) + '%') + '</b></div>' +
+        '<div><span>وقت التحليل</span><b dir="ltr">' + new Date(p.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + '</b></div>' +
+        '<div><span>المسافة لمنطقة الدخول</span><b dir="ltr">' + (px >= p.zoneLo && px <= p.zoneHi ? 'جوه المنطقة' : dist(px < p.zoneLo ? p.zoneLo : p.zoneHi).toFixed(2) + '%') + '</b></div>' +
+        '<div><span>المسافة للاستوب</span><b dir="ltr" class="down">' + dist(p.stop).toFixed(2) + '%</b></div>' +
+        '<div><span>TP1</span><b dir="ltr" class="up">' + dist(p.tp1).toFixed(2) + '%</b></div>' +
+        '<div><span>TP2 / TP3</span><b dir="ltr" class="up">' + dist(p.tp2).toFixed(1) + '% / ' + dist(p.tp3).toFixed(1) + '%</b></div>' +
+      '</div>' +
+      (p.waitStep ? '<p class="sub-fine">الشرط اللي مستنيينه: ' + p.waitStep + '</p>' : '') +
+      '<p class="sub-fine">الحالة محفوظة على جهازك — لو رجعت تاني هتلاقيها. الأرقام من شموع السوق الحقيقية.</p>' +
+      '</div>';
+    if (box) box.insertAdjacentHTML('afterbegin', html);
+    if (stEl) stEl.textContent = '';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.id === 'scan-refresh') { ev.preventDefault(); refresh(); }
+    });
+    var md = el('scan-mode');
+    if (md) {
+      md.addEventListener('change', function () {
+        var r = el('scan-rules'); if (r) r.innerHTML = modeRulesHTML();
+      });
+      var r0 = el('scan-rules'); if (r0) r0.innerHTML = modeRulesHTML();
+    }
+    var bt = el('scan-bt');
+    if (bt) bt.addEventListener('click', backtestMode);
+    var c3 = el('up-h3');
+    if (c3) c3.addEventListener('change', function () { pickFile('h3', c3); });
+    var a = el('up-h1'), b = el('up-m5'), g = el('scan-go');
+    if (a) a.addEventListener('change', function () { pickFile('h1', a); });
+    if (b) b.addEventListener('change', function () { pickFile('m5', b); });
+    if (g) g.addEventListener('click', analyze);
+  });
+  window.ChartScan = { decide: decide, analyze: analyze };
+})();
+</script>
+
 </body>
 </html>
