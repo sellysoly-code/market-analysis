@@ -5959,15 +5959,26 @@ if (freshBtn) {
       if (!(risk > 0)) continue;
       var r2 = Math.abs(tp2 - entry) / risk;
       if (!(r2 >= 2)) continue;              // بوابة R≥2
+      // الدخول أمر معلّق على حد الزون: لازم السعر يلمسه الأول (مفيش دخول على السعر الحالي)
+      var fillI = null;
+      for (var f = i + 1; f < Math.min(m15.length, i + 1 + 96); f++) {
+        var cf = m15[f];
+        var touched = isLong ? cf.l <= entry : cf.h >= entry;
+        if (touched) { fillI = f; break; }
+        // لو السعر راح بعيد عن الزون قبل ما يلمسه، الأمر يتلغي
+        var away = isLong ? cf.c > entry + risk * 2 : cf.c < entry - risk * 2;
+        if (away) break;
+      }
+      if (fillI == null) continue;           // ما اتنفذش — مفيش صفقة أصلًا
       var outcome = 'open', exitI = null;
-      for (var k = i + 1; k < m15.length; k++) {
+      for (var k = fillI; k < m15.length; k++) {
         var cc = m15[k];
         var hitStop = isLong ? cc.l <= stop : cc.h >= stop;
         var hitTp2 = isLong ? cc.h >= tp2 : cc.l <= tp2;
-        if (hitStop) { outcome = 'loss'; exitI = k; break; }
+        if (hitStop) { outcome = 'loss'; exitI = k; break; }   // الستوب الأول دايمًا (متحفظ)
         if (hitTp2) { outcome = 'win'; exitI = k; break; }
       }
-      res.trades.push({ t: t, dir: r.dir, entry: entry, stop: stop, tp1: tp1, tp2: tp2, r2: r2, outcome: outcome });
+      res.trades.push({ t: t, fillT: m15[fillI].t, dir: r.dir, entry: entry, stop: stop, tp1: tp1, tp2: tp2, r2: r2, outcome: outcome });
       if (exitI != null) i = exitI;          // ما نفتحش صفقة جوه صفقة
     }
     return res;
