@@ -2984,7 +2984,7 @@ main { padding-bottom: 150px; }
       if (!eventDir || eventDir !== trend1h) continue;
 
       // مفيش صفقة على شمعة من سوق مقفول
-      if (window.MarketHours && !window.MarketHours.open(asset.id, c.t)) continue;
+      if (o.assetId && window.MarketHours && !window.MarketHours.open(o.assetId, c.t)) continue;
       // شمعة تأكيد على نفس الشمعة أو اللي قبلها
       const conf = isEngulf(c15[i], c15[i - 1]) || isPin(c);
       if (conf !== eventDir) continue;
@@ -4980,7 +4980,7 @@ async function runBacktest() {
       try { c5 = await fetchBars(asset, '5m', days); } catch (e) { c5 = []; }
       let c1 = [];
       try { c1 = await fetchBars(asset, '1m', days); } catch (e) { c1 = []; }
-      const trades = window.TradeBacktest.run(c15, c1h, { c5: c5 });
+      const trades = window.TradeBacktest.run(c15, c1h, { c5: c5, assetId: asset.id });
       const st = window.TradeBacktest.stats(trades);
       totalN += st.n;
       const cov = function (bars) {
