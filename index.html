@@ -864,6 +864,19 @@ main { padding-bottom: 150px; }
 .sc-live { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .sc-pill { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 .sc-pill.on { color: #16C784; border-color: #16C78455; }
+
+.opp-card.closed-market { opacity: .92; border-style: dashed; }
+.oc-closed-tag { font-size: 10.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-inline-start: auto; }
+.oc-closed-when { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+
+.mkt-status { font-size: 12.5px; }
+.ms-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ms-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.ms-dot.open { background: #16C784; box-shadow: 0 0 0 3px #16C78422; }
+.ms-dot.closed { background: #EA3943; }
+.ms-dot.break { background: #FFB020; }
+.ms-clock { font-size: 11px; color: var(--muted); }
+.ms-sub { font-size: 10.5px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -897,6 +910,7 @@ main { padding-bottom: 150px; }
     </div>
 
     <section id="sessions" class="panel sessions" aria-label="جلسات السوق"></section>
+    <div id="mkt-status" class="panel mkt-status"></div>
     <div id="sess-class" class="panel sess-class"></div>
 
     <section class="panel" aria-labelledby="watch-title">
@@ -2310,9 +2324,9 @@ main { padding-bottom: 150px; }
 
 (function () {
   const SESSIONS = [
-    { id: 'sydney', name: 'سيدني', tz: 'Australia/Sydney', open: '08:00', close: '17:00' },
+    { id: 'sydney', name: 'سيدني', tz: 'Australia/Sydney', open: '07:00', close: '16:00' },
     { id: 'tokyo', name: 'طوكيو', tz: 'Asia/Tokyo', open: '09:00', close: '18:00' },
-    { id: 'london', name: 'لندن', tz: 'Europe/London', open: '08:00', close: '16:30' },
+    { id: 'london', name: 'لندن', tz: 'Europe/London', open: '08:00', close: '17:00' },
     { id: 'ny', name: 'نيويورك', tz: 'America/New_York', open: '08:00', close: '17:00' }
   ];
   const CAIRO = 'Africa/Cairo';
@@ -2917,6 +2931,8 @@ main { padding-bottom: 150px; }
       if (prevL && c.c < prevL.price) eventDir = 'down';
       if (!eventDir || eventDir !== trend1h) continue;
 
+      // مفيش صفقة على شمعة من سوق مقفول
+      if (window.MarketHours && !window.MarketHours.open(asset.id, c.t)) continue;
       // شمعة تأكيد على نفس الشمعة أو اللي قبلها
       const conf = isEngulf(c15[i], c15[i - 1]) || isPin(c);
       if (conf !== eventDir) continue;
@@ -3224,6 +3240,20 @@ main { padding-bottom: 150px; }
   }
 
   function cardHTML(it) {
+    // السوق مقفول؟ ممنوع أي إشارة — الكارت بيبقى محايد وبسعر آخر إغلاق
+    if (window.MarketHours && !window.MarketHours.open(it.id, Date.now())) {
+      const lc = isFinite(it.price) ? fmtPrice(it.price) : '—';
+      const when = window.MarketHours.lastCloseLabel(it.at || Date.now());
+      return '<div class="opp-card closed-market">' +
+        '<div class="oc-top"><b class="oc-sym">' + esc(it.code || it.sym) + '</b><span class="oc-name">' + esc(it.name || '') + '</span>' +
+        '<span class="oc-live"><span data-p="' + esc(it.id) + '">—</span><em data-live-at="' + esc(it.id) + '"></em></span>' +
+        '<div class="oc-tv" data-tv="' + esc(it.id) + '"></div>' +
+        '<span class="oc-closed-tag">السوق مقفول</span></div>' +
+        '<div class="oc-mid"><span class="oc-price" dir="ltr">آخر إغلاق ' + lc + '</span></div>' +
+        '<div class="oc-closed-when">' + esc(when) + '</div>' +
+        '<div class="oc-line no">مفيش إشارات والسوق مقفول — الإشارات بترجع مع فتح السوق.</div>' +
+        '</div>';
+    }
     const up = it.dir === 'up';
     const hasPlan = isFinite(it.entry) && (it.dir === 'up' || it.dir === 'down');
     const tps = it.tps || [];
@@ -5774,6 +5804,13 @@ if (freshBtn) {
   }
 
   function rowHTML(it) {
+    // السوق مقفول: مفيش إشارة ولا حالة — بيبان مقفول بصراحة
+    if (window.MarketHours && !window.MarketHours.open(it.id, Date.now())) {
+      return '<div class="fr-row closed">' +
+        '<div class="fr-row-top"><b>' + esc(it.name) + '</b>' + priceHTML(it) + '<span class="oc-closed-tag">السوق مقفول</span></div>' +
+        '<div class="fr-row-why">مفيش رفض ولا إشارة — السوق مقفول، والفحص بيرجع مع الفتح.</div>' +
+        '</div>';
+    }
     const r = it.r;
     const dirTxt = r.dir === 'up' ? 'شراء' : r.dir === 'down' ? 'بيع' : '—';
     const why = r.statusWhy || (r.missing && r.missing[0]) || 'الشروط مش مكتملة';
@@ -5983,6 +6020,7 @@ if (freshBtn) {
       if (!isFinite(entry) || !isFinite(stop) || !isFinite(tp1) || !isFinite(tp2)) continue;
       var risk = Math.abs(entry - stop);
       if (!(risk > 0)) continue;
+      if (window.MarketHours && !window.MarketHours.open(asset.id, t)) continue;   // مفيش صفقة على شمعة من سوق مقفول
       var r2 = Math.abs(tp2 - entry) / risk;
       if (!(r2 >= 2)) continue;              // بوابة R≥2
       // الدخول أمر معلّق على حد الزون: لازم السعر يلمسه الأول (مفيش دخول على السعر الحالي)
@@ -6088,6 +6126,41 @@ if (freshBtn) {
 })();
 </script>
 
+
+<script>
+/* market_hours.js — ساعات السوق: الفوركس/الدهب/المؤشرات مش ٢٤ ساعة، والكريبتو ٢٤/٧ */
+(function () {
+  'use strict';
+  // الفوركس والدهب والمؤشرات: من الأحد ٢٢:٠٠ UTC لحد الجمعة ٢١:٠٠ UTC،
+  // وفيه إغلاق يومي ٢١:٠٠–٢٢:٠٠ UTC (تسوية اليوم في نيويورك).
+  function isCrypto(id) { return id === 'c-btc'; }
+
+  function open(id, ms) {
+    if (isCrypto(id)) return true;
+    var d = new Date(ms);
+    var day = d.getUTCDay();     // 0=الأحد ... 6=السبت
+    var h = d.getUTCHours();
+    if (day === 6) return false;              // السبت كله مقفول
+    if (day === 0) return h >= 23;            // يفتح الاثنين ٠١:٠٠ القاهرة = الأحد ٢٣:٠٠ UTC
+    if (day === 5) return h < 22;             // يقفل السبت ٠٠:٠٠ القاهرة = الجمعة ٢٢:٠٠ UTC
+    if (h === 22) return false;               // استراحة يومية ٠٠:٠٠–٠١:٠٠ القاهرة
+    return true;
+  }
+
+  function lastCloseLabel(ms) {
+    var d = new Date(ms);
+    var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    var months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    // اعرض بتوقيت القاهرة
+    var c = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d);
+    var p = {};
+    c.forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
+    return days[d.getUTCDay()] + ' ' + (+p.day) + ' ' + months[(+p.month) - 1] + ' — ' + p.hour + ':' + p.minute + ' (القاهرة)';
+  }
+
+  window.MarketHours = { open: open, isCrypto: isCrypto, lastCloseLabel: lastCloseLabel };
+})();
+</script>
 
 <script>
 /* tv_mount.js — أسعار أوندا عبر تريدنج فيو (الرقم الظاهر من فيد أوندا نفسه) */
@@ -6298,6 +6371,56 @@ if (freshBtn) {
   window.SessionClass = { run: run };
   setInterval(function () { run(false); }, 5 * 60 * 1000);
   setTimeout(function () { run(false); }, 4000);
+})();
+</script>
+
+<script>
+/* market_status.js — حالة السوق دلوقتي + عدّاد لفتح/قفل السوق، بتوقيت القاهرة */
+(function () {
+  'use strict';
+  function fmtDur(ms) {
+    if (ms <= 0) return '0';
+    var m = Math.floor(ms / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    if (d > 0) return d + ' يوم و' + (h % 24) + ' ساعة';
+    if (h > 0) return h + ' ساعة و' + (m % 60) + ' دقيقة';
+    return m + ' دقيقة';
+  }
+  function cairo(ms) {
+    return new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', weekday: 'long', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms));
+  }
+  // يلاقي أقرب لحظة تغيّر حالة السوق (فتح أو قفل) لسوق الفوركس
+  function nextChange(nowMs) {
+    var step = 60000;
+    var t = nowMs;
+    var openNow = window.MarketHours.open('f-xau', t);
+    for (var i = 0; i < 60 * 24 * 8; i++) {
+      t += step;
+      if (window.MarketHours.open('f-xau', t) !== openNow) return t;
+    }
+    return null;
+  }
+  function stateLabel(nowMs) {
+    var d = new Date(nowMs);
+    var day = d.getUTCDay(), h = d.getUTCHours();
+    if (window.MarketHours.open('f-xau', nowMs)) return { txt: 'مفتوح', cls: 'open' };
+    if (day >= 1 && day <= 4 && h === 22) return { txt: 'استراحة يومية', cls: 'break' };
+    return { txt: 'مغلق', cls: 'closed' };
+  }
+  function render() {
+    var host = document.getElementById('mkt-status');
+    if (!host || !window.MarketHours) return;
+    var now = Date.now();
+    var st = stateLabel(now);
+    var next = nextChange(now);
+    var extra = '';
+    if (next) extra = (st.txt === 'مفتوح' ? 'يقفل بعد ' : 'يفتح ') + fmtDur(next - now) + ' — ' + cairo(next);
+    host.innerHTML = '<div class="ms-row"><span class="ms-dot ' + st.cls + '"></span><b>' + st.txt + '</b>' +
+      '<span class="ms-clock" dir="ltr">' + cairo(now) + ' (القاهرة)</span></div>' +
+      '<div class="ms-sub">' + extra + '</div>' +
+      '<div class="ms-sub">افتتاح الأسبوع الاثنين ٠١:٠٠ · إغلاق الأسبوع السبت ٠٠:٠٠ · استراحة يومية ٠٠:٠٠–٠١:٠٠ (بتوقيت القاهرة). الكريبتو ٢٤/٧.</div>';
+  }
+  setInterval(render, 1000);
+  setTimeout(render, 800);
 })();
 </script>
 
