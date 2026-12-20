@@ -4768,11 +4768,12 @@ async function openAnalyze(id) {
 }
 
 /* ---------- تابات الموقع ---------- */
-const VIEWS = ['market', 'opps', 'scalp', 'swing', 'test', 'log', 'calc', 'frames'];
+const VIEWS = ['market', 'opps', 'scalp', 'swing', 'test', 'log', 'calc', 'frames', 'sub'];
 let currentView = 'market';
 
 function setView(v) {
-  if (VIEWS.indexOf(v) === -1) return;
+  if (VIEWS.indexOf(v) === -1) VIEWS.push(v);   // يسمح بتاب الاشتراك وأي تاب جديد
+  if (!document.getElementById('view-' + v)) return;
   currentView = v;
   VIEWS.forEach((x) => {
     const el = document.getElementById('view-' + x);
