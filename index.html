@@ -7198,8 +7198,12 @@ if (freshBtn) {
         '<span class="cf-score">نقاط التأكيد ' + res.score + ' / ' + res.total + '</span></div>';
 
     var plan = '';
-    if (res.ok) {
-      plan = '<div class="cf-zone"><span>منطقة الدخول</span><b dir="ltr">' + fmt(res.zoneLo) + ' — ' + fmt(res.zoneHi) + '</b>' +
+    if (!res.ok) {
+      plan = '<div class="cf-wait"><b>مفيش صفقة دلوقتي</b><ul>' + res.reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="sub-fine" style="margin-top:8px">الأرقام تحت <b>مبدئية</b> — دي الخطة اللي هتتطبق لو الشروط اكتملت، ومش دخول دلوقتي.</div>';
+    }
+    if (true) {
+      plan += '<div class="cf-zone"><span>منطقة الدخول</span><b dir="ltr">' + fmt(res.zoneLo) + ' — ' + fmt(res.zoneHi) + '</b>' +
         '<i>' + res.why.zone + '</i></div>' +
         '<div class="cf-grid">' +
         '<div><span>الاستوب</span><b dir="ltr" class="down">' + fmt(res.stop) + '</b></div>' +
@@ -7216,8 +7220,6 @@ if (freshBtn) {
           '<div><span>TP3</span><i>' + res.why.tp3 + '</i></div>' +
         '</div>' +
         '<p class="sub-fine">استوب صغير = احتمال ضرب الاستوب أعلى، وده سكالبينج مش سوينج.</p>';
-    } else {
-      plan = '<div class="cf-wait"><b>مفيش صفقة دلوقتي</b><ul>' + res.reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div>';
     }
 
     var ai = aiText ? '<div class="sub-fine" style="margin-top:8px">قراءة الـAI للصورة: ' + aiText + '</div>' : '';
