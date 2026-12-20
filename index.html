@@ -4669,6 +4669,11 @@ function renderAnalysis(asset, d, news) {
       '<div class="an-time">تحليل محسوب ' + fmtClock(d.at) + ' — بيانات ' + esc(d.source) + ' (يومي، 4 ساعات، ساعة، 15 دقيقة، 5 دقائق)</div>' +
     '</div>' +
 
+    '<section class="an-sec"><h3 class="tv-title">شارت التحليل — طبقات</h3>' +
+      '<div id="adv-chart" data-asset="' + esc(asset.id) + '"></div>' +
+      '<p class="an-fine">كل طبقة ليها مفتاح باسمها فوق الشارت — شيلها أو رجّعها. الخطوط محسوبة من نفس الشموع اللي التحليل اتبنى عليها.</p>' +
+    '</section>' +
+
     '<section class="an-sec tv-sec"><h3 class="tv-title">شارت لايف — TradingView</h3>' +
       '<div class="tv-wrap" id="tv-chart"></div>' +
       '<p class="an-fine tv-note">الشارت من TradingView بأسعار FX/OANDA — بيكبر وتصغّر وتسحب عادي.</p>' +
@@ -6626,9 +6631,13 @@ if (freshBtn) {
     return out;
   }
 
+  var labeled = [];
   function line(price, color, style, title, width) {
     if (!series || !isFinite(price)) return;
-    series.createPriceLine({ price: price, color: color, lineWidth: width || 1, lineStyle: style, axisLabelVisible: true, title: title });
+    // مانع تكدّس الأسعار على المحور: لو فيه خط قريب بنرسم الخط من غير لافتة
+    var near = labeled.some(function (p) { return Math.abs(p - price) / (price || 1) < 0.0035; });
+    if (!near && labeled.length < 7) labeled.push(price);
+    series.createPriceLine({ price: price, color: color, lineWidth: width || 1, lineStyle: style, axisLabelVisible: !near && labeled.length <= 7, title: near ? '' : title });
   }
 
   function render() {
@@ -6646,6 +6655,7 @@ if (freshBtn) {
     series = chart.addCandlestickSeries({ upColor: '#16C784', downColor: '#EA3943', borderVisible: false, wickUpColor: '#16C784', wickDownColor: '#EA3943' });
     series.setData(curBars.map(function (b) { return { time: Math.floor(b.t / 1000), open: b.o, high: b.h, low: b.l, close: b.c }; }));
 
+    labeled = [];
     var pv = pivots(curBars, 3);
     var highs = pv.filter(function (p) { return p.kind === 'H'; });
     var lows = pv.filter(function (p) { return p.kind === 'L'; });
