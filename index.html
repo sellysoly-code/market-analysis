@@ -7148,7 +7148,7 @@ if (freshBtn) {
 
     // أسباب عربية لكل عنصر
     var why = {};
-    why.zone = zoneWhy + ' (' + fmt(zLo) + ' — ' + fmt(zHi) + ')';
+    why.zone = zoneWhy;
     why.stop = (dir === 'up'
         ? 'تحت آخر قاع على ٥ دقايق' + (swL ? ' عند ' + fmt(swL.price) : '') + ' بمسافة ٠.٢ ATR'
         : 'فوق آخر قمة على ٥ دقايق' + (swH ? ' عند ' + fmt(swH.price) : '') + ' بمسافة ٠.٢ ATR');
@@ -7157,9 +7157,19 @@ if (freshBtn) {
     var t1Ref = dir === 'up' ? resLevels[0] : supLevels[0];
     var t2Ref = dir === 'up' ? resLevels[1] : supLevels[1];
     var t3Ref = dir === 'up' ? (eqh || resLevels[2]) : (eql || supLevels[2]);
-    why.tp1 = t1Ref ? 'أقرب مستوى على الساعة عند ' + fmt(t1Ref) + ' (١R)' : 'هدف ١R — مفيش مستوى أقرب على الساعة';
-    why.tp2 = t2Ref ? 'المستوى اللي بعده على الساعة عند ' + fmt(t2Ref) + ' (١.٨R)' : 'هدف ١.٨R';
-    why.tp3 = t3Ref ? 'أبعد مستوى/سيولة على الساعة عند ' + fmt(t3Ref) + ' (٣R)' : 'هدف ٣R';
+    // الهدف = المستوى الحقيقي لو على الاتجاه وبعيد مسافة كافية، وإلا مضاعف R
+    function pickTarget(ref, mult, label) {
+      if (ref && risk > 0) {
+        var dist = dir === 'up' ? ref - entryRef : entryRef - ref;
+        if (dist >= risk * 0.6 && dist <= risk * mult * 1.8) return { px: ref, why: label + ' عند ' + fmt(ref) + ' (' + (dist / risk).toFixed(1) + 'R)' };
+      }
+      return { px: dir === 'up' ? entryRef + risk * mult : entryRef - risk * mult, why: mult + 'R — مفيش مستوى أقرب على الساعة' };
+    }
+    var T1 = pickTarget(t1Ref, 1, 'أقرب مستوى على الساعة');
+    var T2 = pickTarget(t2Ref, 1.8, 'المستوى اللي بعده على الساعة');
+    var T3 = pickTarget(t3Ref, 3, 'أبعد مستوى/سيولة على الساعة');
+    tp1 = T1.px; tp2 = T2.px; tp3 = T3.px;
+    why.tp1 = T1.why; why.tp2 = T2.why; why.tp3 = T3.why;
 
     var reasons = [];
     var ok = true;
