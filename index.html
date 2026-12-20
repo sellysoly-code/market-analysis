@@ -904,6 +904,14 @@ main { padding-bottom: 150px; }
 .cf-wait { background: #2a1d0b; border: 1px solid #6b4a12; border-radius: 12px; padding: 12px; }
 .cf-wait b { color: #FFB020; display: block; margin-bottom: 6px; }
 .cf-wait ul { margin: 0; padding-inline-start: 18px; color: #d8b878; font-size: 12px; line-height: 1.7; }
+.cf-zone { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 13px; }
+.cf-zone span { color: var(--muted); font-size: 11.5px; }
+.cf-zone b { font-weight: 800; }
+.cf-zone i { grid-column: 1 / -1; color: var(--muted); font-style: normal; font-size: 10.5px; }
+.cf-why { margin-top: 8px; }
+.cf-why > div { display: grid; grid-template-columns: 46px 1fr; gap: 8px; padding: 6px 10px; background: var(--bg); border-radius: 8px; margin-bottom: 5px; font-size: 11px; }
+.cf-why span { color: var(--muted); font-weight: 700; }
+.cf-why i { font-style: normal; }
 .cf-list { margin-top: 10px; }
 .cf-lh { font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 10px 0 6px; }
 .cf-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 11.5px; padding: 7px 10px; border-radius: 8px; background: var(--bg); margin-bottom: 5px; }
@@ -7107,9 +7115,51 @@ if (freshBtn) {
     var stop = dir === 'up'
       ? Math.min(swL ? swL.price : entry - atr5 * 1.2, entry - atr5 * 0.8)
       : Math.max(swH ? swH.price : entry + atr5 * 1.2, entry + atr5 * 0.8);
-    var risk = Math.abs(entry - stop);
-    var tp1 = dir === 'up' ? entry + risk : entry - risk;
-    var tp2 = dir === 'up' ? entry + risk * 1.8 : entry - risk * 1.8;
+
+    // منطقة الدخول: أوردر بلوك أو فجوة على ٥ دقايق لو موجودة، وإلا شريط ٠.٤ ATR حوالين السعر
+    var zoneSrc = null, zoneWhy = '';
+    if (ob && ob.side === dir) { zoneSrc = ob; zoneWhy = 'منطقة أوردر بلوك ' + (dir === 'up' ? 'طلب' : 'عرض') + ' على ٥ دقايق'; }
+    else if (fv.length) {
+      var fvSame = fv.filter(function (f) { return f.side === dir; });
+      if (fvSame.length) { zoneSrc = fvSame[fvSame.length - 1]; zoneWhy = 'فجوة سعرية FVG على ٥ دقايق'; }
+    }
+    var zLo, zHi;
+    if (zoneSrc) {
+      zLo = Math.min(zoneSrc.from, zoneSrc.to);
+      zHi = Math.max(zoneSrc.from, zoneSrc.to);
+      // لو المنطقة بعيدة عن السعر أكتر من ١.٥ ATR، نقرّبها للسعر
+      if (Math.abs((zLo + zHi) / 2 - entry) > atr5 * 1.5) {
+        zLo = Math.min(entry, entry - atr5 * 0.35);
+        zHi = Math.max(entry, entry + atr5 * 0.1);
+        zoneWhy = 'منطقة قريبة من السعر الحالي (المنطقة الأصلية بعيدة أكتر من ١.٥ ATR)';
+      }
+    } else {
+      zLo = Math.min(entry, entry - atr5 * 0.35);
+      zHi = Math.max(entry, entry + atr5 * 0.1);
+      zoneWhy = 'شريط ٠.٤ ATR حوالين السعر — مفيش أوردر بلوك أو فجوة واضحة';
+    }
+    if (dir === 'down') { var tmp = zLo; zLo = Math.min(tmp, zHi); zHi = Math.max(tmp, zHi); }
+    var entryRef = (zLo + zHi) / 2;
+
+    var risk = Math.abs(entryRef - stop);
+    var tp1 = dir === 'up' ? entryRef + risk : entryRef - risk;
+    var tp2 = dir === 'up' ? entryRef + risk * 1.8 : entryRef - risk * 1.8;
+    var tp3 = dir === 'up' ? entryRef + risk * 3 : entryRef - risk * 3;
+
+    // أسباب عربية لكل عنصر
+    var why = {};
+    why.zone = zoneWhy + ' (' + fmt(zLo) + ' — ' + fmt(zHi) + ')';
+    why.stop = (dir === 'up'
+        ? 'تحت آخر قاع على ٥ دقايق' + (swL ? ' عند ' + fmt(swL.price) : '') + ' بمسافة ٠.٢ ATR'
+        : 'فوق آخر قمة على ٥ دقايق' + (swH ? ' عند ' + fmt(swH.price) : '') + ' بمسافة ٠.٢ ATR');
+    var resLevels = pv1.filter(function (p) { return p.kind === 'H' && p.price > entryRef; }).map(function (p) { return p.price; }).sort(function (a, b) { return a - b; });
+    var supLevels = pv1.filter(function (p) { return p.kind === 'L' && p.price < entryRef; }).map(function (p) { return p.price; }).sort(function (a, b) { return b - a; });
+    var t1Ref = dir === 'up' ? resLevels[0] : supLevels[0];
+    var t2Ref = dir === 'up' ? resLevels[1] : supLevels[1];
+    var t3Ref = dir === 'up' ? (eqh || resLevels[2]) : (eql || supLevels[2]);
+    why.tp1 = t1Ref ? 'أقرب مستوى على الساعة عند ' + fmt(t1Ref) + ' (١R)' : 'هدف ١R — مفيش مستوى أقرب على الساعة';
+    why.tp2 = t2Ref ? 'المستوى اللي بعده على الساعة عند ' + fmt(t2Ref) + ' (١.٨R)' : 'هدف ١.٨R';
+    why.tp3 = t3Ref ? 'أبعد مستوى/سيولة على الساعة عند ' + fmt(t3Ref) + ' (٣R)' : 'هدف ٣R';
 
     var reasons = [];
     var ok = true;
@@ -7123,7 +7173,8 @@ if (freshBtn) {
 
     return {
       ok: ok, dir: dir, score: score, total: total,
-      entry: entry, stop: stop, tp1: tp1, tp2: tp2, rr: risk > 0 ? Math.abs(tp1 - entry) / risk : null,
+      entry: entryRef, zoneLo: zLo, zoneHi: zHi, stop: stop, tp1: tp1, tp2: tp2, tp3: tp3,
+      why: why, rr: risk > 0 ? Math.abs(tp1 - entryRef) / risk : null,
       atr5: atr5, tools: tools, agree: agree, against: against, reasons: reasons,
       session: ss, struct: struct
     };
@@ -7148,15 +7199,23 @@ if (freshBtn) {
 
     var plan = '';
     if (res.ok) {
-      plan = '<div class="cf-grid">' +
-        '<div><span>الدخول</span><b dir="ltr">' + fmt(res.entry) + '</b></div>' +
+      plan = '<div class="cf-zone"><span>منطقة الدخول</span><b dir="ltr">' + fmt(res.zoneLo) + ' — ' + fmt(res.zoneHi) + '</b>' +
+        '<i>' + res.why.zone + '</i></div>' +
+        '<div class="cf-grid">' +
         '<div><span>الاستوب</span><b dir="ltr" class="down">' + fmt(res.stop) + '</b></div>' +
-        '<div><span>الهدف الأول</span><b dir="ltr" class="up">' + fmt(res.tp1) + '</b></div>' +
-        '<div><span>الهدف الثاني</span><b dir="ltr" class="up">' + fmt(res.tp2) + '</b></div>' +
         '<div><span>R:R (هدف أول)</span><b dir="ltr">' + (res.rr ? res.rr.toFixed(1) + 'R' : '—') + '</b></div>' +
+        '<div><span>TP1</span><b dir="ltr" class="up">' + fmt(res.tp1) + '</b></div>' +
+        '<div><span>TP2</span><b dir="ltr" class="up">' + fmt(res.tp2) + '</b></div>' +
+        '<div><span>TP3</span><b dir="ltr" class="up">' + fmt(res.tp3) + '</b></div>' +
         '<div><span>ATR 5M</span><b dir="ltr">' + fmt(res.atr5) + '</b></div>' +
         '</div>' +
-        '<p class="sub-fine">الاستوب تحت/فوق أقرب مستوى بمسافة صغيرة (٠.٨ ATR على ٥ دقايق). استوب صغير = احتمال ضرب الاستوب أعلى، وده سكالبينج مش سوينج.</p>';
+        '<div class="cf-why">' +
+          '<div><span>الاستوب</span><i>' + res.why.stop + '</i></div>' +
+          '<div><span>TP1</span><i>' + res.why.tp1 + '</i></div>' +
+          '<div><span>TP2</span><i>' + res.why.tp2 + '</i></div>' +
+          '<div><span>TP3</span><i>' + res.why.tp3 + '</i></div>' +
+        '</div>' +
+        '<p class="sub-fine">استوب صغير = احتمال ضرب الاستوب أعلى، وده سكالبينج مش سوينج.</p>';
     } else {
       plan = '<div class="cf-wait"><b>مفيش صفقة دلوقتي</b><ul>' + res.reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div>';
     }
