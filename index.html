@@ -842,6 +842,28 @@ main { padding-bottom: 150px; }
 .oc-live em, .tr-live em, .bt-live em { font-style: normal; font-size: 10px; color: var(--muted); }
 .oc-live em.live-stale, .tr-live em.live-stale, .bt-live em.live-stale { color: #FFB020; }
 .bt-live { margin-inline-start: auto; }
+
+.oc-tv { width: 100%; height: 74px; margin-top: 6px; }
+.oc-tv iframe { width: 100% !important; height: 74px !important; }
+.tv-embed { height: 320px; margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.tv-embed iframe { width: 100% !important; height: 320px !important; }
+.tv-src-note { font-size: 10.5px; color: var(--muted); margin: 4px 2px 8px; }
+
+.sess-class { font-size: 12px; color: var(--text); }
+.sc-h { font-size: 12.5px; font-weight: 700; margin: 8px 0 6px; }
+.sc-row { border-top: 1px solid var(--line); padding: 8px 0; }
+.sc-name { font-weight: 700; margin-bottom: 4px; }
+.sc-item { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 3px 0; }
+.sc-when { font-size: 11px; color: var(--muted); direction: ltr; }
+.sc-tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.sc-tag.up { color: #16C784; border-color: #16C78455; }
+.sc-tag.down { color: #EA3943; border-color: #EA394355; }
+.sc-tag.flat { color: var(--muted); }
+.sc-tag.mix { color: #FFB020; border-color: #FFB02055; }
+.sc-num { font-size: 10.5px; color: var(--muted); }
+.sc-live { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sc-pill { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.sc-pill.on { color: #16C784; border-color: #16C78455; }
 </style>
 </head>
 <body>
@@ -875,6 +897,7 @@ main { padding-bottom: 150px; }
     </div>
 
     <section id="sessions" class="panel sessions" aria-label="جلسات السوق"></section>
+    <div id="sess-class" class="panel sess-class"></div>
 
     <section class="panel" aria-labelledby="watch-title">
       <div class="panel-head">
@@ -2287,7 +2310,7 @@ main { padding-bottom: 150px; }
 
 (function () {
   const SESSIONS = [
-    { id: 'sydney', name: 'سيدني', tz: 'Australia/Sydney', open: '07:00', close: '16:00' },
+    { id: 'sydney', name: 'سيدني', tz: 'Australia/Sydney', open: '08:00', close: '17:00' },
     { id: 'tokyo', name: 'طوكيو', tz: 'Asia/Tokyo', open: '09:00', close: '18:00' },
     { id: 'london', name: 'لندن', tz: 'Europe/London', open: '08:00', close: '16:30' },
     { id: 'ny', name: 'نيويورك', tz: 'America/New_York', open: '08:00', close: '17:00' }
@@ -2444,7 +2467,7 @@ main { padding-bottom: 150px; }
       </div>
       <div class="sess-grid">${chips}</div>
       <div class="sess-ov">${ov}</div>
-      <div class="sess-note">الأوقات بتوقيت القاهرة، ومحسوبة من التوقيت المحلي لكل جلسة (بما فيه التوقيت الصيفي).</div>`;
+      <div class="sess-note">بتوقيت القاهرة — محسوبة بالتوقيت الصيفي لكل مدينة. جلسة نيويورك معرّفة 8:00–17:00 بالتوقيت المحلي (مش افتتاح البورصة 9:30).</div>`;
   }
 
   window.TradeSessions = { compute: compute, render: render };
@@ -3207,6 +3230,7 @@ main { padding-bottom: 150px; }
     const scoreCls = it.score >= 80 ? 'hi' : it.score >= 60 ? 'mid' : 'lo';
     const head = '<div class="oc-top"><b class="oc-sym">' + esc(it.code || it.sym) + '</b><span class="oc-name">' + esc(it.name || '') + '</span>' +
       '<span class="oc-live"><span data-p="' + esc(it.id) + '">—</span><em data-live-at="' + esc(it.id) + '"></em></span>' +
+      '<div class="oc-tv" data-tv="' + esc(it.id) + '"></div>' +
       (up || it.dir === 'down' ? '<span class="oc-dir ' + (up ? 'up' : 'down') + '">' + (up ? 'شراء ▲' : 'بيع ▼') + '</span>' : '') +
       (it.kind === 'swing' ? '<span class="oc-kind">سوينج 1س/4س</span>' : '') +
       '<div class="score ' + scoreCls + '"><b>' + (it.score || 0) + '</b><span>/100</span></div></div>';
@@ -3456,6 +3480,8 @@ main { padding-bottom: 150px; }
         stageChip(item.stage) + '<div class="score ' + scoreCls + '"><b>' + item.score + '</b><span>/100</span></div></div>' +
       '</div>' +
       '<div class="tv-note">' + esc(item.stageWhy || '') + '</div>' +
+      '<div class="tv-embed" data-tvchart="' + esc(item.id || '') + '"></div>' +
+      '<div class="tv-src-note">الشارت من تريدنج فيو — فيد أوندا. الخطوط والحساب من مصدر المحرك.</div>' +
       '<div class="tv-chart-wrap"><canvas id="tv-canvas" class="tv-canvas"></canvas><div id="tv-loading" class="tv-loading">بجيب الشمعات وأرسم الخطوط…</div></div>' +
       levelsHTML(item) +
       '<p class="an-fine">الخطوط على الشارت: الدخول والاستوب وTP1/TP2/TP3، والسهم بيوضح اتجاه الصفقة.</p>' +
@@ -6059,6 +6085,219 @@ if (freshBtn) {
   window.FramesBacktest = { run: run };
   var b = document.getElementById('frbt-run');
   if (b && !b.dataset.bound) { b.dataset.bound = '1'; b.addEventListener('click', function () { run().catch(function () {}); }); }
+})();
+</script>
+
+
+<script>
+/* tv_mount.js — أسعار أوندا عبر تريدنج فيو (الرقم الظاهر من فيد أوندا نفسه) */
+(function () {
+  'use strict';
+  var MAP = {
+    'f-xau': 'OANDA:XAUUSD',
+    'c-btc': 'OANDA:BTCUSD',
+    'f-eurusd': 'OANDA:EURUSD',
+    'f-usdcad': 'OANDA:USDCAD',
+    'f-dxy': 'TVC:DXY',
+    'f-wti': 'OANDA:WTICOUSD'
+  };
+  function sym(id) { return MAP[id] || null; }
+
+  function addScript(host, src, cfg) {
+    var sc = document.createElement('script');
+    sc.type = 'text/javascript';
+    sc.async = true;
+    sc.src = src;
+    sc.innerHTML = JSON.stringify(cfg);
+    host.appendChild(sc);
+  }
+
+  function mountMini(el) {
+    var id = el.getAttribute('data-tv');
+    var s = sym(id);
+    el.setAttribute('data-tvm', '1');
+    if (!s) { el.innerHTML = '<div class="tv-src-note">مش متاح على أوندا</div>'; return; }
+    var box = document.createElement('div');
+    box.className = 'tradingview-widget-container';
+    box.style.height = '74px';
+    var inner = document.createElement('div');
+    inner.className = 'tradingview-widget-container__widget';
+    box.appendChild(inner);
+    el.appendChild(box);
+    addScript(box, 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js', {
+      symbol: s, width: '100%', height: '74', locale: 'ar', dateRange: '1D',
+      colorTheme: 'dark', isTransparent: true, autosize: true, largeChartUrl: ''
+    });
+  }
+
+  function mountChart(el) {
+    var id = el.getAttribute('data-tvchart');
+    var s = sym(id);
+    el.setAttribute('data-tvm', '1');
+    if (!s) { el.innerHTML = '<div class="tv-src-note">الأصل ده مش متاح على أوندا — الشارت مش هيتعرض.</div>'; return; }
+    var box = document.createElement('div');
+    box.className = 'tradingview-widget-container';
+    box.style.height = '320px';
+    var inner = document.createElement('div');
+    inner.className = 'tradingview-widget-container__widget';
+    box.appendChild(inner);
+    el.appendChild(box);
+    addScript(box, 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js', {
+      symbol: s, interval: '15', timezone: 'Africa/Cairo', theme: 'dark', style: '1',
+      locale: 'ar', autosize: true, hide_side_toolbar: true, allow_symbol_change: false,
+      support_host: 'https://www.tradingview.com'
+    });
+  }
+
+  function sweep() {
+    var i;
+    var minis = document.querySelectorAll('[data-tv]:not([data-tvm])');
+    for (i = 0; i < minis.length && i < 3; i++) mountMini(minis[i]);
+    var charts = document.querySelectorAll('[data-tvchart]:not([data-tvm])');
+    for (i = 0; i < charts.length && i < 1; i++) mountChart(charts[i]);
+  }
+  setInterval(sweep, 1200);
+  document.addEventListener('DOMContentLoaded', sweep);
+  window.TVPrice = { sym: sym, sweep: sweep };
+})();
+</script>
+<script>
+/* sess_class.js — نوع كل جلسة بعد ما تقفل: صاعدة / هابطة / عرضية / متعارضة */
+(function () {
+  'use strict';
+  var CAIRO = 'Africa/Cairo';
+  var SESS = [
+    { id: 'sydney', name: 'سيدني', tz: 'Australia/Sydney', open: '08:00', close: '17:00' },
+    { id: 'tokyo', name: 'طوكيو', tz: 'Asia/Tokyo', open: '09:00', close: '18:00' },
+    { id: 'london', name: 'لندن', tz: 'Europe/London', open: '08:00', close: '16:30' },
+    { id: 'ny', name: 'نيويورك', tz: 'America/New_York', open: '08:00', close: '17:00' }
+  ];
+  var IDS = ['f-xau', 'c-btc', 'f-eurusd', 'f-usdcad', 'f-dxy', 'f-wti'];
+
+  function partsIn(tz, date) {
+    var dtf = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    var p = {};
+    dtf.formatToParts(date).forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
+    return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, min: +p.minute, s: +p.second };
+  }
+  function offsetMs(tz, date) {
+    var p = partsIn(tz, date);
+    return Date.UTC(p.y, p.m - 1, p.d, p.h, p.min, p.s) - date.getTime();
+  }
+  function wallToUtc(y, m, d, hh, mm, tz) {
+    var guess = Date.UTC(y, m - 1, d, hh, mm);
+    for (var i = 0; i < 3; i++) { guess = Date.UTC(y, m - 1, d, hh, mm) - offsetMs(tz, new Date(guess)); }
+    return guess;
+  }
+  function hm(t) { var a = t.split(':'); return { h: +a[0], m: +a[1] }; }
+  function cairoHM(ms) { return new Intl.DateTimeFormat('en-GB', { timeZone: CAIRO, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)); }
+
+  function sessionsOf(sess, nowMs, count) {
+    var out = [];
+    var p = partsIn(sess.tz, new Date(nowMs));
+    var o = hm(sess.open), c = hm(sess.close);
+    for (var k = 0; k < count + 2 && out.length < count; k++) {
+      var day = new Date(Date.UTC(p.y, p.m - 1, p.d) - k * 864e5);
+      var y = day.getUTCFullYear(), mo = day.getUTCMonth() + 1, da = day.getUTCDate();
+      var st = wallToUtc(y, mo, da, o.h, o.m, sess.tz);
+      var en = wallToUtc(y, mo, da, c.h, c.m, sess.tz);
+      if (en <= st) en += 864e5;
+      if (en <= nowMs) out.push({ start: st, end: en });
+    }
+    return out;
+  }
+
+  function moveFor(bars, start, end) {
+    var o = null, c = null;
+    for (var i = 0; i < bars.length; i++) {
+      if (bars[i].t >= start && o == null) o = bars[i].o;
+      if (bars[i].t <= end) c = bars[i].c;
+    }
+    if (o == null || c == null || !(o > 0)) return null;
+    return ((c - o) / o) * 100;
+  }
+
+  function classify(moves) {
+    var vals = moves.filter(function (v) { return v != null; });
+    if (vals.length < 4) return { label: 'بيانات ناقصة', cls: 'flat' };
+    var up = vals.filter(function (v) { return v > 0.05; }).length;
+    var dn = vals.filter(function (v) { return v < -0.05; }).length;
+    var avg = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+    var max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
+    var label, cls;
+    if (up === 3 && dn === 3) { label = 'متعارضة'; cls = 'mix'; }
+    else if (up >= 4) { label = 'صاعدة'; cls = 'up'; }
+    else if (dn >= 4) { label = 'هابطة'; cls = 'down'; }
+    else if (Math.abs(avg) < 0.3) { label = 'عرضية'; cls = 'flat'; }
+    else { label = avg > 0 ? 'صاعدة' : 'هابطة'; cls = avg > 0 ? 'up' : 'down'; }
+    return { label: label, cls: cls, avg: avg, max: max, min: min, n: vals.length };
+  }
+
+  var cache = null, cacheAt = 0, busy = false;
+
+  async function loadBars() {
+    var out = {};
+    for (var i = 0; i < IDS.length; i++) {
+      var a = window.byId ? window.byId(IDS[i]) : null;
+      if (!a) continue;
+      try { out[a.id] = await window.TradeData.candlesFor(a, '1h', 240); } catch (e) { out[a.id] = null; }
+      await new Promise(function (r) { setTimeout(r, 350); });
+    }
+    return out;
+  }
+
+  function render(host, bars) {
+    var now = Date.now();
+    var html = '<div class="sc-h">نوع الجلسات اللي خلصت (آخر ٣ لكل جلسة)</div>';
+    SESS.forEach(function (s) {
+      var list = sessionsOf(s, now, 3);
+      html += '<div class="sc-row"><div class="sc-name">' + s.name + '</div>';
+      if (!list.length) { html += '<div class="sc-item">مفيش جلسات خلصت</div></div>'; return; }
+      list.forEach(function (w) {
+        var moves = IDS.map(function (id) { return bars[id] ? moveFor(bars[id], w.start, w.end) : null; });
+        var c = classify(moves);
+        html += '<div class="sc-item"><span class="sc-when">' + cairoHM(w.start) + '–' + cairoHM(w.end) + '</span>' +
+          '<span class="sc-tag ' + c.cls + '">' + c.label + '</span>' +
+          (c.avg != null ? '<span class="sc-num">متوسط ' + (c.avg > 0 ? '+' : '') + c.avg.toFixed(2) + '% · أقوى ' + c.max.toFixed(2) + '% · أضعف ' + c.min.toFixed(2) + '%</span>' : '') +
+          '</div>';
+      });
+      html += '</div>';
+    });
+    // الجلسة الشغالة والجاية
+    var live = SESS.map(function (s) {
+      var p = partsIn(s.tz, new Date(now));
+      var o = hm(s.open), c = hm(s.close);
+      var st = wallToUtc(p.y, p.m, p.d, o.h, o.m, s.tz);
+      var en = wallToUtc(p.y, p.m, p.d, c.h, c.m, s.tz);
+      if (en <= st) en += 864e5;
+      if (now >= en) { st += 864e5; en += 864e5; }
+      var on = now >= st && now < en;
+      return { name: s.name, on: on, from: cairoHM(st), to: cairoHM(en) };
+    });
+    html += '<div class="sc-live">' + live.map(function (x) {
+      return '<span class="sc-pill ' + (x.on ? 'on' : '') + '">' + x.name + ': ' + (x.on ? 'شغالة — لسه بتتحرك (' + x.from + '–' + x.to + ')' : 'لم تبدأ / خلصت (' + x.from + '–' + x.to + ')') + '</span>';
+    }).join('') + '</div>';
+    host.innerHTML = html;
+  }
+
+  async function run(force) {
+    var host = document.getElementById('sess-class');
+    if (!host || busy) return;
+    if (!force && cache && Date.now() - cacheAt < 5 * 60 * 1000) { render(host, cache); return; }
+    busy = true;
+    host.innerHTML = '<div class="sc-h">بحسب نوع الجلسات من حركة الأصول…</div>';
+    try {
+      cache = await loadBars();
+      cacheAt = Date.now();
+      render(host, cache);
+    } catch (e) {
+      host.innerHTML = '<div class="sc-h">تعذر حساب نوع الجلسات دلوقتي — البيانات مش متاحة.</div>';
+    } finally { busy = false; }
+  }
+
+  window.SessionClass = { run: run };
+  setInterval(function () { run(false); }, 5 * 60 * 1000);
+  setTimeout(function () { run(false); }, 4000);
 })();
 </script>
 
