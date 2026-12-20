@@ -931,6 +931,7 @@ main { padding-bottom: 150px; }
 .sub-preview { background: #2a1d0b; border: 1px solid #6b4a12; color: #FFB020; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
 .sub-preview .sub-fine { color: #d8b878; font-weight: 400; }
 .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.view[data-locked] > *:not(.lock-holder) { display: none !important; }
 .locked-screen { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-align: center; }
 .locked-screen b { display: block; font-size: 15px; margin-bottom: 8px; }
 .locked-screen p { color: var(--muted); font-size: 12px; line-height: 1.7; }
@@ -1064,7 +1065,7 @@ main { padding-bottom: 150px; }
 
   <section id="view-sub" class="view" hidden>
   <h2 class="vh">الاشتراك</h2>
-  <div class="sub-preview">معاينة — التسجيل والدفع مش متاحين لسه<div class="sub-fine">الصفحة دي للعرض بس. الأسعار وطرق الدفع والتفعيل لسه بتتراجع، ومفيش أي مبلغ محتاج تدفعه دلوقتي. أي تحويل بيتبعت في الفترة دي مش هيتحسب.</div></div>
+  <div class="sub-preview">تجربة ٥ أيام مجانًا<div class="sub-fine">سجّل من البوت، وبعد الخمس أيام التابات المميزة بتتقفل لحد التفعيل. الدفع لسه مش متاح على الموقع — التفعيل يدوي من البوت.</div></div>
 
   <div id="sub-state" class="sub-state">بحسب حالة الحساب…</div>
 
@@ -1086,13 +1087,23 @@ main { padding-bottom: 150px; }
   </div>
 
   <div class="sub-card">
-    <div class="sub-h">حسابي</div>
-    <div class="sub-fine">اكتب بريدك عشان تعرف حالة اشتراكك من أي جهاز.</div>
+    <div class="sub-h">الدخول</div>
+    <div class="sub-fine">التابات المميزة بتفتح بحساب. اكتب بريدك، وبعدها ابعت <b dir="ltr">/login</b> للبوت في تلجرام وهيوصلك كود ٦ أرقام (صالح ١٠ دقايق).</div>
     <div class="sub-actions">
       <input id="sub-email" class="sub-input" type="email" inputmode="email" placeholder="بريدك الإلكتروني" dir="ltr">
-      <button id="sub-check" class="btn primary small" type="button">تحقق</button>
+      <input id="sub-code" class="sub-input" type="text" inputmode="numeric" maxlength="6" placeholder="كود الدخول" dir="ltr">
+      <button id="sub-check" class="btn primary small" type="button">دخول</button>
     </div>
     <div id="sub-msg" class="sub-msg"></div>
+  </div>
+
+  <div class="sub-card">
+    <div class="sub-h">حالة الحساب</div>
+    <div class="sub-fine">حالة اشتراكك من السيرفر — مش من المتصفح.</div>
+    <div id="sub-state2" class="sub-fine"></div>
+    <div class="sub-actions">
+      <button id="sub-out" class="btn ghost small" type="button">خروج</button>
+    </div>
   </div>
 </section>
 
@@ -3174,608 +3185,7 @@ main { padding-bottom: 150px; }
 })();
 
 </script>
-<script>
-/* opps.js — تاب الفرص: بيفحص الأصول ويطلع كروت للصفقات المتكونة، وشاشة «شوفها»
-   كل الأرقام محسوبة من الشموع الحقيقية (مفيش أي رقم مخترع). */
 
-(function () {
-  const CACHE = 'islam-opps-cache-v8';
-  const MAX_SCAN = 10;
-  let scanning = false;
-
-  function readCache() {
-    try {
-      const r = localStorage.getItem(CACHE);
-      const o = r ? JSON.parse(r) : null;
-      return o && Array.isArray(o.items) ? o : null;
-    } catch (e) { return null; }
-  }
-  function writeCache(o) {
-    try { localStorage.setItem(CACHE, JSON.stringify(o)); } catch (e) { /* ignore */ }
-  }
-
-  function watchIds() {
-    try {
-      const a = JSON.parse(localStorage.getItem('islam-trading-watchlist-v1') || '[]');
-      return Array.isArray(a) ? a : [];
-    } catch (e) { return []; }
-  }
-
-  // الأربعة الثابتين في المقدمة دايماً (زي ما إسلام طلب)، وبعدهم قايمة المتابعة والباقي
-  const PINNED = ['f-xau', 'c-btc', 'f-eurusd', 'f-usdcad', 'f-dxy', 'f-wti'];
-
-  function scanTargets() {
-    const out = [];
-    const ids = PINNED.slice();   // خمسة بس زي ما إسلام طلب — مفيش أصول زيادة
-    ids.forEach((id) => {
-      if (out.length >= MAX_SCAN) return;
-      const a = byId(id);
-      if (!a) return;
-      if (!(a.prov === 'yahoo' || a.sym)) return;
-      if (out.some((x) => x.id === a.id)) return;
-      out.push(a);
-    });
-    return out;
-  }
-
-  function reasonsOf(d) {
-    const rs = [];
-    (d.confirmations || []).forEach((c) => { if (c.ok) rs.push(c.name + ' — ' + c.detail); });
-    (d.tech || []).slice(0, 4).forEach((t) => { rs.push(t.label + ': ' + t.value + ' (' + t.state + ')'); });
-    (d.numList || []).slice(0, 3).forEach((t) => { rs.push(t.label + ': ' + t.value + ' (' + t.state + ')'); });
-    return rs.slice(0, 9);
-  }
-
-  function reasonOf(d, news) {
-    if (!news || !news.ok) return 'الأخبار مش متاحة — مفيش صفقة';
-    if (news.nearHigh) return 'خبر مؤثر قريب (±30 دقيقة) — الدخول خطر';
-    if (d.strength && d.strength.conflict) return 'تعارض مدارس: ' + d.strength.conflict;
-    if (d.verdict === 'wait') return 'اليومي و4 ساعات مش متفقين — مفيش اتجاه';
-    const miss = (d.setup && d.setup.missing) || [];
-    return miss.length ? miss[0] : (d.stageWhy || 'ناقص تأكيد');
-  }
-
-  function itemFrom(asset, d, news, score) {
-    const s = d.setup || {};
-    const isSwing = d.kind === 'swing' && d.swing;
-    const src = isSwing ? d.swing : s;
-    const tps = ((isSwing ? d.swing.tps : s.tps) || []).map((t) => ({ price: t.price, rr: t.rr, why: t.why }));
-    return {
-      id: asset.id,
-      sym: asset.sym,
-      name: asset.name,
-      code: asset.code || asset.label || asset.sym,
-      prov: asset.prov || 'binance',
-      yf: asset.yf || null,
-      tv: asset.tv || null,
-      at: Date.now(),
-      price: d.price,
-      dir: src.dir || d.verdict,
-      kind: d.kind || 'intraday',
-      holdText: isSwing ? d.swing.holdText : null,
-      stage: isSwing ? d.swing.stage : d.stage,
-      stageLabel: isSwing ? d.swing.stageLabel : d.stageLabel,
-      stageWhy: isSwing ? d.swing.stageWhy : d.stageWhy,
-      score: score,
-      setupOk: isSwing ? d.swing.stage === 3 : !!(s.ok),
-      entry: src.entry,
-      stop: src.stop,
-      tps: tps,
-      rr: src.rr,
-      missing: s.missing || [],
-      why: s.why || '',
-      confirmations: (isSwing ? d.swing.confirmations : d.confirmations) || [],
-      confirmCount: isSwing ? d.swing.confirmCount : (d.confirmCount || 0),
-      tfAll: d.tfAll || null,
-      schools: d.schoolsDone || [],
-      confirmCandle: d.confirmCandle || null,
-      code2: asset.code || asset.label || '',
-      reason: isSwing
-        ? (d.swing.stage === 3 ? 'سوينج متأكدة — كل التأكيدات مكتملة' : d.swing.stageWhy)
-        : reasonOf(d, news),
-      scoreWhy: (function () {
-        const conf = (isSwing ? d.swing.confirmCount : (d.confirmCount || 0)) + '/5 تأكيد';
-        const part2 = isSwing
-          ? ('R:R 1:' + (d.swing.rr || 0).toFixed(1))
-          : (d.chain.filter((c) => c.ok).length + '/' + d.chain.length + ' سلسلة فريمات');
-        const part3 = isSwing
-          ? ('مدة ' + d.swing.holdText)
-          : (s.rr ? 'R:R 1:' + s.rr.toFixed(1) : 'مفيش R:R');
-        const complete = isSwing ? d.swing.stage === 3 : !!(d.setup && d.setup.ok);
-        const cap = complete ? '' : ' — الصفقة لسه مش مكتملة الشروط فالدرجة مسقوفة عند 58';
-        return conf + ' · ' + part2 + ' · ' + part3 + cap;
-      })(),
-      scalp: d.kind === 'scalp',
-      blocked: !news || !news.ok || !!news.nearHigh,
-      reasons: reasonsOf(d)
-    };
-  }
-
-  // بنرسم حالة الفحص في كل التابات مرة واحدة، عشان أي تاب يتفتح يبان إنه بيشتغل مش فاضي
-  function paint(html) {
-    ['opps-list', 'scalp-list', 'swing-list'].forEach((id) => {
-      const e = document.getElementById(id);
-      if (e) e.innerHTML = html;
-    });
-  }
-
-  async function scan(force) {
-    if (scanning) {
-      paint('<div class="scan-box"><div class="scan-bar"><i style="width:6%"></i></div><p>بيفحص الأصول… (الفحص الكامل كل 5 دقايق)</p></div>');
-      return;
-    }
-    const el = document.getElementById('opps-list');
-    const cache = readCache();
-    if (!force && cache && Date.now() - cache.at < 5 * 60 * 1000) {
-      render(cache);
-      return;
-    }
-    scanning = true;
-    const btn = document.getElementById('opps-refresh');
-    if (btn) { btn.disabled = true; btn.textContent = 'بيفحص…'; }
-    const targets = scanTargets();
-    paint('<div class="scan-box"><div class="scan-bar"><i style="width:4%"></i></div><p>بيبدأ الفحص…</p></div>');
-    let news = null;
-    if (window.TradeNews) {
-      try {
-        news = await Promise.race([
-          window.TradeNews.load(),
-          new Promise((r) => setTimeout(() => r(null), 8000))
-        ]);
-      } catch (e) { news = null; }
-    }
-    const items = [];
-    for (let i = 0; i < targets.length; i++) {
-      const a = targets[i];
-      paint('<div class="scan-box"><div class="scan-bar"><i style="width:' + Math.round((i / targets.length) * 100) + '%"></i></div>' +
-        '<p>بيفحص ' + (i + 1) + ' من ' + targets.length + ' — ' + esc(a.name) + '</p></div>' +
-        (items.length ? cardsHTML(items, null) : ''));
-      try {
-        const d = await window.TradeData.analyzeAsset(a);
-        const sc = qualityScore(d, news);
-        const it = itemFrom(a, d, news, sc);
-        items.push(it);
-        // تسجيل تلقائي في الورق التجريبي لو الصفقة اتأكدت
-        if (it.stage === 3 && it.setupOk && !it.blocked && sc >= 60 && window.TradePaper) {
-          window.TradePaper.add({
-            assetId: it.id, sym: it.sym, name: it.name, dir: it.dir,
-            entry: it.entry, stop: it.stop, target: it.tps[1] ? it.tps[1].price : it.stop,
-            rr: it.rr, score: sc, tps: it.tps, confirmations: it.confirmations,
-            confirmCount: it.confirmCount, reasons: it.reasons, stage: it.stage
-          });
-        }
-      } catch (e) {
-        // الكارت بيفضل ظاهر حتى لو البيانات مش راجعة
-        items.push({
-          id: a.id, sym: a.sym || a.yf || a.id, name: a.name, code: a.code || a.label || a.sym || a.id,
-          prov: a.prov || 'binance', yf: a.yf || null, at: Date.now(), price: null,
-          dir: null, stage: 0, stageLabel: 'مفيش بيانات', stageWhy: 'بيانات الشموع مش راجعة من المصدر دلوقتي.',
-          score: 0, setupOk: false, entry: null, stop: null, tps: [], rr: null,
-          missing: [], why: '', confirmations: [], confirmCount: 0, scalp: false,
-          blocked: false, reasons: [], reason: 'بيانات الشموع مش متاحة دلوقتي — جرّب «تحديث الفحص» تاني'
-        });
-      }
-    }
-    const rank = (i) => { const k = PINNED.indexOf(i.id); return k === -1 ? 99 : k; };
-    items.sort((a, b) => (rank(a) - rank(b)) || (b.stage - a.stage) || (b.score - a.score));
-    const cacheObj = { at: Date.now(), items: items, blocked: !news || !news.ok };
-    writeCache(cacheObj);
-    scanning = false;
-    if (btn) { btn.disabled = false; btn.textContent = 'تحديث الفحص'; }
-    render(cacheObj);
-    renderScalp(cacheObj);
-    renderSwing(cacheObj);
-  }
-
-  function stageChip(stage) {
-    const map = { 1: ['بتتكون', 's1'], 2: ['مستنية تأكيد', 's2'], 3: ['اتأكدت', 's3'] };
-    const m = map[stage] || ['مفيش اتجاه', 's0'];
-    return '<span class="stg ' + m[1] + '">' + m[0] + '</span>';
-  }
-
-  // حجم النقطة لكل أصل (اللي إسلام بيتعامل بيها)
-  function pipOf(code) {
-    const c = String(code || '').toLowerCase();
-    if (c === 'xau') return 0.1;
-    if (c === 'wti' || c === 'brn' || c === 'dxy') return 0.01;
-    if (c === 'usdjpy') return 0.01;
-    if (['eurusd', 'usdcad', 'gbpusd', 'usdchf', 'audusd', 'nzdusd'].indexOf(c) !== -1) return 0.0001;
-    return null;
-  }
-
-  function stopLine(it) {
-    if (!isFinite(it.entry) || !isFinite(it.stop)) return '';
-    const dist = Math.abs(it.entry - it.stop);
-    const pct = (dist / it.entry) * 100;
-    const pip = pipOf(it.code2 || it.code);
-    const pips = pip ? Math.round(dist / pip) : null;
-    return (pips != null ? pips + ' نقطة · ' : '') + pct.toFixed(2) + '% من السعر';
-  }
-
-  // شريط الفريمات: السكالبينج 1م/5م/1س بس، والسوينج ديلي/4س/1س/15م، والفرص 4س/1س/15م/5م
-  function stripHTML(it) {
-    const t = it.tfAll;
-    if (!t) return '';
-    let cells;
-    if (it.kind === 'scalp') cells = [['1m', t.m1], ['5m', t.m5], ['15m', t.m15], ['1H', t.h1]];
-    else if (it.kind === 'swing') cells = [['D', t.d1], ['4H', t.h4], ['1H', t.h1], ['15m', t.m15]];
-    else cells = [['4H', t.h4], ['1H', t.h1], ['15m', t.m15], ['5m', t.m5]];
-    return '<div class="tf-strip">' + cells.map((c) => {
-      const dir = c[1];
-      const cls = dir === 'up' ? 'tf-up' : dir === 'down' ? 'tf-down' : dir === 'na' ? 'tf-na' : 'tf-flat';
-      const ar = dir === 'up' ? '▲' : dir === 'down' ? '▼' : dir === 'na' ? '—' : '=';
-      const agree = (it.dir === 'up' && dir === 'up') || (it.dir === 'down' && dir === 'down');
-      return '<span class="tf-chip ' + cls + (agree ? ' tf-agree' : '') + '">' + c[0] + ' ' + ar + '</span>';
-    }).join('') + '</div>';
-  }
-
-  function priceCell(label, v, cls) {
-    return '<div class="oc-cell"><span>' + label + '</span><b dir="ltr" class="' + (cls || '') + '">' + (isFinite(v) ? fmtPrice(v) : '—') + '</b></div>';
-  }
-
-  function cardHTML(it) {
-    // السوق مقفول؟ ممنوع أي إشارة — الكارت بيبقى محايد وبسعر آخر إغلاق
-    if (window.MarketHours && !window.MarketHours.open(it.id, Date.now())) {
-      const lc = isFinite(it.price) ? fmtPrice(it.price) : '—';
-      const when = window.MarketHours.lastCloseLabel(it.at || Date.now());
-      return '<div class="opp-card closed-market">' +
-        '<div class="oc-top"><b class="oc-sym">' + esc(it.code || it.sym) + '</b><span class="oc-name">' + esc(it.name || '') + '</span>' +
-        '<span class="oc-live"><span data-p="' + esc(it.id) + '">—</span><em data-live-at="' + esc(it.id) + '"></em></span>' +
-        '<div class="oc-tv" data-tv="' + esc(it.id) + '"></div>' +
-        '<span class="oc-closed-tag">السوق مقفول</span></div>' +
-        '<div class="oc-mid"><span class="oc-price" dir="ltr">آخر إغلاق ' + lc + '</span></div>' +
-        '<div class="oc-closed-when">' + esc(when) + '</div>' +
-        '<div class="oc-line no">مفيش إشارات والسوق مقفول — الإشارات بترجع مع فتح السوق.</div>' +
-        '</div>';
-    }
-    const up = it.dir === 'up';
-    const hasPlan = isFinite(it.entry) && (it.dir === 'up' || it.dir === 'down');
-    const tps = it.tps || [];
-    const scoreCls = it.score >= 80 ? 'hi' : it.score >= 60 ? 'mid' : 'lo';
-    const head = '<div class="oc-top"><b class="oc-sym">' + esc(it.code || it.sym) + '</b><span class="oc-name">' + esc(it.name || '') + '</span>' +
-      '<span class="oc-live"><span data-p="' + esc(it.id) + '">—</span><em data-live-at="' + esc(it.id) + '"></em></span>' +
-      '<div class="oc-tv" data-tv="' + esc(it.id) + '"></div>' +
-      (up || it.dir === 'down' ? '<span class="oc-dir ' + (up ? 'up' : 'down') + '">' + (up ? 'شراء ▲' : 'بيع ▼') + '</span>' : '') +
-      (it.kind === 'swing' ? '<span class="oc-kind">سوينج 1س/4س</span>' : '') +
-      '<div class="score ' + scoreCls + '"><b>' + (it.score || 0) + '</b><span>/100</span></div></div>';
-    const strip = stripHTML(it);
-    const mid = '<div class="oc-mid">' + stageChip(it.stage) +
-      '<span class="oc-conf">' + (it.confirmCount || 0) + ' من 5 تأكيد</span>' +
-      (isFinite(it.price) ? '<span class="oc-price" dir="ltr">السعر ' + fmtPrice(it.price) + '</span>' : '') + '</div>' +
-      '<div class="tv-src-note">السعر المعروض من أوندا عبر تريدنج فيو · الحساب على مصدر آخر</div>' +
-      (it.holdText ? '<div class="oc-hold">مدة متوقعة: ' + esc(it.holdText) + ' (سوينج — مش سكالبينج)</div>' : '') +
-      strip +
-      (it.scoreWhy ? '<div class="oc-score-why">القوة ' + (it.score || 0) + '/100 = ' + esc(it.scoreWhy) + '</div>' : '');
-    const schoolLine = (it.schools && it.schools.length)
-      ? '<div class="oc-school">المدرسة: ' + esc(it.schools.join(' + ')) + (it.confirmCandle ? ' · ' + esc(it.confirmCandle) : '') + '</div>'
-      : '';
-    const verdictLine = hasPlan
-      ? '<div class="oc-line">' + (up ? 'صفقة شراء' : 'صفقة بيع') + ' · الجودة ' + (it.score || 0) + '/100 · استوب ' + stopLine(it) + '</div>'
-      : '<div class="oc-line no">مفيش صفقة — ' + esc((it.reason || it.stageWhy || 'الشروط مش مكتملة')).slice(0, 90) + '</div>';
-    if (!hasPlan) {
-      return '<div class="opp-card no-plan">' + head + mid + strip + schoolLine + verdictLine +
-        '<div class="no-plan-box"><b>مفيش صفقة دلوقتي</b><span>' + esc(it.reason || it.stageWhy || 'الشروط مش مكتملة') + '</span></div>' +
-        '</div>';
-    }
-    return '<div class="opp-card">' + head + mid + strip + schoolLine + verdictLine +
-      '<div class="oc-grid">' +
-        priceCell('دخول', it.entry) +
-        priceCell('استوب', it.stop, 'down') +
-        priceCell('TP1', tps[0] && tps[0].price, 'up') +
-        priceCell('TP2', tps[1] && tps[1].price, 'up') +
-        priceCell('TP3', tps[2] && tps[2].price, 'up') +
-        '<div class="oc-cell"><span>R:R</span><b dir="ltr">' + (it.rr ? '1 : ' + it.rr.toFixed(1) : '—') + '</b></div>' +
-      '</div>' +
-      '<div class="oc-bot">' +
-        '<span class="oc-why">' + esc((it.reason || it.stageWhy || '').slice(0, 90)) + '</span>' +
-        '<button class="btn primary small" data-trade="' + esc(it.id) + '" type="button">شوفها</button>' +
-      '</div>' +
-      '</div>';
-  }
-
-  function cardsHTML(items, cacheObj, totalScanned) {
-    if (!items.length) {
-      return '<div class="empty">مفيش نتايج فحص لسه. اضغط «تحديث الفحص».</div>';
-    }
-    const total = totalScanned || items.length;
-    const withPlan = items.filter((i) => isFinite(i.entry) && (i.dir === 'up' || i.dir === 'down'));
-    const confirmed = withPlan.filter((i) => i.stage === 3).length;
-    const forming = withPlan.length - confirmed;
-    const head = '<div class="opps-sum">' +
-      '<span>فحصت <b>' + total + '</b> أصول · في الكتاب ده <b>' + items.length + '</b></span>' +
-      '<span class="up"><b>' + confirmed + '</b> اتأكدت</span>' +
-      '<span class="mid"><b>' + forming + '</b> بتتكون / مستنية</span>' +
-      '</div>' + (cacheObj && cacheObj.blocked ? '<div class="news-warn">الأخبار مش متاحة — مفيش صفقة هتتسجل لحد ما الأخبار ترجع.</div>' : '');
-    return head + items.map(cardHTML).join('');
-  }
-
-  function renderScalp(cacheObj) {
-    const el = document.getElementById('scalp-list');
-    if (!el) return;
-    const c = cacheObj || readCache();
-    if (!c) { el.innerHTML = scanning ? '<div class="scan-box"><div class="scan-bar"><i style="width:6%"></i></div><p>بيفحص الأصول…</p></div>' : '<div class="empty">لسه مفيش فحص. اضغط «تحديث الفحص».</div>'; return; }
-    const items = (c.items || []).filter((i) => i.scalp && i.kind !== 'swing');
-    el.innerHTML = cardsHTML(items, c, (c.items || []).length);
-    const t = document.getElementById('scalp-time');
-    if (t) t.textContent = 'آخر فحص ' + fmtShort(c.at);
-  }
-
-  function renderSwing(cacheObj) {
-    const el = document.getElementById('swing-list');
-    if (!el) return;
-    const c = cacheObj || readCache();
-    if (!c) { el.innerHTML = scanning ? '<div class="scan-box"><div class="scan-bar"><i style="width:6%"></i></div><p>بيفحص الأصول…</p></div>' : '<div class="empty">لسه مفيش فحص. اضغط «تحديث الفحص».</div>'; return; }
-    const items = (c.items || []).filter((i) => i.kind === 'swing');
-    el.innerHTML = cardsHTML(items, c, (c.items || []).length);
-    const t = document.getElementById('swing-time');
-    if (t) t.textContent = 'آخر فحص ' + fmtShort(c.at);
-  }
-
-  function render(cacheObj) {
-    const el = document.getElementById('opps-list');
-    if (!el) return;
-    const c = cacheObj || readCache();
-    if (!c) {
-      el.innerHTML = scanning ? '<div class="scan-box"><div class="scan-bar"><i style="width:6%"></i></div><p>بيفحص الأصول…</p></div>' : '<div class="empty">لسه مفيش فحص. اضغط «تحديث الفحص».</div>';
-      return;
-    }
-    el.innerHTML = cardsHTML((c.items || []).filter((i) => i.kind !== 'swing'), c, (c.items || []).length);
-    const t = document.getElementById('opps-time');
-    if (t) t.textContent = 'آخر فحص ' + fmtShort(c.at);
-  }
-
-  /* ---------- رسم الشارت على كانفس من شمعاتنا ---------- */
-  function drawTrade(cv, candles, plan) {
-    if (!cv || !candles || candles.length < 5) return false;
-    const box = cv.getBoundingClientRect();
-    const W = Math.max(300, Math.round(box.width || 340));
-    const H = Math.round(box.height || 300);
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
-    cv.width = W * dpr; cv.height = H * dpr;
-    const ctx = cv.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-
-    const up = plan.dir === 'up';
-    const padR = 96, padL = 6, padT = 12, padB = 18;
-    const levels = [{ p: plan.entry, t: 'دخول', c: '#4da3ff' }, { p: plan.stop, t: 'استوب', c: '#ff5d73' }];
-    (plan.tps || []).forEach((t, i) => levels.push({ p: t.price, t: 'TP' + (i + 1), c: '#2ee6a8' }));
-    const vals = [];
-    candles.forEach((c) => { vals.push(c.h, c.l); });
-    levels.forEach((l) => { if (isFinite(l.p)) vals.push(l.p); });
-    let min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-    const pad = (max - min) * 0.07 || Math.abs(max) * 0.001 || 1;
-    min -= pad; max += pad;
-    const plotW = W - padL - padR, plotH = H - padT - padB;
-    const X = (i) => padL + (i / Math.max(1, candles.length - 1)) * plotW;
-    const Y = (v) => padT + (1 - (v - min) / (max - min)) * plotH;
-
-    // خلفية وخطوط أفقية خفيفة
-    ctx.fillStyle = '#0d141c'; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1;
-    for (let g = 0; g <= 4; g++) {
-      const yy = padT + (g / 4) * plotH;
-      ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(padL + plotW, yy); ctx.stroke();
-    }
-
-    // الشموع
-    const bw = Math.max(1.5, (plotW / candles.length) * 0.62);
-    candles.forEach((c, i) => {
-      const green = c.c >= c.o;
-      ctx.strokeStyle = ctx.fillStyle = green ? '#2ee6a8' : '#ff5d73';
-      const x = X(i);
-      ctx.beginPath(); ctx.moveTo(x, Y(c.h)); ctx.lineTo(x, Y(c.l)); ctx.stroke();
-      const y1 = Y(Math.max(c.o, c.c)), y2 = Y(Math.min(c.o, c.c));
-      ctx.fillRect(x - bw / 2, y1, bw, Math.max(1, y2 - y1));
-    });
-
-    // خطوط الدخول والاستوب والأهداف + قيمها جنب كل خط
-    const labels = [];
-    levels.forEach((l) => {
-      if (!isFinite(l.p)) return;
-      const yy = Y(l.p);
-      ctx.strokeStyle = l.c; ctx.lineWidth = 1.4;
-      ctx.setLineDash(l.t === 'دخول' ? [] : [5, 4]);
-      ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(padL + plotW, yy); ctx.stroke();
-      ctx.setLineDash([]);
-      labels.push({ y: yy, text: l.t + ' ' + fmtPrice(l.p), c: l.c });
-    });
-
-    // السهم اللي بيوضح اتجاه الصفقة
-    const ax = padL + plotW * 0.78;
-    const yFrom = Y(plan.entry);
-    const lastTp = (plan.tps && plan.tps.length) ? plan.tps[plan.tps.length - 1].price : plan.entry;
-    const yTo = Y(lastTp);
-    ctx.strokeStyle = up ? '#2ee6a8' : '#ff5d73';
-    ctx.fillStyle = ctx.strokeStyle;
-    ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(ax, yFrom); ctx.lineTo(ax, yTo); ctx.stroke();
-    ctx.beginPath();
-    const head = up ? 1 : -1;
-    ctx.moveTo(ax, yTo);
-    ctx.lineTo(ax - 6, yTo + head * 11);
-    ctx.lineTo(ax + 6, yTo + head * 11);
-    ctx.closePath(); ctx.fill();
-    // علامات على السهم عند كل مستوى
-    levels.forEach((l) => {
-      if (!isFinite(l.p)) return;
-      const yy = Y(l.p);
-      ctx.fillStyle = l.c;
-      ctx.beginPath(); ctx.arc(ax, yy, 3.4, 0, Math.PI * 2); ctx.fill();
-    });
-
-    // نصوص على اليمين (قيم الخطوط) — مع تفادي التراكب
-    labels.sort((a, b) => a.y - b.y);
-    let prev = -99;
-    ctx.font = '600 10.5px system-ui, -apple-system, sans-serif';
-    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    labels.forEach((l) => {
-      let yy = l.y;
-      if (yy - prev < 13) yy = prev + 13;
-      prev = yy;
-      const w = ctx.measureText(l.text).width + 8;
-      ctx.fillStyle = 'rgba(8,13,19,.85)';
-      ctx.fillRect(W - padR + 2, yy - 7, Math.min(w, padR - 4), 14);
-      ctx.fillStyle = l.c;
-      ctx.fillText(l.text, W - 4, yy);
-    });
-
-    // جنب السهم: عدد التأكيدات
-    const cTxt = (plan.confirmCount || 0) + ' من 5 تأكيد';
-    ctx.font = '700 11px system-ui, -apple-system, sans-serif';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    const cw = ctx.measureText(cTxt).width + 10;
-    ctx.fillStyle = 'rgba(8,13,19,.9)';
-    ctx.fillRect(ax - cw - 6, padT + 2, cw, 16);
-    ctx.fillStyle = up ? '#2ee6a8' : '#ff5d73';
-    ctx.fillText(cTxt, ax - cw - 1, padT + 4);
-    return true;
-  }
-
-  // آخر شمعة على شارت الصفقة بتتحدث مع النبضة كل ثانية
-  let live = null;
-  function setLive(cv, candles, plan, assetId) { live = { cv: cv, candles: candles, plan: plan, assetId: assetId }; }
-  function tickLive(priceFn) {
-    if (!live || !live.candles || !live.candles.length) return;
-    if (!document.body.contains(live.cv)) { live = null; return; }
-    const p = priceFn ? priceFn(live.assetId) : null;
-    if (!isFinite(p) || p <= 0) return;
-    const last = live.candles[live.candles.length - 1];
-    last.c = p;
-    if (p > last.h) last.h = p;
-    if (p < last.l) last.l = p;
-    try { drawTrade(live.cv, live.candles, live.plan); } catch (e) { /* ignore */ }
-  }
-
-  function confHTML(it) {
-    const rows = (it.confirmations || []).map((c) =>
-      '<div class="cf ' + (c.ok ? 'ok' : 'no') + '"><i>' + (c.ok ? '✓' : '✕') + '</i><div><b>' + esc(c.name) + '</b><span>' + esc(c.detail) + '</span></div></div>'
-    ).join('');
-    return '<div class="cf-head">التأكيدات اللي اتحققت: <b>' + (it.confirmCount || 0) + ' من 5</b></div>' + (rows || '<p class="an-fine">مفيش تأكيدات مسجلة.</p>');
-  }
-
-  function levelsHTML(it) {
-    const cells = [['دخول', it.entry, ''], ['استوب', it.stop, 'down']];
-    (it.tps || []).forEach((t, i) => cells.push(['TP' + (i + 1), t.price, 'up']));
-    return '<div class="tv-grid">' + cells.map((c) =>
-      '<div class="tv-cell"><span>' + c[0] + '</span><b dir="ltr" class="' + c[2] + '">' + (isFinite(c[1]) ? fmtPrice(c[1]) : '—') + '</b></div>'
-    ).join('') + '</div>';
-  }
-
-  async function open(item) {
-    if (!item) return;
-    const hasPlan = isFinite(item.entry) && (item.dir === 'up' || item.dir === 'down');
-    if (!hasPlan) {
-      openSheet('صفقة ' + (item.code || item.name || item.sym));
-      sheetBody.innerHTML =
-        '<div class="tv-head"><div><b class="tv-sym">' + esc(item.code || item.sym) + '</b><span class="tv-name">' + esc(item.name || '') + '</span></div>' +
-        '<div class="tv-tags">' + stageChip(item.stage) + '<div class="score lo"><b>' + (item.score || 0) + '</b><span>/100</span></div></div></div>' +
-        '<div class="no-plan-box" style="margin-top:10px"><b>مفيش صفقة دلوقتي</b><span>' + esc(item.reason || item.stageWhy || 'الشروط مش مكتملة') + '</span></div>' +
-        '<h4 class="sub">التأكيدات</h4>' + confHTML(item) +
-        '<p class="an-fine">مفيش خطوط دخول/استوب/أهداف لأن الشروط مش مكتملة — مفيش أرقام مخترعة.</p>';
-      return;
-    }
-    const up = item.dir === 'up';
-    const scoreCls = item.score >= 80 ? 'hi' : item.score >= 60 ? 'mid' : 'lo';
-    openSheet('صفقة ' + (item.code || item.name || item.sym));
-    sheetBody.innerHTML =
-      '<div class="tv-head">' +
-        '<div><b class="tv-sym">' + esc(item.code || item.sym) + '</b><span class="tv-name">' + esc(item.name || '') + '</span></div>' +
-        '<div class="tv-tags"><span class="oc-dir ' + (up ? 'up' : 'down') + '">' + (up ? 'شراء ▲' : 'بيع ▼') + '</span>' +
-        stageChip(item.stage) + '<div class="score ' + scoreCls + '"><b>' + item.score + '</b><span>/100</span></div></div>' +
-      '</div>' +
-      '<div class="tv-note">' + esc(item.stageWhy || '') + '</div>' +
-      '<div id="adv-chart" data-asset="' + esc(item.id || '') + '"></div>' +
-      '<div class="adv-h">شارت التحليل — طبقات (دعم/مقاومة · قمم وقيعان · IDM · جابات · عرض وطلب)</div>' +
-      '<div class="tv-embed" data-tvchart="' + esc(item.id || '') + '"></div>' +
-      '<div class="tv-src-note">الشارت من تريدنج فيو — فيد أوندا. الخطوط والحساب من مصدر المحرك.</div>' +
-      '<div class="tv-chart-wrap"><canvas id="tv-canvas" class="tv-canvas"></canvas><div id="tv-loading" class="tv-loading">بجيب الشمعات وأرسم الخطوط…</div></div>' +
-      levelsHTML(item) +
-      '<p class="an-fine">الخطوط على الشارت: الدخول والاستوب وTP1/TP2/TP3، والسهم بيوضح اتجاه الصفقة.</p>' +
-      '<h4 class="sub">سبب الدخول والتأكيدات</h4>' +
-      confHTML(item) +
-      ((item.reasons && item.reasons.length) ? '<h4 class="sub">الأرقام اللي بنى عليها</h4><ul class="an-list">' + item.reasons.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' : '') +
-      ((item.tps || []).length ? '<h4 class="sub">الأهداف</h4><div class="tps">' + item.tps.map((t, i) =>
-        '<div class="tp"><b>TP' + (i + 1) + '</b><span dir="ltr">' + fmtPrice(t.price) + '</span><em dir="ltr">R ' + (t.rr ? t.rr.toFixed(1) : '—') + '</em><i>' + esc(t.why || '') + '</i></div>'
-      ).join('') + '</div>' : '') +
-      '<p class="an-fine">ده قراءة آلية من الشموع، مش توصية بشراء أو بيع ومفيش ضمان ربح.</p>';
-
-    const cv = document.getElementById('tv-canvas');
-    const ld = document.getElementById('tv-loading');
-    const asset = byId(item.id) || { id: item.id, sym: item.sym, prov: item.prov, yf: item.yf };
-    const plan = { dir: item.dir, entry: item.entry, stop: item.stop, tps: item.tps || [], confirmCount: item.confirmCount || 0 };
-    try {
-      const candles = await window.TradeData.candlesFor(asset, '15m', 180);
-      if (ld) ld.remove();
-      requestAnimationFrame(() => { try { drawTrade(cv, candles, plan); setLive(cv, candles, plan, item.id); } catch (e) { /* ignore */ } });
-    } catch (e) {
-      if (ld) ld.textContent = 'الشمعات مش متاحة دلوقتي — الأرقام اللي فوق من آخر فحص محفوظ.';
-    }
-  }
-
-  function find(id) {
-    const c = readCache();
-    if (!c) return null;
-    return (c.items || []).filter((x) => x.id === id)[0] || null;
-  }
-
-  // تحويل صفقة مسجلة في الورق لشكل الكارت/الشاشة
-  function fromPaper(t) {
-    const asset = (window.TradeAssetBySym ? window.TradeAssetBySym(t.sym) : null) || null;
-    const tps = (t.tps && t.tps.length) ? t.tps : [{ price: t.target, rr: t.rr || 2, why: 'الهدف المسجل وقت الدخول' }];
-    return {
-      id: t.assetId || (asset && asset.id) || t.sym,
-      sym: t.sym,
-      name: t.name || t.sym,
-      code: (asset && (asset.code || asset.label)) || t.sym,
-      prov: (asset && asset.prov) || 'binance',
-      yf: asset && asset.yf,
-      at: t.at,
-      price: t.entry,
-      dir: t.dir,
-      stage: t.stage || 3,
-      stageLabel: 'اتأكدت',
-      stageWhy: 'اتسجلت في السجل يوم ' + fmtShort(t.at) + ' — الحالة: ' + (t.status === 'open' ? 'مفتوحة' : t.status === 'win' ? 'ضربت الهدف' : 'ضربت الاستوب') + '.',
-      score: t.score || 0,
-      setupOk: true,
-      entry: t.entry,
-      stop: t.stop,
-      tps: tps,
-      rr: t.rr,
-      missing: [],
-      why: '',
-      confirmations: t.confirmations || [],
-      confirmCount: t.confirmCount != null ? t.confirmCount : (t.confirmations || []).filter((c) => c.ok).length,
-      blocked: false,
-      reasons: t.reasons || []
-    };
-  }
-
-  // روابط مباشرة: ?view=opps أو ?trade=c-btc (مفيدة للاختبار وللمشاركة)
-  async function deepLink() {
-    const q = new URLSearchParams(location.search);
-    const v = q.get('view');
-    if (v && typeof window.setView === 'function') window.setView(v);
-    const tr = q.get('trade');
-    if (!tr) return;
-    let it = find(tr);
-    if (!it) {
-      const asset = byId(tr);
-      if (!asset) return;
-      try {
-        const d = await window.TradeData.analyzeAsset(asset);
-        let news = null;
-        if (window.TradeNews) { try { news = await window.TradeNews.load(); } catch (e) { news = null; } }
-        it = itemFrom(asset, d, news, qualityScore(d, news));
-      } catch (e) { return; }
-    }
-    open(it);
-  }
-
-  window.TradeOpps = { scan: scan, render: render, renderScalp: renderScalp, renderSwing: renderSwing, open: open, find: find, fromPaper: fromPaper, deepLink: deepLink, setLive: setLive, tickLive: tickLive };
-})();
-
-</script>
 <script>
 /* تداول — نسخة أولى
    البيانات: Binance public REST (كريبتو) + currency-api على jsDelivr (عملات، أسعار مرجعية يومية)
@@ -5520,633 +4930,8 @@ if (freshBtn) {
 
 </script>
 
-<script>
-/* frames_core.js — شمعة الرفض + استراتيجية الفريمات التلاتة (يومي → 4 ساعات → 15 دقيقة)
-   منطق خالص بيشتغل على شموع حقيقية: بيدور على شمعة الرفض على كل فريم، وبعدين يبني الصفقة
-   لو الرفض متحقق على التلات فريمات بنفس الاتجاه (زون من جسم الشمعة + أهداف + مخاطرة ١:٢).
-   مفيش أي رقم ثابت أو مخترع. */
 
-(function (root) {
-  'use strict';
 
-  function atrOf(candles, period) {
-    period = period || 14;
-    if (!candles || candles.length < period + 1) return NaN;
-    const trs = [];
-    for (let i = 1; i < candles.length; i++) {
-      const c = candles[i], p = candles[i - 1];
-      trs.push(Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c)));
-    }
-    let a = trs.slice(0, period).reduce((x, y) => x + y, 0) / period;
-    for (let i = period; i < trs.length; i++) a = (a * (period - 1) + trs[i]) / period;
-    return a;
-  }
-
-  function pivotsOf(candles, L, R) {
-    const out = [];
-    for (let i = L; i < candles.length - R; i++) {
-      let isH = true, isL = true;
-      for (let j = i - L; j <= i + R; j++) {
-        if (j === i) continue;
-        if (candles[j].h >= candles[i].h) isH = false;
-        if (candles[j].l <= candles[i].l) isL = false;
-      }
-      if (isH) out.push({ i: i, type: 'H', price: candles[i].h, t: candles[i].t });
-      if (isL) out.push({ i: i, type: 'L', price: candles[i].l, t: candles[i].t });
-    }
-    return out;
-  }
-
-  function structureOf(candles, majors, R) {
-    const ms = majors.slice().sort((a, b) => a.i - b.i);
-    let lastH = null, lastL = null, dir = 0, pi = 0;
-    const events = [];
-    for (let i = 0; i < candles.length; i++) {
-      while (pi < ms.length && ms[pi].i + R <= i) {
-        const p = ms[pi];
-        if (p.type === 'H') lastH = p; else lastL = p;
-        pi++;
-      }
-      const c = candles[i];
-      if (lastH && c.c > lastH.price) {
-        events.push({ i: i, kind: dir === 1 ? 'BOS' : 'CHoCH', dir: 1, level: lastH.price, t: c.t });
-        dir = 1; lastH = null;
-      } else if (lastL && c.c < lastL.price) {
-        events.push({ i: i, kind: dir === -1 ? 'BOS' : 'CHoCH', dir: -1, level: lastL.price, t: c.t });
-        dir = -1; lastL = null;
-      }
-    }
-    return { events: events, dir: dir };
-  }
-
-  // زون من جسم الشمعة (open/close) مش من الفتيل
-  function orderBlocksOf(candles, events) {
-    const obs = [];
-    events.slice(-8).forEach((ev) => {
-      let found = null;
-      for (let j = ev.i - 1; j >= Math.max(0, ev.i - 20); j--) {
-        const c = candles[j];
-        const bear = c.c < c.o;
-        if ((ev.dir === 1 && bear) || (ev.dir === -1 && !bear)) { found = { c: c, j: j }; break; }
-      }
-      if (!found) return;
-      const c = found.c;
-      const top = Math.max(c.o, c.c);
-      const bottom = Math.min(c.o, c.c);
-      if (!(top > bottom)) return;
-      let touched = false, broken = false;
-      for (let k = ev.i; k < candles.length; k++) {
-        if (candles[k].l <= top && candles[k].h >= bottom) touched = true;
-        if (ev.dir === 1 && candles[k].c < bottom) { broken = true; break; }
-        if (ev.dir === -1 && candles[k].c > top) { broken = true; break; }
-      }
-      obs.push({
-        type: ev.dir === 1 ? 'bull' : 'bear',
-        top: top, bottom: bottom, mid: (top + bottom) / 2,
-        i: found.j, t: c.t, event: ev.kind, touched: touched, broken: broken
-      });
-    });
-    return obs;
-  }
-
-  // فجوة سعرية (FVG): بين فتيل الشمعة ١ وفتيل الشمعة ٣
-  function fvgsOf(candles, from) {
-    const out = [];
-    for (let i = Math.max(2, from); i < candles.length; i++) {
-      const a = candles[i - 2], c = candles[i];
-      if (c.l > a.h) out.push({ dir: 'up', bottom: a.h, top: c.l, i: i, t: c.t });
-      else if (c.h < a.l) out.push({ dir: 'down', bottom: c.h, top: a.l, i: i, t: c.t });
-    }
-    return out;
-  }
-
-  function hiLo(candles, from, to) {
-    let hi = -Infinity, lo = Infinity;
-    for (let i = from; i < to; i++) {
-      if (candles[i].h > hi) hi = candles[i].h;
-      if (candles[i].l < lo) lo = candles[i].l;
-    }
-    return { hi: hi, lo: lo };
-  }
-
-  function fmt(v) {
-    if (!isFinite(v)) return '—';
-    const a = Math.abs(v);
-    const d = a >= 100 ? 2 : a >= 1 ? 4 : a >= 0.01 ? 5 : a >= 0.0001 ? 6 : 8;
-    return v.toFixed(d);
-  }
-
-  /* ---------- شمعة الرفض ----------
-     الشمعة اللي تكسر هاي أو لو الشمعة اللي قبلها بالفتيل وترجع تقفل جوه النطاق.
-     كسر اللو والرجوع فوقه = رفض شرائي (الاتجاه المتوقع: فوق).
-     كسر الهاي والرجوع تحته = رفض بيعي (الاتجاه المتوقع: تحت). */
-  function rejectionAt(candles, idx) {
-    if (!candles || idx < 1 || idx >= candles.length) return null;
-    const c = candles[idx], p = candles[idx - 1];
-    if (!c || !p) return null;
-    const out = [];
-    if (c.l < p.l && c.c > p.l) {
-      out.push({ dir: 'up', side: 'low', level: p.l, wick: c.l, close: c.c, t: c.t, i: idx, depth: (p.l - c.l) / Math.max(1e-9, p.h - p.l) });
-    }
-    if (c.h > p.h && c.c < p.h) {
-      out.push({ dir: 'down', side: 'high', level: p.h, wick: c.h, close: c.c, t: c.t, i: idx, depth: (c.h - p.h) / Math.max(1e-9, p.h - p.l) });
-    }
-    if (!out.length) return null;
-    out.sort((a, b) => b.depth - a.depth);
-    return out[0];
-  }
-
-  /* رفض فريم واحد: بنشوف الشمعة الحالية (اللي لسه مفتوحة) والشمعة السابقة المقفولة */
-  function frameRejection(candles) {
-    if (!Array.isArray(candles) || candles.length < 4) return { state: 'na', dir: null };
-    const n = candles.length;
-    const cur = rejectionAt(candles, n - 1);
-    if (cur) return { state: 'ok', which: 'current', dir: cur.dir, t: cur.t, level: cur.level, wick: cur.wick, close: cur.close, side: cur.side, i: cur.i };
-    const prev = rejectionAt(candles, n - 2);
-    if (prev) return { state: 'ok', which: 'prev', dir: prev.dir, t: prev.t, level: prev.level, wick: prev.wick, close: prev.close, side: prev.side, i: prev.i };
-    return { state: 'no', dir: null };
-  }
-
-  function kindOf(breakDir, trendDir) {
-    if (!breakDir) return null;
-    if (trendDir === 0) return 'CHoCH';
-    return (breakDir === trendDir) ? 'BOS' : 'CHoCH';
-  }
-  const KIND_AR = { BOS: 'BOS — استمرار', CHoCH: 'CHoCH — إنذار انعكاس' };
-
-  // كام فريم فيهم رفض، وفي أي اتجاه
-  function summary(rej) {
-    const keys = ['d1', 'h4', 'm15'];
-    const have = keys.filter((k) => rej[k] && rej[k].state === 'ok');
-    const ups = have.filter((k) => rej[k].dir === 'up').length;
-    const downs = have.filter((k) => rej[k].dir === 'down').length;
-    const dir = ups && !downs ? 'up' : downs && !ups ? 'down' : null;
-    const missing = keys.filter((k) => !(rej[k] && rej[k].state === 'ok'));
-    return { count: have.length, dir: dir, missing: missing, conflict: have.length > 0 && !dir };
-  }
-
-  /* الفحص الكامل لأصل واحد */
-  function analyze(inp) {
-    const d1 = inp && inp.d1, h4 = inp && inp.h4, m15 = inp && inp.m15;
-    const res = {
-      ok: false,
-      status: 'wait',
-      statusWhy: '',
-      dir: null,
-      rej: { d1: { state: 'na' }, h4: { state: 'na' }, m15: { state: 'na' } },
-      count: 0,
-      missing: [],
-      daily: null, h4r: null, m15r: null,
-      entry: null, stop: null, tp1: null, tp2: null, r1: null, r2: null,
-      ob: null, zone: null, stopWhy: '', entryWhy: '',
-      fvg: null, strength: 0, strengthLabel: '', kinds: { d1: null, h4: null, m15: null }
-    };
-
-    const d1ok = Array.isArray(d1) && d1.length >= 6;
-    const h4ok = Array.isArray(h4) && h4.length >= 6;
-    const m15ok = Array.isArray(m15) && m15.length >= 25;
-    if (!d1ok) res.missing.push('الفريم اليومي مش متاح');
-    if (!h4ok) res.missing.push('فريم ٤ ساعات مش متاح');
-    if (!m15ok) res.missing.push('فريم ١٥ دقيقة مش متاح');
-
-    res.rej.d1 = d1ok ? frameRejection(d1) : { state: 'na' };
-    res.rej.h4 = h4ok ? frameRejection(h4) : { state: 'na' };
-    res.rej.m15 = m15ok ? frameRejection(m15) : { state: 'na' };
-
-    if (!d1ok || !h4ok || !m15ok) {
-      res.statusWhy = res.missing[0];
-      res.count = summary(res.rej).count;
-      return res;
-    }
-
-    const price = m15[m15.length - 1].c;
-    const atr15 = atrOf(m15, 14);
-
-    // نطاقات الفريمات (للعرض والأهداف)
-    const dClosed = d1.slice(0, -1);
-    const y = dClosed[dClosed.length - 1];
-    res.daily = { high: y.h, low: y.l, t: y.t };
-    const h4Closed = h4.slice(0, -1);
-    const q = h4Closed[h4Closed.length - 1];
-    res.h4r = { high: q.h, low: q.l, t: q.t };
-    const m15Closed = m15.slice(0, -1);
-    const r15 = hiLo(m15Closed, Math.max(0, m15Closed.length - 20), m15Closed.length);
-    res.m15r = { high: r15.hi, low: r15.lo };
-
-    // نوع الكسر لكل فريم (BOS/CHoCH) بالنسبة لاتجاه الفريم
-    const dSt = structureOf(dClosed, pivotsOf(dClosed, 5, 5), 5);
-    const h4St = structureOf(h4Closed, pivotsOf(h4Closed, 5, 5), 5);
-    const m15St = structureOf(m15, pivotsOf(m15, 5, 5), 5);
-    if (res.rej.d1.state === 'ok') res.kinds.d1 = kindOf(res.rej.d1.dir === 'up' ? 1 : -1, dSt.dir);
-    if (res.rej.h4.state === 'ok') res.kinds.h4 = kindOf(res.rej.h4.dir === 'up' ? 1 : -1, h4St.dir);
-    if (res.rej.m15.state === 'ok') res.kinds.m15 = kindOf(res.rej.m15.dir === 'up' ? 1 : -1, m15St.dir);
-
-    const s = summary(res.rej);
-    res.count = s.count;
-    res.dir = s.dir;
-
-    if (s.count === 0) {
-      res.status = 'wait';
-      res.statusWhy = 'مفيش شمعة رفض على أي فريم دلوقتي';
-      res.missing.push(res.statusWhy);
-      return res;
-    }
-    if (s.conflict) {
-      res.status = 'conflict';
-      res.statusWhy = 'تعارض: الرفض مش في نفس الاتجاه على التلات فريمات';
-      res.missing.push(res.statusWhy);
-      return res;
-    }
-    if (s.count < 3) {
-      const names = { d1: 'اليومي', h4: '٤ ساعات', m15: '١٥ دقيقة' };
-      res.status = 'wait';
-      res.statusWhy = s.count + ' من ٣ — ناقص الرفض على ' + s.missing.map((k) => names[k]).join(' و');
-      res.missing.push(res.statusWhy);
-      return res;
-    }
-
-    /* ---------- الرفض كامل على التلات فريمات: نبني الصفقة ---------- */
-    const long = s.dir === 'up';
-    const want = long ? 'bull' : 'bear';
-    const obs = orderBlocksOf(m15, m15St.events);
-    const cands = obs.filter((o) => o.type === want && !o.broken);
-    const reach = Math.max(atr15 * 8, price * 0.03);
-    let ob = null;
-    if (long) {
-      const below = cands.filter((o) => o.top < price + atr15 * 0.3 && o.bottom > price - reach && o.bottom <= price);
-      below.sort((a, b) => b.top - a.top);
-      ob = below[0] || null;
-    } else {
-      const above = cands.filter((o) => o.bottom > price - atr15 * 0.3 && o.top < price + reach && o.top >= price);
-      above.sort((a, b) => a.bottom - b.bottom);
-      ob = above[0] || null;
-    }
-
-    if (!ob) {
-      res.status = 'wait';
-      res.statusWhy = 'الرفض كامل، ناقص زون على ١٥ دقيقة (' + (long ? 'شرائي' : 'بيعي') + ' من جسم شمعة)';
-      res.missing.push(res.statusWhy);
-      return res;
-    }
-
-    const margin = Math.max(atr15 * 0.25, price * 0.0015);
-    res.ob = ob;
-    res.entry = long ? ob.top : ob.bottom;
-    res.stop = long ? ob.bottom - margin : ob.top + margin;
-    res.stopWhy = long
-      ? 'تحت لو جسم شمعة الزون (' + fmt(ob.bottom) + ') بهامش ' + fmt(margin)
-      : 'فوق هاي جسم شمعة الزون (' + fmt(ob.top) + ') بهامش ' + fmt(margin);
-    res.entryWhy = 'حد الزون ' + (long ? 'الفوقاني' : 'التحتاني') + ' (' + fmt(res.entry) + ')';
-    const inside = long ? (price <= ob.top && price >= ob.bottom) : (price >= ob.bottom && price <= ob.top);
-    res.zone = { top: ob.top, bottom: ob.bottom, inside: inside };
-
-    // فجوة داخل الزون؟
-    const fvgs = fvgsOf(m15Closed, Math.max(2, m15Closed.length - 40)).filter((f) => (long ? f.dir === 'up' : f.dir === 'down'));
-    const hit = fvgs.filter((f) => f.top > ob.bottom && f.bottom < ob.top);
-    if (hit.length) { const f = hit[hit.length - 1]; res.fvg = { top: f.top, bottom: f.bottom, i: f.i, t: f.t }; }
-
-    res.tp1 = long ? res.m15r.high : res.m15r.low;
-    res.tp2 = long ? res.h4r.high : res.h4r.low;
-    const risk = Math.abs(res.entry - res.stop);
-    if (!(risk > 0)) {
-      res.status = 'wait';
-      res.statusWhy = 'الستوب والدخول على نفس السعر — مفيش صفقة';
-      res.missing.push(res.statusWhy);
-      return res;
-    }
-    const okTp1 = long ? res.tp1 > res.entry : res.tp1 < res.entry;
-    const okTp2 = long ? res.tp2 > res.entry : res.tp2 < res.entry;
-    if (!okTp1) { res.tp1 = null; }
-    if (!okTp2) { res.tp2 = null; }
-    res.r1 = res.tp1 ? Math.abs(res.tp1 - res.entry) / risk : null;
-    res.r2 = res.tp2 ? Math.abs(res.tp2 - res.entry) / risk : null;
-
-    let strength = 0;
-    strength += (res.kinds.d1 === 'BOS' ? 2 : 1);
-    strength += (res.kinds.h4 === 'BOS' ? 2 : 1);
-    if (res.fvg) strength += 2;
-    res.strength = strength;
-    res.strengthLabel = strength >= 5 ? 'قوية' : strength >= 3 ? 'متوسطة' : 'ضعيفة';
-
-    if (res.r2 == null) {
-      res.status = 'rejected';
-      res.statusWhy = 'الهدف الأكبر مش في اتجاه الصفقة';
-      return res;
-    }
-    if (res.r2 < 2) {
-      res.status = 'rejected';
-      res.statusWhy = 'مرفوضة: العائد/المخاطرة ' + res.r2.toFixed(2) + ':1 — أقل من ١:٢';
-      res.missing.push(res.statusWhy);
-      return res;
-    }
-
-    res.ok = true;
-    res.status = inside ? 'now' : 'ready';
-    res.statusWhy = 'الرفض كامل على التلات فريمات' + (res.fvg ? ' — تقاطع: زون + فجوة' : '');
-    return res;
-  }
-
-  root.TradeFramesCore = { analyze: analyze, atrOf: atrOf, frameRejection: frameRejection, summary: summary };
-})(typeof window !== 'undefined' ? window : globalThis);
-
-</script>
-<script>
-/* frames.js — تابين: «الفريمات التلاتة» و«شمعة الرفض»
-   نفس مصدر الأسعار ونفس الفحص للتابين: شمعة الرفض على يومي/٤ ساعات/١٥ دقيقة،
-   وبعدين الصفقة لو الرفض كامل على التلاتة بنفس الاتجاه. */
-(function () {
-  'use strict';
-  const CACHE = 'islam-frames-cache-v2';
-  const RISK_KEY = 'islam-frames-risk-v1';
-  const TTL = 5 * 60 * 1000;
-  const IDS = ['f-xau', 'c-btc', 'f-eurusd', 'f-usdcad', 'f-dxy', 'f-wti'];
-  const FRAME_TTL = { '1d': 30 * 60 * 1000, '4h': 10 * 60 * 1000, '15m': 2.5 * 60 * 1000 };
-  const frameCache = {};
-  let busy = false;
-
-  function money(v) {
-    if (!isFinite(v)) return '—';
-    return (typeof fmtPrice === 'function') ? fmtPrice(v) : String(v);
-  }
-  function num2(v) { return isFinite(v) ? v.toFixed(2) : '—'; }
-  function hhmm(ts) {
-    return new Date(ts).toLocaleTimeString('ar-EG', { timeZone: 'Africa/Cairo', hour12: false, hour: '2-digit', minute: '2-digit' });
-  }
-  function hhmmss(ts) {
-    return new Date(ts).toLocaleTimeString('ar-EG', { timeZone: 'Africa/Cairo', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  }
-  const STALE_MS = 30 * 60 * 1000;
-
-  function riskCfg() {
-    try {
-      const o = JSON.parse(localStorage.getItem(RISK_KEY) || '{}');
-      const cap = isFinite(o.cap) && o.cap > 0 ? o.cap : 1000;
-      let risk = isFinite(o.risk) ? o.risk : 1;
-      risk = Math.min(2, Math.max(0.25, risk));
-      return { cap: cap, risk: risk };
-    } catch (e) { return { cap: 1000, risk: 1 }; }
-  }
-  function saveRisk(cap, risk) {
-    try { localStorage.setItem(RISK_KEY, JSON.stringify({ cap: cap, risk: risk })); } catch (e) { /* ignore */ }
-  }
-
-  function readCache() {
-    try {
-      const r = localStorage.getItem(CACHE);
-      const o = r ? JSON.parse(r) : null;
-      return o && Array.isArray(o.items) ? o : null;
-    } catch (e) { return null; }
-  }
-  function writeCache(o) {
-    try { localStorage.setItem(CACHE, JSON.stringify(o)); } catch (e) { /* ignore */ }
-  }
-
-  /* ---------- السعر المحدث ---------- */
-  function priceHTML(it, cls) {
-    if (!isFinite(it.price)) return '';
-    if (it.live) {
-      return '<span class="fr-px ' + (cls || '') + '" data-p="' + esc(it.id) + '">' + money(it.price) + '</span>' +
-        '<span class="fr-pxt" data-live="1">لحظي · ' + hhmmss(it.at) + '</span>';
-    }
-    const stale = (Date.now() - it.priceT) > STALE_MS;
-    return '<span class="fr-px ' + (cls || '') + (stale ? ' stale' : '') + '">' + money(it.price) + '</span>' +
-      '<span class="fr-pxt' + (stale ? ' stale' : '') + '">' + (stale ? 'السعر قديم — آخر شمعة ' : 'آخر شمعة ') + hhmm(it.priceT) + '</span>';
-  }
-
-  /* ---------- تاب «الفريمات التلاتة» ---------- */
-  function chip(state, label) {
-    const cls = state === 'ok' ? 'ok' : state === 'no' ? 'no' : 'na';
-    const txt = state === 'ok' ? '✓ ' + label : state === 'no' ? '✗ ' + label : label + ': مش متاح';
-    return '<span class="fr-chip ' + cls + '">' + txt + '</span>';
-  }
-
-  const STATUS_AR = {
-    ready: 'جاهزة',
-    now: 'جاهزة — دخول متاح',
-    conflict: 'متعارضة',
-    rejected: 'مرفوضة',
-    wait: 'ناقصة شرط'
-  };
-  function statusChip(st) {
-    const cls = (st === 'ready' || st === 'now') ? 'ok' : st === 'conflict' ? 'warn' : st === 'rejected' ? 'no' : 'na';
-    return '<span class="fr-st ' + cls + '">' + (STATUS_AR[st] || 'ناقصة شرط') + '</span>';
-  }
-
-  function stepLine(it) {
-    const r = it.r;
-    const one = (k, label) => {
-      const x = r.rej[k] || { state: 'na' };
-      if (x.state === 'na') return '<div class="fr-step-line na"><b>' + label + '</b><span>الفريم مش متاح</span></div>';
-      if (x.state !== 'ok') return '<div class="fr-step-line no"><b>' + label + '</b><span>مفيش شمعة رفض</span></div>';
-      const kind = r.kinds[k] ? ' · ' + KIND_AR[r.kinds[k]] : '';
-      return '<div class="fr-step-line ok"><b>' + label + '</b><span>' +
-        (x.dir === 'up' ? 'رفض شرائي' : 'رفض بيعي') + ' · ' + (x.which === 'current' ? 'الشمعة الحالية ' : 'الشمعة السابقة ') + hhmm(x.t) + kind + '</span></div>';
-    };
-    return '<div class="fr-steps">' + one('d1', 'يومي') + one('h4', '٤ ساعات') + one('m15', '١٥ دقيقة') + '</div>';
-  }
-  const KIND_AR = { BOS: 'BOS استمرار', CHoCH: 'CHoCH انعكاس' };
-
-  function riskCells(r) {
-    const cfg = riskCfg();
-    const amount = cfg.cap * (cfg.risk / 100);
-    const risk = Math.abs(r.entry - r.stop);
-    if (!(risk > 0)) return '';
-    const qty = amount / risk;
-    return '<div class="fr-risk">' +
-      '<div><span>مبلغ الخطر (' + cfg.risk + '%)</span><b dir="ltr">' + fmtNum(amount, 2) + '</b></div>' +
-      '<div><span>حجم الصفقة</span><b dir="ltr">' + fmtNum(qty, 4) + '</b></div>' +
-      '<div><span>قيمة الصفقة</span><b dir="ltr">' + fmtNum(qty * r.entry, 2) + '</b></div>' +
-    '</div>';
-  }
-
-  function cardHTML(it) {
-    const r = it.r;
-    const up = r.dir === 'up';
-    const zone = r.zone ? money(r.zone.bottom) + ' – ' + money(r.zone.top) : 'مش واضح';
-    const st = r.status === 'now' ? 'دخول متاح دلوقتي' : 'منتظرة رجوع للسعر';
-    return '<div class="fr-card">' +
-      '<div class="fr-top"><b>' + esc(it.name) + '</b>' + priceHTML(it) +
-        '<span class="oc-dir ' + (up ? 'up' : 'down') + '">' + (up ? 'شراء ▲' : 'بيع ▼') + '</span>' +
-        '<span class="fr-badge">' + st + '</span></div>' +
-      stepLine(it) +
-      '<div class="fr-tags">' +
-        '<span class="fr-st ok">قوة: ' + esc(r.strengthLabel) + '</span>' +
-        (r.fvg ? '<span class="fr-st ok">تقاطع: زون + فجوة</span>' : '') +
-      '</div>' +
-      '<div class="fr-grid">' +
-        '<div><span>الأصل</span><b>' + esc(it.code || it.name) + '</b></div>' +
-        '<div><span>الاتجاه</span><b class="' + (up ? 'up' : 'down') + '">' + (up ? 'شراء' : 'بيع') + '</b></div>' +
-        '<div><span>مكان الزون (جسم الشمعة)</span><b dir="ltr">' + zone + '</b></div>' +
-        '<div><span>الدخول</span><b dir="ltr">' + money(r.entry) + '</b></div>' +
-        '<div><span>الستوب</span><b dir="ltr" class="down">' + money(r.stop) + '</b></div>' +
-        '<div><span>الهدف الأول (١٥د)</span><b dir="ltr" class="up">' + money(r.tp1) + '</b></div>' +
-        '<div><span>الهدف الأكبر (٤س)</span><b dir="ltr" class="up">' + money(r.tp2) + '</b></div>' +
-        '<div><span>R المحسوب</span><b dir="ltr">' + num2(r.r2) + '</b></div>' +
-      '</div>' +
-      riskCells(r) +
-      '<p class="fr-why">الستوب: ' + esc(r.stopWhy) + ' · الدخول: ' + esc(r.entryWhy) +
-        ' · R الأول ' + num2(r.r1) + ' والـR للأكبر ' + num2(r.r2) +
-        (r.fvg ? ' · فجوة ' + money(r.fvg.bottom) + ' – ' + money(r.fvg.top) : '') + '</p>' +
-    '</div>';
-  }
-
-  function rowHTML(it) {
-    // السوق مقفول: مفيش إشارة ولا حالة — بيبان مقفول بصراحة
-    if (window.MarketHours && !window.MarketHours.open(it.id, Date.now())) {
-      return '<div class="fr-row closed">' +
-        '<div class="fr-row-top"><b>' + esc(it.name) + '</b>' + priceHTML(it) + '<span class="oc-closed-tag">السوق مقفول</span></div>' +
-        '<div class="fr-row-why">مفيش رفض ولا إشارة — السوق مقفول، والفحص بيرجع مع الفتح.</div>' +
-        '</div>';
-    }
-    const r = it.r;
-    const dirTxt = r.dir === 'up' ? 'شراء' : r.dir === 'down' ? 'بيع' : '—';
-    const why = r.statusWhy || (r.missing && r.missing[0]) || 'الشروط مش مكتملة';
-    const ar = ['٠', '١', '٢', '٣'];
-    return '<div class="fr-row' + (it.ok ? ' is-ok' : '') + '">' +
-      '<div class="fr-row-top"><b>' + esc(it.name) + '</b>' + priceHTML(it) + '<span class="fr-dir">' + dirTxt + '</span>' + statusChip(r.status) + '</div>' +
-      stepLine(it) +
-      '<div class="fr-row-why">' + (/من ٣/.test(why) ? '' : ar[r.count || 0] + ' من ٣ — ') + esc(why) + '</div>' +
-    '</div>';
-  }
-
-  function nearest(items) {
-    let best = null, bestN = -1;
-    items.forEach((it) => {
-      if (it.ok) return;
-      const n = it.r.count || 0;
-      if (n > bestN) { bestN = n; best = it; }
-    });
-    return bestN > 0 ? best : null;
-  }
-
-  function render(cacheObj) {
-    const out = document.getElementById('frames-out');
-    const when = document.getElementById('frames-time');
-    if (!out) return;
-    const c = cacheObj || readCache();
-    if (!c || !c.items.length) { out.innerHTML = '<div class="empty">بيفحص صفقات ذهبية…</div>'; return; }
-    const items = c.items;
-    const okItems = items.filter((x) => x.ok);
-    let html = '';
-    if (okItems.length) {
-      html += '<div class="fr-h">صفقات مكتملة الشروط دلوقتي (' + okItems.length + ')</div>' + okItems.map(cardHTML).join('');
-    } else {
-      const nb = nearest(items);
-      html += '<div class="no-plan-box"><b>مفيش صفقة مكتملة الشروط دلوقتي</b><span>' +
-        (nb ? 'أقرب أصل: ' + esc(nb.name) + ' — ' + esc(nb.r.statusWhy || 'ناقص شرط') : 'مفيش شمعة رفض على أي فريم لأي أصل دلوقتي') +
-        '</span></div>';
-    }
-    html += '<div class="fr-h">الأصول والخطوات التلاتة (يومي → ٤ ساعات → ١٥ دقيقة)</div>' + items.map(rowHTML).join('');
-    html += '<p class="an-fine">الأصول المفحوصة: ' + items.length + ' — نفس مصدر أسعار الموقع (Binance للكريبتو، وياهو للذهب والمؤشرات والعملات). كل خطوة وحالتها، وأي شرط ناقص مكتوب، وأي فريم مش متاح مكتوب «الفريم مش متاح».</p>';
-    out.innerHTML = html;
-    if (when) when.textContent = 'آخر فحص: ' + hhmm(c.at) + ' — بيتحدث كل ٥ دقايق أو بزرار «تحديث الفحص»';
-  }
-
-  async function scan(force) {
-    if (busy) return;
-    const cache = readCache();
-    if (!force && cache && Date.now() - cache.at < TTL) { render(cache); return; }
-    busy = true;
-    const out = document.getElementById('frames-out');
-    const btn = document.getElementById('frames-refresh');
-    if (btn) { btn.disabled = true; btn.textContent = 'بيفحص…'; }
-    const items = [];
-    const core = window.TradeFramesCore;
-    for (let i = 0; i < IDS.length; i++) {
-      const a = byId(IDS[i]);
-      if (!a) continue;
-      const progress = '<div class="scan-box"><div class="scan-bar"><i style="width:' + Math.round((i / IDS.length) * 100) + '%"></i></div>' +
-        '<p>بيفحص ' + (i + 1) + ' من ' + IDS.length + ' — ' + esc(a.name) + '</p></div>';
-      if (out) out.innerHTML = progress;
-
-      const grab = async (tf, lim, gap) => {
-        const key = a.id + '|' + tf;
-        const hit = frameCache[key];
-        if (hit && Date.now() - hit.at < (FRAME_TTL[tf] || 60000)) return hit.rows;
-        if (gap) await new Promise((r) => setTimeout(r, gap));
-        let rows = null;
-        try { rows = await window.TradeData.candlesFor(a, tf, lim); }
-        catch (e) {
-          await new Promise((r) => setTimeout(r, 1500));
-          try { rows = await window.TradeData.candlesFor(a, tf, lim); } catch (e2) { rows = null; }
-        }
-        if (rows && rows.length) { frameCache[key] = { at: Date.now(), rows: rows }; return rows; }
-        return hit ? hit.rows : null;
-      };
-      let got;
-      if (a.prov === 'yahoo') {
-        got = [await grab('1d', 60, 0), await grab('4h', 120, 600), await grab('15m', 200, 600)];
-      } else {
-        got = await Promise.all([grab('1d', 60, 0), grab('4h', 120, 0), grab('15m', 200, 0)]);
-      }
-      const r = core.analyze({ d1: got[0], h4: got[1], m15: got[2] });
-      const s = core.summary(r.rej);
-      r.missingFrames = s.missing;
-      const m15 = got[2];
-      const lastC = m15 && m15.length ? m15[m15.length - 1] : null;
-      const livePx = (typeof priceFor === 'function') ? priceFor(a.id) : NaN;
-      items.push({
-        id: a.id, name: a.name, code: a.code || a.label || a.sym,
-        ok: r.ok, status: r.status || 'wait', r: r,
-        price: isFinite(livePx) && livePx > 0 ? livePx : (lastC ? lastC.c : NaN),
-        priceT: lastC ? lastC.t : Date.now(),
-        at: Date.now(),
-        live: a.prov !== 'yahoo'
-      });
-    }
-    const c = { at: Date.now(), items: items };
-    writeCache(c);
-    busy = false;
-    if (btn) { btn.disabled = false; btn.textContent = 'تحديث الفحص'; }
-    render(c);
-  }
-
-  function bindRisk() {
-    const capEl = document.getElementById('fr-cap');
-    const riskEl = document.getElementById('fr-risk');
-    if (!capEl || !riskEl) return;
-    const cfg = riskCfg();
-    capEl.value = String(cfg.cap);
-    riskEl.value = String(cfg.risk);
-    const apply = () => {
-      const cap = parseFloat(capEl.value);
-      let risk = parseFloat(riskEl.value);
-      if (!isFinite(cap) || cap <= 0) return;
-      if (!isFinite(risk)) risk = 1;
-      risk = Math.min(2, Math.max(0.25, risk));
-      riskEl.value = String(risk);
-      saveRisk(cap, risk);
-      render();
-    };
-    capEl.addEventListener('change', apply);
-    riskEl.addEventListener('change', apply);
-  }
-
-  function tickTimes() {
-    let t = null;
-    try { t = state && state.lastUpdate; } catch (e) { t = null; }
-    if (!t) return;
-    document.querySelectorAll('.fr-pxt[data-live="1"]').forEach((el) => {
-      el.textContent = 'لحظي · ' + hhmmss(t);
-    });
-  }
-  setInterval(tickTimes, 5000);
-
-  window.TradeFrames = { scan: scan, render: render, bindRisk: bindRisk };
-})();
-
-/* ربط أزرار التحديث + فحص كل ٥ دقايق وانت في أي من التابين */
-(function () {
-  const b0 = document.getElementById('frames-refresh');
-  if (b0) b0.addEventListener('click', () => { if (window.TradeFrames) window.TradeFrames.scan(true); });
-  if (window.TradeFrames) window.TradeFrames.bindRisk();
-  setInterval(() => {
-    if (document.hidden) return;
-    if (currentView !== 'frames') return;
-    if (window.TradeFrames) window.TradeFrames.scan(false);
-  }, 5 * 60 * 1000);
-})();
-</script>
 <script>
 (function(){
   var host=document.getElementById('tv-tape');
@@ -6618,52 +5403,88 @@ if (freshBtn) {
 </script>
 
 <script>
-/* sub.js — الاشتراك والقفل بعد التجربة (٥ أيام) */
+/* sub.js — الدخول بالتوكن + قفل من السيرفر + تحميل التابات المميزة
+   القاعدة: مفيش توكن ساري من السيرفر = التابات المميزة مقفولة، وكودها نفسه مش بينزل للمتصفح. */
 (function () {
   'use strict';
   var API = 'https://market-bot.sellysoly.workers.dev';
   var LOCKED = ['opps', 'scalp', 'swing', 'frames'];
-  var KEY = 'islam-sub-email';
-  var state = { loaded: false, status: null, email: null };
+  var NAMES = { opps: 'الفرص', scalp: 'سكالبينج', swing: 'سوينج', frames: 'صفقات ذهبية' };
+  var TKEY = 'islam-sub-token';
+  var EKEY = 'islam-sub-email';
+
+  var st = { email: '', status: null, active: false, loaded: false, loading: null, why: 'none' };
 
   function el(id) { return document.getElementById(id); }
+  function token() { try { return localStorage.getItem(TKEY) || ''; } catch (e) { return ''; } }
+  function setToken(t) { try { t ? localStorage.setItem(TKEY, t) : localStorage.removeItem(TKEY); } catch (e) {} }
   function daysLeft(iso) {
     if (!iso) return null;
     var end = new Date(iso + 'T23:59:59');
     return Math.ceil((end - new Date()) / 86400000);
   }
-  function renderState() {
-    var host = el('sub-state');
-    if (!host) return;
-    if (!state.email) { host.innerHTML = '<b>مفيش بريد مسجل</b><div class="sub-fine">اكتب بريدك تحت وشوف حالة اشتراكك.</div>'; return; }
-    var st = state.status;
-    if (!st || !st.found) {
-      host.innerHTML = '<b>الحساب مش مسجل</b><div class="sub-fine">' + state.email + ' — لسه ما اتعملوش حساب. ابعت /link بريدك للبوت عشان يبتدي العد.</div>';
-      return;
-    }
-    if (st.state === 'paid') host.innerHTML = '<b>مشترك ✅</b><div class="sub-fine">ساري لحد ' + (st.paid_until || '—') + ' · ' + (daysLeft(st.paid_until) || 0) + ' يوم فاضل.</div>';
-    else if (st.state === 'trial') host.innerHTML = '<b>تجربة</b><div class="sub-fine">فاضل ' + (daysLeft(st.trial_end) || 0) + ' يوم (لحد ' + (st.trial_end || '—') + ').</div>';
-    else host.innerHTML = '<b>منتهي</b><div class="sub-fine">التجربة خلصت — اشترك عشان تكمل.</div>';
+  function msg(t) { var m = el('sub-msg'); if (m) m.textContent = t; }
+
+  /* ---------------- السيرفر ---------------- */
+  function apiMe(t) {
+    return fetch(API + '/auth/me', { headers: { authorization: 'Bearer ' + t }, cache: 'no-store' })
+      .then(function (r) { return r.json(); });
   }
-  function isLocked() {
-    if (!state.email) return false;                 // مفيش بريد = مفيش قفل (عينة)
-    var st = state.status;
-    if (!st || !st.found) return false;
-    return st.state === 'expired';
+  function apiLogin(email, code) {
+    return fetch(API + '/auth/login', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: email, code: code })
+    }).then(function (r) { return r.json(); });
   }
+
+  /* ---------------- تحميل كود التابات المميزة من السيرفر ---------------- */
+  function inject(name) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = API + '/premium/' + name + '?t=' + encodeURIComponent(token());
+      s.async = false;
+      s.onload = function () { res(); };
+      s.onerror = function () { rej(new Error(name)); };
+      document.head.appendChild(s);
+    });
+  }
+  function loadPremium() {
+    if (st.loaded) return Promise.resolve(true);
+    if (st.loading) return st.loading;
+    st.loading = inject('frames_core.js')
+      .then(function () { return inject('opps.js'); })
+      .then(function () { return inject('frames.js'); })
+      .then(function () { st.loaded = true; st.why = 'none'; return true; })
+      .catch(function () { st.loading = null; st.why = 'load'; return false; });
+    return st.loading;
+  }
+
+  /* ---------------- القفل ---------------- */
   function lockHTML(name) {
-    return '<div class="locked-screen"><b>التجربة خلصت — اشترك عشان تكمل</b>' +
-      '<p>تاب «' + name + '» والإشعارات بيتقفلوا بعد التجربة. السوق والحاسبة والاختبار فاضلين مفتوحين كعينة.</p>' +
-      '<div class="sub-actions" style="justify-content:center"><a class="btn primary small" href="https://t.me/tdaol_market_bot" target="_blank" rel="noopener">فعّل من البوت</a></div></div>';
+    var head, sub, btn;
+    if (st.why === 'load') {
+      head = 'التاب مش جاي دلوقتي';
+      sub = 'التاب «' + name + '» بيتحمّل من السيرفر ومش عارف أوصله. جرّب تحديث الصفحة بعد شوية.';
+      btn = '';
+    } else if (st.status && st.status.found && st.status.state === 'expired') {
+      head = 'التجربة خلصت — اشترك عشان تكمل';
+      sub = 'تاب «' + name + '» والإشعارات بيتقفلوا بعد التجربة. السوق والاختبار والحاسبة فاضلين مفتوحين.';
+      btn = '<a class="btn primary small" href="https://t.me/tdaol_market_bot" target="_blank" rel="noopener">فعّل من البوت</a>';
+    } else {
+      head = 'التاب ده للمشتركين';
+      sub = 'سجّل دخولك في تاب «الاشتراك» (بريدك + كود من البوت) عشان تفتح «' + name + '». التجربة ٥ أيام مجانًا من أول تسجيل.';
+      btn = '<a class="btn primary small" href="#sub" data-goto="sub">الدخول من هنا</a>';
+    }
+    return '<div class="locked-screen"><b>' + head + '</b><p>' + sub + '</p>' +
+      (btn ? '<div class="sub-actions" style="justify-content:center">' + btn + '</div>' : '') + '</div>';
   }
-  var NAMES = { opps: 'الفرص', scalp: 'سكالبينج', swing: 'سوينج', frames: 'صفقات ذهبية' };
 
   function applyLock() {
     LOCKED.forEach(function (v) {
-      var sec = document.getElementById('view-' + v);
+      var sec = el('view-' + v);
       if (!sec) return;
       var box = sec.querySelector('.lock-holder');
-      if (isLocked()) {
+      if (!st.active) {
         if (!box) {
           box = document.createElement('div');
           box.className = 'lock-holder';
@@ -6678,39 +5499,153 @@ if (freshBtn) {
     });
   }
 
-  function loadStatus() {
-    var email = (el('sub-email') && el('sub-email').value || localStorage.getItem(KEY) || '').trim().toLowerCase();
-    if (!email) { state.email = null; renderState(); applyLock(); return; }
-    state.email = email;
-    localStorage.setItem(KEY, email);
-    fetch(API + '/status?email=' + encodeURIComponent(email)).then(function (r) { return r.json(); })
-      .then(function (j) { state.status = j; state.loaded = true; renderState(); applyLock(); })
-      .catch(function () { state.status = null; renderState(); });
+  /* ---------------- عرض حالة الحساب ---------------- */
+  function renderStatus() {
+    var host = el('sub-state');
+    var host2 = el('sub-state2');
+    var j = st.status;
+    var main, fine;
+    if (!token()) {
+      main = '<b>مش داخل</b><div class="sub-fine">التابات المميزة مقفولة لحد ما تسجّل دخولك.</div>';
+      fine = 'مفيش حساب مفتوح على الجهاز ده.';
+    } else if (!j || !j.ok) {
+      main = '<b>الدخول محتاج تجديد</b><div class="sub-fine">الكود اللي معاك مش ساري — سجّل تاني.</div>';
+      fine = 'التوكن مش مقبول من السيرفر.';
+    } else if (j.state === 'paid') {
+      main = '<b>مشترك ✅</b><div class="sub-fine">' + (j.email || '') + ' · ساري لحد ' + (j.paid_until || '—') + ' · ' + (daysLeft(j.paid_until) || 0) + ' يوم فاضل.</div>';
+      fine = 'الوصول مفتوح من السيرفر.';
+    } else if (j.state === 'trial') {
+      main = '<b>تجربة</b><div class="sub-fine">' + (j.email || '') + ' · فاضل ' + (daysLeft(j.trial_end) || 0) + ' يوم (لحد ' + (j.trial_end || '—') + ').</div>';
+      fine = 'الوصول مفتوح من السيرفر لحد آخر يوم في التجربة.';
+    } else {
+      main = '<b>منتهي</b><div class="sub-fine">' + (j.email || '') + ' · التجربة خلصت — اشترك عشان تكمل.</div>';
+      fine = 'التابات المميزة مقفولة.';
+    }
+    if (host) host.innerHTML = main;
+    if (host2) host2.innerHTML = fine;
   }
 
+  /* ---------------- تحقق من التوكن + تحميل ---------------- */
+  function refresh() {
+    var t = token();
+    if (!t) {
+      st.status = null; st.active = false; st.why = 'none';
+      applyLock(); renderStatus();
+      return Promise.resolve(false);
+    }
+    return apiMe(t).then(function (j) {
+      if (!j || !j.ok) {
+        setToken('');
+        st.status = null; st.active = false; st.why = 'none';
+        applyLock(); renderStatus();
+        return false;
+      }
+      st.status = j; st.email = j.email || '';
+      st.active = (j.state === 'trial' || j.state === 'paid');
+      applyLock(); renderStatus();
+      if (st.active) return loadPremium();
+      return false;
+    }).catch(function () {
+      st.active = false; st.why = 'load';
+      applyLock(); renderStatus();
+      return false;
+    });
+  }
+
+  /* ---------------- الدخول والخروج ---------------- */
+  function errText(j) {
+    var e = (j && j.error) || '';
+    if (e === 'no_code') return 'ابعت /login للبوت الأول عشان يوصلك كود.';
+    if (e === 'bad_code') return 'الكود غلط — راجع الرسالة اللي جت من البوت.';
+    if (e === 'code_expired') return 'الكود انتهت صلاحيته (١٠ دقايق) — ابعت /login تاني.';
+    if (e === 'not_found') return 'البريد ده مش متسجل. ابعت /start للبوت الأول.';
+    if (e === 'expired') return 'التجربة خلصت — التفعيل من البوت.';
+    if (e === 'too_many') return 'محاولات كتير — استنى شوية وجرّب تاني.';
+    if (e === 'bad_email') return 'اكتب بريد صحيح.';
+    return 'حصلت مشكلة — جرّب تاني.';
+  }
+
+  function doLogin() {
+    var emailEl = el('sub-email'), codeEl = el('sub-code');
+    var email = (emailEl && emailEl.value || '').trim().toLowerCase();
+    var code = (codeEl && codeEl.value || '').trim();
+    if (!email) { msg('اكتب بريدك الأول.'); return; }
+    if (!code) { msg('ابعت /login للبوت واكتب الكود اللي وصلك.'); return; }
+    msg('بجرّب…');
+    apiLogin(email, code).then(function (j) {
+      if (j && j.ok && j.token) {
+        setToken(j.token);
+        try { localStorage.setItem(EKEY, email); } catch (e) {}
+        if (codeEl) codeEl.value = '';
+        return refresh().then(function (ok) {
+          msg(ok ? 'اتفتح ✅ التابات المميزة شغالة.' : 'دخلت، بس حسابك مش مفعّل.');
+        });
+      }
+      msg(errText(j));
+    }).catch(function () { msg('مش قادر أوصل للسيرفر دلوقتي.'); });
+  }
+
+  function doLogout() {
+    setToken('');
+    st.status = null; st.active = false; st.loaded = false; st.loading = null; st.why = 'none';
+    applyLock(); renderStatus(); msg('خرجت.');
+  }
+
+  /* ---------------- إثبات الدفع (بيتبعت بتوكن الحساب) ---------------- */
   function sendProof() {
-    var msg = el('sub-msg');
-    if (!state.email) { if (msg) msg.textContent = 'اكتب بريدك الأول.'; return; }
+    var t = token();
+    if (!t) { msg('سجّل دخولك الأول.'); return; }
     var ref = window.prompt('رقم عملية التحويل أو أي مرجع للإثبات (اختياري):', '');
     fetch(API + '/payment', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: state.email, amount: 15, proof: ref || '' })
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t },
+      body: JSON.stringify({ proof: ref || '' })
     }).then(function (r) { return r.json(); }).then(function (j) {
-      if (msg) msg.textContent = j && j.ok ? 'وصل الطلب ✅ التفعيل يدوي بعد المراجعة.' : 'حصلت مشكلة — جرّب تاني.';
-    }).catch(function () { if (msg) msg.textContent = 'مش قادر أوصل للسيرفر دلوقتي.'; });
+      msg(j && j.ok ? 'وصل الطلب ✅ التفعيل يدوي بعد المراجعة.' : 'حصلت مشكلة — جرّب تاني.');
+    }).catch(function () { msg('مش قادر أوصل للسيرفر دلوقتي.'); });
+  }
+
+  /* ---------------- ربط الشاشة ---------------- */
+  function hookViews() {
+    if (!window.setView || window.setView.__hooked) return;
+    var orig = window.setView;
+    var wrapped = function (v) {
+      orig.apply(this, arguments);
+      if (LOCKED.indexOf(v) === -1) return;
+      if (!st.active) { applyLock(); return; }
+      loadPremium().then(function (ok) {
+        if (!ok) { applyLock(); return; }
+        if (v === 'opps' && window.renderOpps) window.renderOpps();
+        if (v === 'scalp' && window.renderScalp) window.renderScalp();
+        if (v === 'swing' && window.renderSwingTab) window.renderSwingTab();
+        if (v === 'frames' && window.TradeFrames) { window.TradeFrames.bindRisk(); window.TradeFrames.render(); window.TradeFrames.scan(false); }
+      });
+    };
+    wrapped.__hooked = true;
+    window.setView = wrapped;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     var e = el('sub-email');
-    if (e) e.value = localStorage.getItem(KEY) || '';
+    try { if (e) e.value = localStorage.getItem(EKEY) || ''; } catch (err) {}
     var c = el('sub-check');
-    if (c) c.addEventListener('click', loadStatus);
+    if (c) c.addEventListener('click', doLogin);
+    var codeEl = el('sub-code');
+    if (codeEl) codeEl.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') doLogin(); });
+    var o = el('sub-out');
+    if (o) o.addEventListener('click', doLogout);
     var s = el('sub-send');
     if (s) s.addEventListener('click', sendProof);
-    loadStatus();
-    setInterval(function () { if (state.email) loadStatus(); }, 5 * 60 * 1000);
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest && ev.target.closest('[data-goto]');
+      if (a) { ev.preventDefault(); if (window.setView) window.setView(a.getAttribute('data-goto')); }
+    });
+    hookViews();
+    refresh();
+    setInterval(function () { if (token()) refresh(); }, 10 * 60 * 1000);
   });
-  window.SubState = { load: loadStatus, locked: isLocked };
+
+  window.SubState = { refresh: refresh, locked: function () { return !st.active; }, loaded: function () { return st.loaded; } };
 })();
 </script>
 
@@ -7607,12 +6542,13 @@ if (freshBtn) {
   async function pushPlan(asset, res) {
     // بنبعت الخطة للسيرفر عشان يتابعها ويبعت إشعار على تلجرام لصاحب الحساب
     try {
+      var tk = (localStorage.getItem('islam-sub-token') || '');
       var email = (localStorage.getItem('islam-sub-email') || '').trim().toLowerCase();
-      if (!email) { var m = el('scan-msg'); if (m) m.textContent = 'اربط بريدك بالبوت (/link) عشان يوصلك إشعار لما الشرط يتكون.'; return; }
+      if (!tk) { var m = el('scan-msg'); if (m) m.textContent = 'سجّل دخولك من تاب «الاشتراك» عشان يوصلك إشعار على تلجرام لما الشرط يتكون.'; return; }
       var r = await fetch(API + '/scan/save', {
-        method: 'POST', headers: { 'content-type': 'application/json' },
+        method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tk },
         body: JSON.stringify({
-          email: email, asset: asset.id, dir: res.dir,
+          asset: asset.id, dir: res.dir,
           zone_lo: res.zoneLo, zone_hi: res.zoneHi, stop: res.stop,
           tp1: res.tp1, tp2: res.tp2, tp3: res.tp3,
           wait_level: res.wait && res.wait.level != null ? res.wait.level : null,
