@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0B0F14" />
-<title>تداول — أسعار لحظية وتحليل</title>
+<title>تداول — صفقات ذهبية</title>
 <meta name="description" content="متابعة أسعار الكريبتو لحظيًا من Binance، تحليل متعدد الفريمات، ورق تجريبي، وساعة جلسات. أداة قراءة سوق، مش توصية." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -805,6 +805,9 @@ main { padding-bottom: 74px; }
 .fr-risk-in input { height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; padding: 0 10px; font-variant-numeric: tabular-nums; }
 .no-plan-box.ok { border-color: rgba(22,199,132,.35); }
 .no-plan-box.ok b { color: #4FE0A6; }
+.fr-ex { background: rgba(62,166,255,.07); border: 1px solid rgba(62,166,255,.25); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; display: flex; flex-direction: column; gap: 4px; }
+.fr-ex b { font-size: 12.5px; color: #7CC4FF; }
+.fr-ex span { font-size: 11.5px; color: var(--muted); line-height: 1.8; }
 .rj-row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; margin-bottom: 7px; }
 .rj-row.ok { border-color: rgba(22,199,132,.35); }
 .rj-row.warn { border-color: rgba(245,196,81,.3); }
@@ -831,6 +834,14 @@ main { padding-bottom: 74px; }
 .rj-sum.ok { color: #4FE0A6; }
 .rj-sum.warn { color: #F5C451; }
 main { padding-bottom: 150px; }
+
+.tv-tape-wrap { margin: 10px 12px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.tv-tape-label { font-size: 10.5px; color: var(--muted); padding: 6px 10px 0; }
+.tv-tape-wrap .tradingview-widget-container { height: 56px; }
+.oc-live, .tr-live, .bt-live { display: inline-flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--text); }
+.oc-live em, .tr-live em, .bt-live em { font-style: normal; font-size: 10px; color: var(--muted); }
+.oc-live em.live-stale, .tr-live em.live-stale, .bt-live em.live-stale { color: #FFB020; }
+.bt-live { margin-inline-start: auto; }
 </style>
 </head>
 <body>
@@ -854,6 +865,7 @@ main { padding-bottom: 150px; }
 
 <main>
   <p class="disclaimer-top">أداة تحليل وقراءة سوق — مش توصية بشراء أو بيع، ومفيش ضمان ربح.</p>
+  <div class="tv-tape-wrap"><div class="tv-tape-label">أسعار تريدنج فيو مباشرة — فيد أوندا (XAUUSD · EURUSD · USDCAD · WTI) · مؤشر الدولار من TVC (مش على أوندا)</div><div class="tradingview-widget-container" id="tv-tape"><div class="tradingview-widget-container__widget"></div></div></div>
   <a class="bot-link" href="https://t.me/tdaol_market_bot" target="_blank" rel="noopener">الإشعارات ومتابعة الصفقة على تيليجرام — @tdaol_market_bot</a>
 
   <section id="view-market" class="view">
@@ -967,40 +979,41 @@ main { padding-bottom: 150px; }
 
 
   <section id="view-frames" class="view" hidden>
-    <div class="panel-head"><h2>الفريمات التلاتة</h2><span class="hint">يومي → ٤ ساعات → ١٥ دقيقة</span></div>
+    <div class="panel-head"><h2>صفقات ذهبية</h2><span class="hint">يومي → ٤ ساعات → ١٥ دقيقة</span></div>
 
-    <div class="fr-step"><div class="fr-n">1</div><div><b>اليومي — نطاق امبارح</b>
-      <p>«افتح فريم اليومي، حدد هاي ولو البارحة، وانطر السعر يكسر واحد منهم. لو السعر كسر اللو والشمعة للحين داخل النطاق، معناها تدور على صفقات شراء.»</p></div></div>
+    <div class="fr-step"><div class="fr-n">1</div><div><b>اليومي — هاي ولو البارحة</b>
+      <p>«افتح فريم اليومي، حدد هاي ولو البارحة، واستنى السعر يكسر واحد منهم. لو السعر كسر اللو والشمعة لسه جوه النطاق، معناها بتدور على صفقات شراء.»</p></div></div>
 
-    <div class="fr-step key"><div class="fr-n">2</div><div><b>شمعة الرفض — الشرط الأساسي</b>
-      <p>شمعة الرفض = الشمعة اللي تكسر هاي أو لو الشمعة اللي قبلها <b>وترجع تقفل جوه النطاق</b>. كسر اللو والرجوع فوقه = رفض شرائي، وكسر الهاي والرجوع تحته = رفض بيعي. الرفض لازم يتحقق على <b>التلات فريمات بنفس الاتجاه</b> — يومي و٤ ساعات و١٥ دقيقة — وإلا مفيش صفقة. لو الرفض على اليومي بس، الحالة «ناقصة شرط» مش «جاهزة».</p></div></div>
+    <div class="fr-step"><div class="fr-n">2</div><div><b>٤ ساعات — الرينج والكسر</b>
+      <p>«انزل لفريم الـ٤ ساعات واعمل نفس الحاجة: حدد الرينج واستنى السعر يكسر الحد الفوقاني ولا التحتاني. الشمعة اللي قبل عطت رفض، يعني بتدور على صعود من المنطقة دي.»</p></div></div>
 
-    <div class="fr-step"><div class="fr-n">3</div><div><b>٤ ساعات — نفس الرفض على الفريم الأصغر</b>
-      <p>«انزل لفريم الأربع ساعات وسو نفس الشيء، حدد الرينج وانطر تشوف السعر بيكسر الحد الفوقاني ولا التحتاني. الشمعة اللي قبل عطت رفض، يعني تدور على صعود من هالمنطقة.» — يعني الشمعة السابقة والحالية لازم يبان فيهم الرفض في نفس الاتجاه.</p></div></div>
+    <div class="fr-step"><div class="fr-n">3</div><div><b>١٥ دقيقة — الزون والدخول</b>
+      <p>«انزل لفريم الربع ساعة، هتشوف نفس الرينج، استنى السعر يرتفع شوي وهتلاقي أوردر بلوك هنا، ومن المنطقة دي ادخل شراء.»</p></div></div>
 
-    <div class="fr-step"><div class="fr-n">4</div><div><b>١٥ دقيقة — الرفض + الزون هو مكان الدخول</b>
-      <p>«انزل لفريم الربع ساعة، بتشوف نفس الرينج، انطر السعر يرتفع شوي وبتلقى أوردر بلوك هني، ومن هالمنطقة ادخل شراء.» — الرفض على ١٥ دقيقة + زون من جسم الشمعة = الدخول.</p></div></div>
+    <div class="fr-step"><div class="fr-n">◆</div><div><b>الأهداف</b>
+      <p>«هدفك الأول على فريم الربع ساعة، والهدف الأكبر على فريم الـ٤ ساعات.»</p></div></div>
 
-    <div class="fr-step"><div class="fr-n">5</div><div><b>الأهداف</b>
-      <p>«هدفك الأول على فريم الربع ساعة، والهدف الأكبر على فريم الأربع ساعات.» — ومثال من الريل: BTC-USD، الستوب ١٨٤$ والسعر مشي ١٢٩٦$ للهدف الأكبر.</p></div></div>
-
-    <div class="fr-rules"><b>قواعدنا في الحالات اللي الريل سايبها</b>
+    <div class="fr-rules"><b>قواعدنا في اللي الفيديو سايبه</b>
       <ol>
-        <li>شمعة الرفض = كسر بالفتيل ثم قفلة جوه النطاق. مفيش صفقة غير لما الرفض يتحقق على التلات فريمات بنفس الاتجاه.</li>
+        <li>شمعة الرفض = الشمعة اللي تكسر هاي أو لو اللي قبلها بالفتيل <b>وترجع تقفل جوه النطاق</b>. كسر اللو والرجوع فوقه = رفض شرائي، وكسر الهاي والرجوع تحته = رفض بيعي.</li>
+        <li>الرفض لازم يتحقق على التلات فريمات بنفس الاتجاه — يومي و٤ ساعات و١٥ دقيقة — وإلا الصفقة «ناقصة شرط» مش «جاهزة».</li>
         <li>الستوب = تحت لو جسم شمعة الزون بهامش صغير، أو تحت لو الرينج لو الزون مش واضح.</li>
-        <li>الهدف الأول = الحد المقابل لنطاق ١٥ دقيقة؛ الهدف الأكبر = حد رينج ٤ ساعات المقابل.</li>
         <li>إبطال = قفلة ١٥ دقيقة تحت لو جسم الزون في الشراء أو فوق هايه في البيع، أو تعارض الفريمات.</li>
+        <li>المخاطرة: ١–٢٪ لكل صفقة، الستوب قبل الدخول، وأقل عائد/مخاطرة ١:٢ — ولو أقل، الصفقة «مرفوضة» بسببها.</li>
       </ol>
     </div>
 
-    <div class="fr-rules"><b>مفاهيم المدرسة جوه المحرك</b>
+    <div class="fr-rules"><b>مفاهيم إضافية جوه المحرك</b>
       <ol>
         <li>نوع الكسر: BOS (كسر مع اتجاه الفريم = استمرار) وCHoCH (كسر عكسه = إنذار انعكاس) — ونوع كل خطوة مكتوب في الكارت.</li>
         <li>الزون من جسم الشمعة (open/close) مش من الفتيل — وده تعريف الأوردر بلوك عندنا.</li>
         <li>الفجوة السعرية (FVG) بين فتيل الشمعة ١ وفتيل الشمعة ٣ في نفس الاتجاه؛ لو جوه الزون بنكتب «تقاطع: زون + فجوة» وبترفع قوة الإشارة.</li>
-        <li>وزن الفريم: يومي أقوى من ٤ ساعات أقوى من ١٥ دقيقة — لو الفريمات مش في نفس الاتجاه، الصفقة «متعارضة» مش «جاهزة».</li>
-        <li>المخاطرة: ١–٢٪ لكل صفقة، الستوب قبل الدخول، وأقل عائد/مخاطرة ١:٢ — ولو أقل، الصفقة «مرفوضة» بسببها.</li>
+        <li>وزن الفريم: يومي أقوى من ٤ ساعات أقوى من ١٥ دقيقة — ولو الفريمات مش في نفس الاتجاه، الصفقة «متعارضة» مش «جاهزة».</li>
       </ol>
+    </div>
+
+    <div class="fr-ex"><b>مثال من بياناتنا (مش منقول من الفيديو)</b>
+      <span>بيتكوين — ٢ ديسمبر ٢٠٢٦: رفض على التلات فريمات، الدخول 59,914.01، الستوب 60,011.36 (٩٧$ بس)، والهدف الأكبر 59,224.27 يعني ٦٩٠$ وR = 7.1.</span>
     </div>
 
     <p class="an-fine">طريقة الحساب هنا: نطاق اليومي = هاي/لو آخر شمعة يومية مقفولة، ورينج ٤ ساعات = هاي/لو آخر شمعة ٤ ساعات مقفولة، ونطاق ١٥ دقيقة = هاي/لو آخر ٢٠ شمعة ١٥ دقيقة (الهدف الأول). الدخول عند حد الزون، والستوب وراه بهامش صغير، والـR = (الهدف − الدخول) ÷ (الدخول − الستوب).</p>
@@ -1020,17 +1033,6 @@ main { padding-bottom: 150px; }
     <p class="fr-src">مفاهيم من ريل GenieFX Academy — تعليمي مش توصية، وإدارة المخاطرة عليك.</p>
   </section>
 
-  <section id="view-rej" class="view" hidden>
-    <div class="panel-head"><h2>شمعة الرفض</h2><span class="hint">يومي / ٤ ساعات / ١٥ دقيقة</span></div>
-    <p class="an-fine">كل أصل وتحته تلات خانات: هل فيه شمعة رفض على الفريم ده، والشمعة اللي عملتها، والسعر المحدث، والاتجاه المتوقع. الرفض لازم يكون على التلات فريمات بنفس الاتجاه عشان يبقى فيه صفقة في تاب «الفريمات التلاتة».</p>
-    <div class="row-actions">
-      <button id="rej-refresh" class="btn primary small" type="button">تحديث الفحص</button>
-    </div>
-    <p id="rej-time" class="hint opps-time"></p>
-    <div id="rej-out" class="opps-list"></div>
-    <p class="fr-src">مفاهيم من ريل GenieFX Academy — تعليمي مش توصية، وإدارة المخاطرة عليك.</p>
-  </section>
-
   <footer>
     <p class="disclaimer">الأسعار من مصادر عامة (Binance للكريبتو، وبيانات مرجعية يومية للعملات). التحليل محسوب آليًا من نفس البيانات — أداة قراءة سوق، مش توصية ولا ضمان ربح. الورق التجريبي (Paper) بيسجل الفرص اللي الموقع طلعها ويتابعها على الأسعار، ونتايجه مش وعد بأداء حقيقي.</p>
   </footer>
@@ -1044,8 +1046,7 @@ main { padding-bottom: 150px; }
   <button class="nav-btn" data-view="test" type="button"><span>اختبار</span></button>
   <button class="nav-btn" data-view="log" type="button"><span>السجل</span></button>
   <button class="nav-btn" data-view="calc" type="button"><span>الحاسبة</span></button>
-  <button class="nav-btn" data-view="frames" type="button"><span>الفريمات التلاتة</span></button>
-  <button class="nav-btn" data-view="rej" type="button"><span>شمعة الرفض</span></button>
+  <button class="nav-btn" data-view="frames" type="button"><span>صفقات ذهبية</span></button>
 </nav>
 
 <div id="sheet" class="sheet" hidden>
@@ -3190,6 +3191,7 @@ main { padding-bottom: 150px; }
     const tps = it.tps || [];
     const scoreCls = it.score >= 80 ? 'hi' : it.score >= 60 ? 'mid' : 'lo';
     const head = '<div class="oc-top"><b class="oc-sym">' + esc(it.code || it.sym) + '</b><span class="oc-name">' + esc(it.name || '') + '</span>' +
+      '<span class="oc-live"><span data-p="' + esc(it.id) + '">—</span><em data-live-at="' + esc(it.id) + '"></em></span>' +
       (up || it.dir === 'down' ? '<span class="oc-dir ' + (up ? 'up' : 'down') + '">' + (up ? 'شراء ▲' : 'بيع ▼') + '</span>' : '') +
       (it.kind === 'swing' ? '<span class="oc-kind">سوينج 1س/4س</span>' : '') +
       '<div class="score ' + scoreCls + '"><b>' + (it.score || 0) + '</b><span>/100</span></div></div>';
@@ -3761,16 +3763,34 @@ async function loadCryptoPrices() {
   return n > 0;
 }
 
+const priceStamp = {};
 function patchPrices() {
   document.querySelectorAll('[data-p]').forEach((el) => {
-    const v = priceFor(el.getAttribute('data-p'));
-    if (isFinite(v)) el.textContent = fmtPrice(v);
+    const id = el.getAttribute('data-p');
+    const v = priceFor(id);
+    if (isFinite(v) && v > 0) { el.textContent = fmtPrice(v); priceStamp[id] = Date.now(); }
   });
+  updateLiveStamps();
   document.querySelectorAll('[data-c]').forEach((el) => {
     const id = el.getAttribute('data-c');
     const v = changeFor(id);
     el.textContent = isFinite(v) ? fmtPct(v) : '—';
     el.className = 'chg ' + (!isFinite(v) ? 'flat' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat');
+  });
+}
+
+function updateLiveStamps() {
+  document.querySelectorAll('[data-live-at]').forEach((el) => {
+    const id = el.getAttribute('data-live-at');
+    const ts = priceStamp[id];
+    if (!ts) { el.textContent = 'السعر مش متاح'; el.className = 'live-stale'; return; }
+    const age = Date.now() - ts;
+    const d = new Date(ts);
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const ss = String(d.getSeconds()).padStart(2, '0');
+    if (age > 90000) { el.textContent = 'آخر تحديث ' + hh + ':' + mm + ':' + ss + ' — قديم'; el.className = 'live-stale'; }
+    else { el.textContent = 'آخر تحديث ' + hh + ':' + mm + ':' + ss; el.className = 'live-ok'; }
   });
 }
 
@@ -4622,7 +4642,7 @@ async function openAnalyze(id) {
 }
 
 /* ---------- تابات الموقع ---------- */
-const VIEWS = ['market', 'opps', 'scalp', 'swing', 'test', 'log', 'calc', 'frames', 'rej'];
+const VIEWS = ['market', 'opps', 'scalp', 'swing', 'test', 'log', 'calc', 'frames'];
 let currentView = 'market';
 
 function setView(v) {
@@ -4641,7 +4661,6 @@ function setView(v) {
   if (v === 'test') renderTestTab();
   if (v === 'log') renderLog();
   if (v === 'frames' && window.TradeFrames) { window.TradeFrames.bindRisk(); window.TradeFrames.render(); window.TradeFrames.scan(false); }
-  if (v === 'rej' && window.TradeFrames) { window.TradeFrames.render(); window.TradeFrames.scan(false); }
   window.scrollTo(0, 0);
 }
 
@@ -4682,7 +4701,9 @@ function tradeRowHTML(t) {
   const res = t.status === 'open' ? 'مفتوحة' : t.status === 'win' ? 'ضرب الهدف' : 'ضرب الاستوب';
   const cls = t.status === 'open' ? '' : t.status === 'win' ? 'up' : 'down';
   return '<div class="trade-row">' +
-    '<div class="tr-top"><b>' + esc(t.name || t.sym) + '</b><span class="tr-dir ' + (t.dir === 'up' ? 'up' : 'down') + '">' + (t.dir === 'up' ? 'شراء' : 'بيع') + '</span>' +
+    '<div class="tr-top"><b>' + esc(t.name || t.sym) + '</b>' +
+    '<span class="tr-live"><span data-p="' + esc(t.assetId || t.sym) + '">—</span><em data-live-at="' + esc(t.assetId || t.sym) + '"></em></span>' +
+    '<span class="tr-dir ' + (t.dir === 'up' ? 'up' : 'down') + '">' + (t.dir === 'up' ? 'شراء' : 'بيع') + '</span>' +
     (t.score ? '<span class="tr-score">جودة ' + t.score + '</span>' : '') + '</div>' +
     '<div class="tr-mid" dir="ltr">دخول ' + fmtPrice(t.entry) + ' · استوب ' + fmtPrice(t.stop) + ' · هدف ' + fmtPrice(t.target) + '</div>' +
     '<div class="tr-bot"><span>' + fmtShort(t.at) + '</span><span class="' + cls + '">' + res + (t.r != null ? ' · R ' + (t.r > 0 ? '+' : '') + t.r : '') + (t.pnl != null ? ' · ' + (t.pnl > 0 ? '+' : '') + fmtNum(t.pnl, 2) + ' $' : '') + '</span>' +
@@ -4780,7 +4801,9 @@ function btRowHTML(name, st, days, meta) {
   }
   const wr = st.winRate == null ? '—' : st.winRate.toFixed(0) + '%';
   return '<div class="bt-row">' +
-    '<div class="bt-top"><b>' + esc(name) + '</b><span class="bt-sample">' + st.n + ' صفقة · ' + days + ' يوم</span></div>' +
+    '<div class="bt-top"><b>' + esc(name) + '</b>' +
+      '<span class="bt-live"><span data-p="' + esc((m && m.id) || '') + '">—</span><em data-live-at="' + esc((m && m.id) || '') + '"></em></span>' +
+      '<span class="bt-sample">' + st.n + ' صفقة · ' + days + ' يوم</span></div>' +
     '<div class="bt-grid">' +
       '<div><span>نسبة النجاح</span><b>' + wr + '</b></div>' +
       '<div><span>كسبت</span><b class="up">' + st.wins + '</b></div>' +
@@ -4837,7 +4860,7 @@ async function runBacktest() {
         if (!bars || bars.length < 2) return 0;
         return (bars[bars.length - 1].t - bars[0].t) / 86400000;
       };
-      rows.push(btRowHTML(asset.name, st, days, { has5: c5.length > 0, has1: c1.length > 0, n5: c5.length, n1: c1.length, cov5: cov(c5), cov1: cov(c1) }));
+      rows.push(btRowHTML(asset.name, st, days, { id: asset.id, has5: c5.length > 0, has1: c1.length > 0, n5: c5.length, n1: c1.length, cov5: cov(c5), cov1: cov(c1) }));
     } catch (e) {
       rows.push('<div class="bt-row"><b>' + esc(asset.name) + '</b><span class="bt-empty">الشمعات مش متاحة دلوقتي — مش هخترع نتايج</span></div>');
     }
@@ -5632,69 +5655,6 @@ if (freshBtn) {
       '<span class="fr-pxt' + (stale ? ' stale' : '') + '">' + (stale ? 'السعر قديم — آخر شمعة ' : 'آخر شمعة ') + hhmm(it.priceT) + '</span>';
   }
 
-  /* ---------- تاب «شمعة الرفض» ---------- */
-  const FR_AR = { d1: 'يومي', h4: '٤ ساعات', m15: '١٥ دقيقة' };
-  const DIR_AR = { up: 'صعود', down: 'هبوط' };
-
-  function rejCell(it, k) {
-    const r = it.r.rej[k] || { state: 'na' };
-    const frame = FR_AR[k];
-    if (r.state === 'na') {
-      return '<div class="rj-cell na"><span class="rj-fr">' + frame + '</span><b>الفريم مش متاح</b></div>';
-    }
-    if (r.state !== 'ok') {
-      return '<div class="rj-cell no"><span class="rj-fr">' + frame + '</span><b>مفيش رفض</b><em>—</em></div>';
-    }
-    const up = r.dir === 'up';
-    const when = (r.which === 'current' ? 'الشمعة الحالية ' : 'الشمعة السابقة ') + hhmm(r.t);
-    return '<div class="rj-cell ok ' + (up ? 'up' : 'down') + '">' +
-      '<span class="rj-fr">' + frame + '</span>' +
-      '<b>' + (up ? 'رفض شراء ✓' : 'رفض بيع ✓') + '</b>' +
-      '<em>' + when + '</em>' +
-      '<i>' + (up ? 'كسر لو ' : 'كسر هاي ') + money(r.level) + ' ورجع قفل ' + money(r.close) + '</i>' +
-      '<div class="rj-px">' + priceHTML(it) + '</div>' +
-      '<u>الاتجاه المتوقع: ' + DIR_AR[r.dir] + '</u>' +
-    '</div>';
-  }
-
-  function rejRow(it) {
-    const s = it.r.count;
-    const missing = it.r.missingFrames || [];
-    const ar = ['٠', '١', '٢', '٣'];
-    let line;
-    if (s === 3 && it.r.dir) line = '٣ من ٣ — رفض كامل في نفس الاتجاه (' + DIR_AR[it.r.dir] + ')';
-    else if (s === 3) line = '٣ من ٣ — بس الاتجاهات متعارضة (مش صفقة)';
-    else if (s === 0) line = 'مفيش رفض دلوقتي';
-    else line = ar[s] + ' من ٣ — ناقص ' + missing.map((k) => FR_AR[k]).join(' و');
-    const cls = (s === 3 && it.r.dir) ? 'ok' : s === 0 ? 'no' : 'warn';
-    return '<div class="rj-row ' + cls + '">' +
-      '<div class="rj-top"><b>' + esc(it.name) + '</b>' + priceHTML(it) + '</div>' +
-      '<div class="rj-cells">' + rejCell(it, 'd1') + rejCell(it, 'h4') + rejCell(it, 'm15') + '</div>' +
-      '<div class="rj-sum ' + cls + '">' + line + '</div>' +
-    '</div>';
-  }
-
-  function renderRej(cacheObj) {
-    const out = document.getElementById('rej-out');
-    const when = document.getElementById('rej-time');
-    if (!out) return;
-    const c = cacheObj || readCache();
-    if (!c || !c.items.length) { out.innerHTML = '<div class="empty">بيفحص شموع الرفض…</div>'; return; }
-    const items = c.items;
-    const full = items.filter((x) => x.r.count === 3 && x.r.dir);
-    let html = '';
-    if (!items.some((x) => x.r.count > 0)) {
-      html += '<div class="no-plan-box"><b>مفيش رفض دلوقتي</b><span>مفيش شمعة رفض على أي فريم لأي أصل. آخر فحص: ' + hhmm(c.at) + '</span></div>';
-    } else if (full.length) {
-      html += '<div class="no-plan-box ok"><b>رفض كامل على التلات فريمات (' + full.length + ')</b><span>' +
-        full.map((x) => esc(x.name)).join(' · ') + '</span></div>';
-    }
-    html += items.map(rejRow).join('');
-    html += '<p class="an-fine">شمعة الرفض = الشمعة اللي تكسر هاي أو لو الشمعة اللي قبلها بالفتيل وترجع تقفل جوه النطاق. كسر اللو والرجوع فوقه = رفض شرائي، وكسر الهاي والرجوع تحته = رفض بيعي. الفحص على نفس مصدر أسعار الموقع، والسعر اللحظي بيتحدث كل ثانية.</p>';
-    out.innerHTML = html;
-    if (when) when.textContent = 'آخر فحص: ' + hhmm(c.at) + ' — بيتحدث كل ٥ دقايق أو بزرار «تحديث الفحص»';
-  }
-
   /* ---------- تاب «الفريمات التلاتة» ---------- */
   function chip(state, label) {
     const cls = state === 'ok' ? 'ok' : state === 'no' ? 'no' : 'na';
@@ -5776,10 +5736,11 @@ if (freshBtn) {
     const r = it.r;
     const dirTxt = r.dir === 'up' ? 'شراء' : r.dir === 'down' ? 'بيع' : '—';
     const why = r.statusWhy || (r.missing && r.missing[0]) || 'الشروط مش مكتملة';
+    const ar = ['٠', '١', '٢', '٣'];
     return '<div class="fr-row' + (it.ok ? ' is-ok' : '') + '">' +
       '<div class="fr-row-top"><b>' + esc(it.name) + '</b>' + priceHTML(it) + '<span class="fr-dir">' + dirTxt + '</span>' + statusChip(r.status) + '</div>' +
-      '<div class="fr-chips">' + chip(r.rej.d1.state, 'يومي') + chip(r.rej.h4.state, '٤ ساعات') + chip(r.rej.m15.state, '١٥ دقيقة') + '</div>' +
-      '<div class="fr-row-why">' + esc(why) + '</div>' +
+      stepLine(it) +
+      '<div class="fr-row-why">' + (/من ٣/.test(why) ? '' : ar[r.count || 0] + ' من ٣ — ') + esc(why) + '</div>' +
     '</div>';
   }
 
@@ -5793,12 +5754,12 @@ if (freshBtn) {
     return bestN > 0 ? best : null;
   }
 
-  function renderFrames(cacheObj) {
+  function render(cacheObj) {
     const out = document.getElementById('frames-out');
     const when = document.getElementById('frames-time');
     if (!out) return;
     const c = cacheObj || readCache();
-    if (!c || !c.items.length) { out.innerHTML = '<div class="empty">بيفحص الأصول على الفريمات التلاتة…</div>'; return; }
+    if (!c || !c.items.length) { out.innerHTML = '<div class="empty">بيفحص صفقات ذهبية…</div>'; return; }
     const items = c.items;
     const okItems = items.filter((x) => x.ok);
     let html = '';
@@ -5810,16 +5771,10 @@ if (freshBtn) {
         (nb ? 'أقرب أصل: ' + esc(nb.name) + ' — ' + esc(nb.r.statusWhy || 'ناقص شرط') : 'مفيش شمعة رفض على أي فريم لأي أصل دلوقتي') +
         '</span></div>';
     }
-    html += '<div class="fr-h">حالة كل أصل (يومي → ٤ ساعات → ١٥ دقيقة)</div>' + items.map(rowHTML).join('');
-    html += '<p class="an-fine">الأصول المفحوصة: ' + items.length + ' — نفس مصدر أسعار الموقع (Binance للكريبتو، وياهو للذهب والمؤشرات والعملات). أي شرط ناقص مكتوب، وأي فريم مش متاح مكتوب «الفريم مش متاح». شوف تاب «شمعة الرفض» لتفاصيل كل فريم.</p>';
+    html += '<div class="fr-h">الأصول والخطوات التلاتة (يومي → ٤ ساعات → ١٥ دقيقة)</div>' + items.map(rowHTML).join('');
+    html += '<p class="an-fine">الأصول المفحوصة: ' + items.length + ' — نفس مصدر أسعار الموقع (Binance للكريبتو، وياهو للذهب والمؤشرات والعملات). كل خطوة وحالتها، وأي شرط ناقص مكتوب، وأي فريم مش متاح مكتوب «الفريم مش متاح».</p>';
     out.innerHTML = html;
     if (when) when.textContent = 'آخر فحص: ' + hhmm(c.at) + ' — بيتحدث كل ٥ دقايق أو بزرار «تحديث الفحص»';
-  }
-
-  function render(cacheObj) {
-    const c = cacheObj || readCache();
-    renderFrames(c);
-    renderRej(c);
   }
 
   async function scan(force) {
@@ -5828,11 +5783,8 @@ if (freshBtn) {
     if (!force && cache && Date.now() - cache.at < TTL) { render(cache); return; }
     busy = true;
     const out = document.getElementById('frames-out');
-    const out2 = document.getElementById('rej-out');
     const btn = document.getElementById('frames-refresh');
-    const btn2 = document.getElementById('rej-refresh');
     if (btn) { btn.disabled = true; btn.textContent = 'بيفحص…'; }
-    if (btn2) { btn2.disabled = true; btn2.textContent = 'بيفحص…'; }
     const items = [];
     const core = window.TradeFramesCore;
     for (let i = 0; i < IDS.length; i++) {
@@ -5841,7 +5793,6 @@ if (freshBtn) {
       const progress = '<div class="scan-box"><div class="scan-bar"><i style="width:' + Math.round((i / IDS.length) * 100) + '%"></i></div>' +
         '<p>بيفحص ' + (i + 1) + ' من ' + IDS.length + ' — ' + esc(a.name) + '</p></div>';
       if (out) out.innerHTML = progress;
-      if (out2) out2.innerHTML = progress;
 
       const grab = async (tf, lim, gap) => {
         const key = a.id + '|' + tf;
@@ -5882,7 +5833,6 @@ if (freshBtn) {
     writeCache(c);
     busy = false;
     if (btn) { btn.disabled = false; btn.textContent = 'تحديث الفحص'; }
-    if (btn2) { btn2.disabled = false; btn2.textContent = 'تحديث الفحص'; }
     render(c);
   }
 
@@ -5917,21 +5867,32 @@ if (freshBtn) {
   }
   setInterval(tickTimes, 5000);
 
-  window.TradeFrames = { scan: scan, render: render, renderFrames: renderFrames, renderRej: renderRej, bindRisk: bindRisk };
+  window.TradeFrames = { scan: scan, render: render, bindRisk: bindRisk };
 })();
 
 /* ربط أزرار التحديث + فحص كل ٥ دقايق وانت في أي من التابين */
 (function () {
-  ['frames-refresh', 'rej-refresh'].forEach((id) => {
-    const b = document.getElementById(id);
-    if (b) b.addEventListener('click', () => { if (window.TradeFrames) window.TradeFrames.scan(true); });
-  });
+  const b0 = document.getElementById('frames-refresh');
+  if (b0) b0.addEventListener('click', () => { if (window.TradeFrames) window.TradeFrames.scan(true); });
   if (window.TradeFrames) window.TradeFrames.bindRisk();
   setInterval(() => {
     if (document.hidden) return;
-    if (currentView !== 'frames' && currentView !== 'rej') return;
+    if (currentView !== 'frames') return;
     if (window.TradeFrames) window.TradeFrames.scan(false);
   }, 5 * 60 * 1000);
+})();
+</script>
+<script>
+(function(){
+  var host=document.getElementById('tv-tape');
+  if(!host) return;
+  var cfg={"symbols":[{"proName":"OANDA:XAUUSD","title":"الذهب"},{"proName":"OANDA:BTCUSD","title":"بيتكوين"},{"proName":"OANDA:EURUSD","title":"يورو/دولار"},{"proName":"OANDA:USDCAD","title":"دولار/كندي"},{"proName":"TVC:DXY","title":"مؤشر الدولار"},{"proName":"OANDA:WTICOUSD","title":"النفط"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"compact","colorTheme":"dark","locale":"ar"};
+  var sc=document.createElement('script');
+  sc.type='text/javascript';
+  sc.async=true;
+  sc.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+  sc.innerHTML=JSON.stringify(cfg);
+  host.appendChild(sc);
 })();
 </script>
 </body>
