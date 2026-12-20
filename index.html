@@ -7141,6 +7141,10 @@ if (freshBtn) {
     if (dir === 'down') { var tmp = zLo; zLo = Math.min(tmp, zHi); zHi = Math.max(tmp, zHi); }
     var entryRef = (zLo + zHi) / 2;
 
+    // مسافة الاستوب للسكالب: بين ٠.٦ و١.٥ ATR على ٥ دقايق (مش أي مستوى بعيد)
+    if (dir === 'up') stop = Math.min(Math.max(stop, entryRef - atr5 * 1.5), entryRef - atr5 * 0.6);
+    else if (dir === 'down') stop = Math.max(Math.min(stop, entryRef + atr5 * 1.5), entryRef + atr5 * 0.6);
+
     var risk = Math.abs(entryRef - stop);
     var tp1 = dir === 'up' ? entryRef + risk : entryRef - risk;
     var tp2 = dir === 'up' ? entryRef + risk * 1.8 : entryRef - risk * 1.8;
@@ -7150,8 +7154,8 @@ if (freshBtn) {
     var why = {};
     why.zone = zoneWhy;
     why.stop = (dir === 'up'
-        ? 'تحت آخر قاع على ٥ دقايق' + (swL ? ' عند ' + fmt(swL.price) : '') + ' بمسافة ٠.٢ ATR'
-        : 'فوق آخر قمة على ٥ دقايق' + (swH ? ' عند ' + fmt(swH.price) : '') + ' بمسافة ٠.٢ ATR');
+        ? 'تحت أقرب قاع على ٥ دقايق' + (swL ? ' (' + fmt(swL.price) + ')' : '') + ' — المسافة مضبوطة بين ٠.٦ و١.٥ ATR'
+        : 'فوق أقرب قمة على ٥ دقايق' + (swH ? ' (' + fmt(swH.price) + ')' : '') + ' — المسافة مضبوطة بين ٠.٦ و١.٥ ATR');
     var resLevels = pv1.filter(function (p) { return p.kind === 'H' && p.price > entryRef; }).map(function (p) { return p.price; }).sort(function (a, b) { return a - b; });
     var supLevels = pv1.filter(function (p) { return p.kind === 'L' && p.price < entryRef; }).map(function (p) { return p.price; }).sort(function (a, b) { return b - a; });
     var t1Ref = dir === 'up' ? resLevels[0] : supLevels[0];
@@ -7170,6 +7174,16 @@ if (freshBtn) {
     var T3 = pickTarget(t3Ref, 3, 'أبعد مستوى/سيولة على الساعة');
     tp1 = T1.px; tp2 = T2.px; tp3 = T3.px;
     why.tp1 = T1.why; why.tp2 = T2.why; why.tp3 = T3.why;
+    // ترتيب الأهداف إجباري: TP1 أقرب، وبعده TP2، وبعده TP3
+    if (risk > 0) {
+      if (dir === 'up') {
+        if (tp2 < tp1 + risk * 0.3) { tp2 = tp1 + risk * 0.3; why.tp2 = 'هدف ١.٣R — المستوى الأقرب كان قريب أوي من TP1'; }
+        if (tp3 < tp2 + risk * 0.3) { tp3 = tp2 + risk * 0.3; why.tp3 = 'هدف ١.٦R — مفيش مستوى أبعد مناسب على الساعة'; }
+      } else if (dir === 'down') {
+        if (tp2 > tp1 - risk * 0.3) { tp2 = tp1 - risk * 0.3; why.tp2 = 'هدف ١.٣R — المستوى الأقرب كان قريب أوي من TP1'; }
+        if (tp3 > tp2 - risk * 0.3) { tp3 = tp2 - risk * 0.3; why.tp3 = 'هدف ١.٦R — مفيش مستوى أبعد مناسب على الساعة'; }
+      }
+    }
 
     var reasons = [];
     var ok = true;
