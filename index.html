@@ -908,6 +908,11 @@ main { padding-bottom: 150px; }
 .cf-zone span { color: var(--muted); font-size: 11.5px; }
 .cf-zone b { font-weight: 800; }
 .cf-zone i { grid-column: 1 / -1; color: var(--muted); font-style: normal; font-size: 10.5px; }
+.cf-step { background: #1a1207; border: 1px solid #6b4a12; border-radius: 10px; padding: 10px; margin: 8px 0; }
+.cf-step span { font-size: 10.5px; color: #FFB020; font-weight: 700; }
+.cf-step p { margin: 4px 0 6px; font-size: 12.5px; color: #fff; line-height: 1.7; }
+.cf-step .cf-lvl { display: inline-block; background: #FFB020; color: #12181F; font-weight: 800; padding: 3px 10px; border-radius: 8px; font-size: 13px; }
+.cf-step i { display: block; margin-top: 6px; color: #d8b878; font-style: normal; font-size: 10.5px; line-height: 1.6; }
 .cf-why { margin-top: 8px; }
 .cf-why > div { display: grid; grid-template-columns: 46px 1fr; gap: 8px; padding: 6px 10px; background: var(--bg); border-radius: 8px; margin-bottom: 5px; font-size: 11px; }
 .cf-why span { color: var(--muted); font-weight: 700; }
@@ -7185,6 +7190,53 @@ if (freshBtn) {
       }
     }
 
+    // خطة الانتظار: شرط ومستوى محددين + شرط الإلغاء
+    var wait = null;
+    (function () {
+      var ema20_5 = e20_5[e20_5.length - 1];
+      var h1Hi = h1H ? h1H.price : null, h1Lo = h1L ? h1L.price : null;
+      if (!ss.active) {
+        wait = {
+          step: 'مفيش جلسة نشطة — استنى افتتاح لندن (٠٨:٠٠ بتوقيت القاهرة) أو نيويورك (١٥:٠٠)',
+          level: null,
+          invalidate: 'لو السعر اتحرك أكتر من ١.٥ ATR قبل الافتتاح، التحليل ده يتحسب لاغي ويتعمل من جديد'
+        };
+        return;
+      }
+      if (struct === 'range' && h1Hi && h1Lo) {
+        wait = {
+          step: 'استنى إغلاق شمعة ساعة فوق ' + fmt(h1Hi) + ' (كسر لأعلى) أو تحت ' + fmt(h1Lo) + ' (كسر لأسفل)',
+          level: h1Hi,
+          invalidate: 'لو السعر فضل بين ' + fmt(h1Lo) + ' و' + fmt(h1Hi) + ' لمدة ٦ ساعات، الهيكل يتحسب عرضي ويتعمل تحليل جديد'
+        };
+        return;
+      }
+      if (dir !== 'none' && struct !== 'none' && struct !== dir) {
+        wait = {
+          step: 'استنى السعر يرجع ياخد هيكل الساعة في اتجاه ' + (dir === 'up' ? 'الصعود' : 'الهبوط') + ': إغلاق ساعة ' + (dir === 'up' ? 'فوق ' + fmt(h1Hi || entry + atr5) : 'تحت ' + fmt(h1Lo || entry - atr5)),
+          level: dir === 'up' ? (h1Hi || entry + atr5) : (h1Lo || entry - atr5),
+          invalidate: 'لو كسر ' + fmt(dir === 'up' ? (h1Lo || entry - atr5) : (h1Hi || entry + atr5)) + ' بإغلاق ساعة، السيناريو ده يلغي ويتعمل تحليل جديد'
+        };
+        return;
+      }
+      if (r1 != null && ((dir === 'up' && r1 > 78) || (dir === 'down' && r1 < 22))) {
+        wait = {
+          step: 'استنى تصحيح بسيط: السعر يرجع يلمس متوسط ٢٠ على ٥ دقايق عند ' + fmt(ema20_5) + ' وبعدها شمعة تأكيد في اتجاه الصفقة',
+          level: ema20_5,
+          invalidate: 'لو السعر قفل ٥ دقايق ' + (dir === 'up' ? 'تحت ' + fmt(entry - atr5) : 'فوق ' + fmt(entry + atr5)) + ' قبل ما يرجع، الاتجاه يتحسب ضعيف ويتعمل تحليل جديد'
+        };
+        return;
+      }
+      // الحالة العامة: محتاجين تأكيد — فجوة أو أوردر بلوك أو إغلاق فوق/تحت المتوسط
+      var need = dir === 'up' ? 'إغلاق ٥ دقايق فوق ' + fmt(Math.max(ema20_5, entry + atr5 * 0.3))
+                              : 'إغلاق ٥ دقايق تحت ' + fmt(Math.min(ema20_5, entry - atr5 * 0.3));
+      wait = {
+        step: 'استنى ' + need + ' مع فوليوم أعلى من المتوسط، أو تكوين فجوة FVG/أوردر بلوك على ٥ دقايق عند ' + fmt(entry),
+        level: dir === 'up' ? Math.max(ema20_5, entry + atr5 * 0.3) : Math.min(ema20_5, entry - atr5 * 0.3),
+        invalidate: 'لو السعر قفل ٥ دقايق ' + (dir === 'up' ? 'تحت ' + fmt(stop) : 'فوق ' + fmt(stop)) + '، السيناريو ده يلغي'
+      };
+    })();
+
     var reasons = [];
     var ok = true;
     if (!ss.active) { ok = false; reasons.push('مفيش جلسة نشطة دلوقتي — السيولة ضعيفة والاستوب الصغير بيتضرب بسهولة.'); }
@@ -7197,6 +7249,7 @@ if (freshBtn) {
 
     return {
       ok: ok, dir: dir, score: score, total: total,
+      wait: wait,
       entry: entryRef, zoneLo: zLo, zoneHi: zHi, stop: stop, tp1: tp1, tp2: tp2, tp3: tp3,
       why: why, rr: risk > 0 ? Math.abs(tp1 - entryRef) / risk : null,
       atr5: atr5, tools: tools, agree: agree, against: against, reasons: reasons,
@@ -7223,7 +7276,11 @@ if (freshBtn) {
 
     var plan = '';
     if (!res.ok) {
-      plan = '<div class="cf-wait"><b>مفيش صفقة دلوقتي</b><ul>' + res.reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div>' +
+      plan = '<div class="cf-wait"><b>مفيش صفقة دلوقتي — استنى إيه بالتحديد</b>' +
+        (res.wait ? '<div class="cf-step"><span>الخطوة الجاية</span><p>' + res.wait.step + '</p>' +
+          (res.wait.level != null ? '<div class="cf-lvl" dir="ltr">' + fmt(res.wait.level) + '</div>' : '') +
+          '<i>' + res.wait.invalidate + '</i></div>' : '') +
+        '<ul>' + res.reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div>' +
         '<div class="sub-fine" style="margin-top:8px">الأرقام تحت <b>مبدئية</b> — دي الخطة اللي هتتطبق لو الشروط اكتملت، ومش دخول دلوقتي.</div>';
     }
     if (true) {
