@@ -908,6 +908,8 @@ main { padding-bottom: 150px; }
 .cf-zone span { color: var(--muted); font-size: 11.5px; }
 .cf-zone b { font-weight: 800; }
 .cf-zone i { grid-column: 1 / -1; color: var(--muted); font-style: normal; font-size: 10.5px; }
+.cf-refresh { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.cf-state { font-size: 11px; color: var(--muted); }
 .cf-step { background: #1a1207; border: 1px solid #6b4a12; border-radius: 10px; padding: 10px; margin: 8px 0; }
 .cf-step span { font-size: 10.5px; color: #FFB020; font-weight: 700; }
 .cf-step p { margin: 4px 0 6px; font-size: 12.5px; color: #fff; line-height: 1.7; }
@@ -7312,6 +7314,7 @@ if (freshBtn) {
       '</div>';
 
     out.innerHTML = head + plan + ai + tools +
+      '<div class="cf-refresh"><button id="scan-refresh" class="btn ghost small" type="button">تحديث على آخر سعر</button><span id="scan-state" class="cf-state"></span></div>' +
       '<p class="an-fine">الأرقام كلها محسوبة من شموع السوق الحقيقية (1H للاتجاه و5M للدخول) — الـAI بيقرا الصورة ويوصف الهيكل بس، وأي رقم بيرجع منه بيتقارن بسعر السوق ولو مش متسق بيترمى. ده تحليل فني مش توصية ومفيش ضمان ربح.</p></div>';
   }
 
@@ -7388,6 +7391,7 @@ if (freshBtn) {
       if (!h1 || !h1.length || !m5 || !m5.length) throw new Error('الشموع مش متاحة للأصل ده دلوقتي');
       var res = decide(h1, m5);
       render(res, asset, aiText, symbolNote);
+      savePlan(asset, res);
       msg.textContent = '';
     } catch (e) {
       msg.textContent = 'مش قادر أجيب شموع ' + asset.name + ' دلوقتي — جرّب أصل تاني أو بعد شوية.';
@@ -7397,7 +7401,88 @@ if (freshBtn) {
     if (btn) { btn.disabled = false; btn.textContent = 'حلّل الشارتين'; }
   }
 
+  /* ---------- حفظ الخطة + زرار التحديث ---------- */
+  var KEY = 'islam-scan-plan';
+
+  function savePlan(asset, res) {
+    try {
+      var p = {
+        assetId: asset.id, name: asset.name, dir: res.dir, ok: res.ok,
+        zoneLo: res.zoneLo, zoneHi: res.zoneHi, stop: res.stop,
+        tp1: res.tp1, tp2: res.tp2, tp3: res.tp3,
+        at: Date.now(), priceAt: res.entry, waitStep: res.wait ? res.wait.step : null
+      };
+      localStorage.setItem(KEY, JSON.stringify(p));
+    } catch (e) {}
+  }
+
+  function readPlan() {
+    try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+  }
+
+  function stateLabel(st) {
+    if (st.code === 'valid') return { t: 'لسه صالحة', c: 'ok' };
+    if (st.code === 'missed') return { t: 'الدخول فات', c: 'bad' };
+    if (st.code === 'cancel') return { t: 'اتلغت', c: 'bad' };
+    if (st.code === 'tp1' || st.code === 'tp2' || st.code === 'tp3') return { t: 'اتحقق ' + st.code.toUpperCase(), c: 'ok' };
+    return { t: 'مفيش خطة محفوظة', c: 'neutral' };
+  }
+
+  async function refresh() {
+    var p = readPlan();
+    var stEl = el('scan-state');
+    if (!p) { if (stEl) stEl.textContent = 'اعمل تحليل الأول.'; return; }
+    var asset = window.byId ? window.byId(p.assetId) : null;
+    if (!asset) { if (stEl) stEl.textContent = 'الأصل مش متاح دلوقتي.'; return; }
+    if (stEl) stEl.textContent = 'بيحدّث…';
+    var m5 = null;
+    try { m5 = await window.TradeData.candlesFor(asset, '5m', 200); } catch (e) { m5 = null; }
+    if (!m5 || !m5.length) { if (stEl) stEl.textContent = 'الشموع مش متاحة دلوقتي.'; return; }
+    var px = m5[m5.length - 1].c;
+    var up = p.dir === 'up';
+    var st = { code: 'valid' };
+    if (up) {
+      if (px >= p.tp3) st = { code: 'tp3' };
+      else if (px >= p.tp2) st = { code: 'tp2' };
+      else if (px >= p.tp1) st = { code: 'tp1' };
+      else if (px <= p.stop) st = { code: 'cancel' };
+      else if (px > p.zoneHi && (px - p.zoneHi) > Math.abs(p.stop - p.zoneLo) * 0.8) st = { code: 'missed' };
+    } else {
+      if (px <= p.tp3) st = { code: 'tp3' };
+      else if (px <= p.tp2) st = { code: 'tp2' };
+      else if (px <= p.tp1) st = { code: 'tp1' };
+      else if (px >= p.stop) st = { code: 'cancel' };
+      else if (px < p.zoneLo && (p.zoneLo - px) > Math.abs(p.stop - p.zoneHi) * 0.8) st = { code: 'missed' };
+    }
+    var lab = stateLabel(st);
+    var chg = p.priceAt ? ((px - p.priceAt) / p.priceAt) * 100 : null;
+    var dist = function (v) { return ((v - px) / px) * 100; };
+    var box = el('scan-out');
+    var old = document.getElementById('scan-refresh-box');
+    if (old) old.remove();
+    var html = '<div class="sub-card" id="scan-refresh-box">' +
+      '<div class="sub-h">تحديث الصفقة — ' + p.name + '</div>' +
+      '<div class="cf-head ' + (lab.c === 'ok' ? 'up' : lab.c === 'bad' ? 'down' : 'wait') + '">' + lab.t +
+        '<span class="cf-score">السعر دلوقتي <span dir="ltr">' + fmt(px) + '</span></span></div>' +
+      '<div class="cf-grid">' +
+        '<div><span>حركة السعر من التحليل</span><b dir="ltr" class="' + (chg >= 0 ? 'up' : 'down') + '">' + (chg == null ? '—' : (chg >= 0 ? '+' : '') + chg.toFixed(2) + '%') + '</b></div>' +
+        '<div><span>وقت التحليل</span><b dir="ltr">' + new Date(p.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + '</b></div>' +
+        '<div><span>المسافة لمنطقة الدخول</span><b dir="ltr">' + (px >= p.zoneLo && px <= p.zoneHi ? 'جوه المنطقة' : dist(px < p.zoneLo ? p.zoneLo : p.zoneHi).toFixed(2) + '%') + '</b></div>' +
+        '<div><span>المسافة للاستوب</span><b dir="ltr" class="down">' + dist(p.stop).toFixed(2) + '%</b></div>' +
+        '<div><span>TP1</span><b dir="ltr" class="up">' + dist(p.tp1).toFixed(2) + '%</b></div>' +
+        '<div><span>TP2 / TP3</span><b dir="ltr" class="up">' + dist(p.tp2).toFixed(1) + '% / ' + dist(p.tp3).toFixed(1) + '%</b></div>' +
+      '</div>' +
+      (p.waitStep ? '<p class="sub-fine">الشرط اللي مستنيينه: ' + p.waitStep + '</p>' : '') +
+      '<p class="sub-fine">الحالة محفوظة على جهازك — لو رجعت تاني هتلاقيها. الأرقام من شموع السوق الحقيقية.</p>' +
+      '</div>';
+    if (box) box.insertAdjacentHTML('afterbegin', html);
+    if (stEl) stEl.textContent = '';
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.id === 'scan-refresh') { ev.preventDefault(); refresh(); }
+    });
     var a = el('up-h1'), b = el('up-m5'), g = el('scan-go');
     if (a) a.addEventListener('change', function () { pickFile('h1', a); });
     if (b) b.addEventListener('change', function () { pickFile('m5', b); });
