@@ -4058,13 +4058,17 @@ function priceFor(id) {
     return NaN;
   }
   const f = state.fx[id.slice(2)];
+  // الدهب في جدول العملات بالجنيه المصري (سعر الأونصة بالجنيه) — الكارت مكتوب عليه XAU/USD فبنحوله لدولار
+  if (id === 'f-xau' && f && f.rate && state.fx.usd && state.fx.usd.rate) return f.rate / state.fx.usd.rate;
   return f ? f.rate : NaN;
 }
 
 function seriesFor(id) {
   if (id.startsWith('c-')) return state.klines[id] || null;
   const arr = state.fxHistory[id.slice(2)] || [];
-  return arr.length > 1 ? arr.map((p) => p.rate) : null;
+  const usd = state.fx.usd && state.fx.usd.rate;
+  const toUsd = (id === 'f-xau' && usd) ? function (r) { return r / usd; } : null;
+  return arr.length > 1 ? arr.map((p) => (toUsd ? toUsd(p.rate) : p.rate)) : null;
 }
 
 function rowHTML(asset, section) {
