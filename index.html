@@ -1931,10 +1931,33 @@ main { padding-bottom: 150px; }
       }
     }
     const raw = await Promise.all(TF_LIST.map(frame));
-    const failed = raw.filter((r) => r && r.__error);
-    if (failed.length) {
-      const err = new Error('الشموع مش متاحة (' + failed.length + ' من ' + TF_LIST.length + ' فريم): ' + failed[0].__error);
-      err.detail = failed[0].__error;
+    const idxOf = {};
+    TF_LIST.forEach((t, i) => { idxOf[t.key] = i; });
+    function aggCandles(src, mult) {
+      if (!Array.isArray(src) || !src.length) return src;
+      const out = [];
+      for (let i = 0; i < src.length; i += mult) {
+        const g = src.slice(i, i + mult);
+        if (!g.length) continue;
+        out.push({
+          t: g[0].t, o: g[0].o,
+          h: Math.max.apply(null, g.map((b) => b.h)),
+          l: Math.min.apply(null, g.map((b) => b.l)),
+          c: g[g.length - 1].c,
+          v: g.reduce((a, b) => a + (b.v || 0), 0)
+        });
+      }
+      return out;
+    }
+    const h1raw = raw[idxOf['1h']];
+    if (Array.isArray(h1raw) && h1raw.length) {
+      if (!Array.isArray(raw[idxOf['4h']]) || !raw[idxOf['4h']].length) raw[idxOf['4h']] = aggCandles(h1raw, 4);
+      if (!Array.isArray(raw[idxOf['1d']]) || !raw[idxOf['1d']].length) raw[idxOf['1d']] = aggCandles(h1raw, 24);
+    }
+    const need = ['1h', '15m', '5m'].filter((k) => !Array.isArray(raw[idxOf[k]]) || raw[idxOf[k]].length < 20);
+    if (need.length) {
+      const err = new Error('الشموع مش كفاية (' + need.join(', ') + ')');
+      err.detail = need.join(', ');
       throw err;
     }
     // فريم الدقيقة (اختياري): لو فشل مش بيوقف التحليل
@@ -6112,6 +6135,7 @@ if (freshBtn) {
     tools.forEach(function (t) { if (t.side === 'up') up += t.w; if (t.side === 'down') down += t.w; });
     var dir = up > down ? 'up' : down > up ? 'down' : 'none';
     var score = Math.max(up, down);
+    if (!ss.active) score -= 1;   // بره جلسات لندن/نيويورك: جودة أقل، مش منع
     var total = tools.reduce(function (a, t) { return a + (t.side === 'boost' ? 0 : t.w); }, 0);
     var agree = tools.filter(function (t) { return t.side === dir; });
     var against = tools.filter(function (t) { return t.side !== dir && t.side !== 'none' && t.side !== 'boost'; });
@@ -6212,14 +6236,6 @@ if (freshBtn) {
     (function () {
       var ema20_5 = e20_5[e20_5.length - 1];
       var h1Hi = h1H ? h1H.price : null, h1Lo = h1L ? h1L.price : null;
-      if (!ss.active) {
-        wait = {
-          step: 'مفيش جلسة نشطة — استنى افتتاح لندن (٠٨:٠٠ بتوقيت القاهرة) أو نيويورك (١٥:٠٠)',
-          level: null,
-          invalidate: 'لو السعر اتحرك أكتر من ١.٥ ATR قبل الافتتاح، التحليل ده يتحسب لاغي ويتعمل من جديد'
-        };
-        return;
-      }
       if (struct === 'range' && h1Hi && h1Lo) {
         wait = {
           step: 'استنى إغلاق شمعة ساعة فوق ' + fmt(h1Hi) + ' (كسر لأعلى) أو تحت ' + fmt(h1Lo) + ' (كسر لأسفل)',
@@ -6256,7 +6272,6 @@ if (freshBtn) {
 
     var reasons = [];
     var ok = true;
-    if (!ss.active) { ok = false; reasons.push('مفيش جلسة نشطة دلوقتي — السيولة ضعيفة والاستوب الصغير بيتضرب بسهولة.'); }
     if (dir === 'none') { ok = false; reasons.push('مفيش اتجاه واضح — الأدوات متعادلة.'); }
     if (score < Math.max(4, total * 0.5)) { ok = false; reasons.push('نقاط التأكيد ' + score + ' من ' + total + ' — أقل من الحد المطلوب.'); }
     if (dir !== 'none' && struct !== 'none' && struct !== dir) { ok = false; reasons.push('هيكل الساعة عكس الاتجاه.'); }
