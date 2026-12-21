@@ -5818,7 +5818,8 @@ if (freshBtn) {
   'use strict';
   var CDN = 'https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';
   var chart = null, series = null, host = null, curBars = null;
-  var L = { sr: true, ext: true, int: true, bsl: true, sweep: true, eq: true, fvg: true, ob: true, brk: true, bos: true, pd: true, idm: true };
+  /* v93: اللي يبدأ مفعّل بس: دعم/مقاومة + FVG + سحب السيولة الأخير — الباقي مقفول */
+  var L = { sr: true, ext: false, int: false, bsl: false, sweep: true, eq: false, fvg: true, ob: false, brk: false, bos: false, pd: false, idm: false };
 
   function ensureLib() {
     return new Promise(function (res, rej) {
@@ -5917,8 +5918,8 @@ if (freshBtn) {
       var levels = highs.slice(-6).map(function (p) { return p.price; }).concat(lows.slice(-6).map(function (p) { return p.price; }));
       curBars.slice(-60).forEach(function (b) {
         levels.forEach(function (lv) {
-          if (b.h > lv && b.c < lv) marks.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#FF6B6B', shape: 'arrowDown', text: 'سحب سيولة Sweep' });
-          if (b.l < lv && b.c > lv) marks.push({ time: Math.floor(b.t / 1000), position: 'belowBar', color: '#FF6B6B', shape: 'arrowUp', text: 'سحب سيولة Sweep' });
+          if (b.h > lv && b.c < lv) marks.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#C98A8A', shape: 'arrowDown', text: 'سحب سيولة' });
+          if (b.l < lv && b.c > lv) marks.push({ time: Math.floor(b.t / 1000), position: 'belowBar', color: '#C98A8A', shape: 'arrowUp', text: 'سحب سيولة' });
         });
       });
     }
@@ -5978,7 +5979,7 @@ if (freshBtn) {
       var lastPH = highs.length ? highs[highs.length - 1] : null;
       var lastPL = lows.length ? lows[lows.length - 1] : null;
       curBars.slice(-40).forEach(function (b) {
-        if (lastPH && b.c > lastPH.price) marks.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#3EA6FF', shape: 'label', text: 'كسر هيكل BOS' });
+        if (lastPH && b.c > lastPH.price) marks.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#7FB3D9', shape: 'label', text: 'كسر هيكل' });
         if (lastPL && b.c < lastPL.price) marks.push({ time: Math.floor(b.t / 1000), position: 'belowBar', color: '#3EA6FF', shape: 'label', text: 'تغير هيكل CHoCH' });
       });
     }
@@ -5999,8 +6000,41 @@ if (freshBtn) {
       line(idm.price, '#B06BFF', 1, 'اندوسمنت IDM');
     }
 
-    if (marks.length) series.setMarkers(marks.slice(-60));
+    if (marks.length) series.setMarkers(tidyMarks(marks));
     chart.timeScale().fitContent();
+  }
+
+  /* v93: تنضيف الشارت — آخر ٣ لافتات لكل نوع، مفيش لافتتين أقل من ١٠ شموع، وسقف ١٠ لافتات */
+  function tidyMarks(list) {
+    var tsec = {};
+    (curBars || []).forEach(function (b, i) { tsec[Math.floor(b.t / 1000)] = i; });
+    function idxOf(m) { var k = Math.floor(m.time); return tsec[k] == null ? -1 : tsec[k]; }
+    function kindOf(t) {
+      var x = String(t || '');
+      if (x.indexOf('Sweep') >= 0) return 'sweep';
+      if (x.indexOf('BOS') >= 0) return 'bos';
+      if (x.indexOf('CHoCH') >= 0) return 'choch';
+      if (x.indexOf('FVG') >= 0 || x.indexOf('فجوة') >= 0) return 'fvg';
+      if (x.indexOf('IDM') >= 0) return 'idm';
+      return 'other';
+    }
+    var withText = [], plain = [];
+    list.forEach(function (m) { (m.text ? withText : plain).push(m); });
+    withText.sort(function (a, b) { return a.time - b.time; });
+    var kept = [], perKind = {}, seenAt = {};
+    for (var i = withText.length - 1; i >= 0; i--) {
+      var m = withText[i], k = kindOf(m.text), bi = idxOf(m);
+      var arr = perKind[k] || (perKind[k] = []);
+      var near = arr.some(function (x) { return bi >= 0 && x.bi >= 0 && Math.abs(x.bi - bi) < 10; });
+      if (arr.length >= 3 || near || seenAt[Math.floor(m.time)]) { m.text = ''; plain.push(m); continue; }
+      arr.push({ bi: bi });
+      seenAt[Math.floor(m.time)] = 1;
+      kept.push(m);
+    }
+    kept = kept.slice(-10);
+    var out = kept.concat(plain.slice(-90));
+    out.sort(function (a, b) { return a.time - b.time; });
+    return out;
   }
 
   var TOGGLES = [
