@@ -35,9 +35,11 @@
 <div class="sub">صفقاتك الحقيقية المسجلة في البوت — نفس أرقام <code>/trades</code>. الصفقات الناقصة بياناتها معلَّمة «ناقص».</div>
 
 <div class="login" id="login">
-  <div style="font-size:13px;margin-bottom:6px">اكتب كود الدخول اللي وصلك من البوت بأمر <b>/login</b></div>
+  <div style="font-size:13px;margin-bottom:6px">ادخل ببريدك وكود الدخول اللي وصلك من البوت بأمر <b>/login</b></div>
+  <input id="email" type="email" inputmode="email" placeholder="بريدك" style="margin-bottom:8px">
   <input id="code" inputmode="numeric" placeholder="كود الدخول">
-  <button onclick="saveCode()">دخول</button>
+  <button onclick="doLogin()">دخول</button>
+  <div id="lerr" style="font-size:12px;color:#f87171;margin-top:8px"></div>
 </div>
 
 <div id="stats" class="grid"></div>
@@ -50,10 +52,19 @@ var CHAT = '7402623952';
 var TOKEN = localStorage.getItem('jt') || '';
 
 function fmt(v, d) { if (v == null || v === '') return '—'; var n = Number(v); if (!isFinite(n)) return '—'; return n.toLocaleString('en-US', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
-function saveCode() {
+function doLogin() {
+  var em = (document.getElementById('email').value || '').trim();
   var c = (document.getElementById('code').value || '').trim();
-  if (!c) return;
-  localStorage.setItem('jt', c); TOKEN = c; load();
+  var err = document.getElementById('lerr');
+  err.textContent = '';
+  if (!em || !c) { err.textContent = 'اكتب البريد والكود'; return; }
+  fetch(API + '/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: em, code: c }) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.ok && d.token) { localStorage.setItem('jt', d.token); TOKEN = d.token; load(); }
+      else { err.textContent = 'الدخول فشل: ' + ((d && d.error) || 'خطأ') + (d && d.error === 'no_code' ? ' — اطلب كود جديد بأمر /login' : ''); }
+    })
+    .catch(function () { err.textContent = 'تعذر الاتصال'; });
 }
 function card(label, val) { return '<div class="card"><span>' + label + '</span><b>' + val + '</b></div>'; }
 
@@ -102,7 +113,7 @@ function render(d) {
 function load() {
   if (!TOKEN) { document.getElementById('login').style.display = 'block'; return; }
   document.getElementById('login').style.display = 'none';
-  fetch(API + '/journal?chat=' + CHAT + '&token=' + encodeURIComponent(TOKEN), { cache: 'no-store' })
+  fetch(API + '/journal', { cache: 'no-store', headers: { authorization: 'Bearer ' + TOKEN } })
     .then(function (r) { if (r.status === 401) { localStorage.removeItem('jt'); TOKEN = ''; document.getElementById('login').style.display = 'block'; throw new Error('auth'); } return r.json(); })
     .then(function (d) { if (d && d.ok) render(d); else document.getElementById('note').textContent = 'تعذر تحميل الجورنال: ' + (d && d.error || ''); })
     .catch(function () {});
