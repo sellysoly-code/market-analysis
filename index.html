@@ -6779,5 +6779,50 @@ if (freshBtn) {
 })();
 </script>
 
+
+<!-- v85: لوحة التحليل -->
+<script>
+(function () {
+  var API = 'https://market-bot.sellysoly.workers.dev';
+  function tk() { return localStorage.getItem('jt') || localStorage.getItem('token') || ''; }
+  function mount() {
+    if (document.getElementById('anaPanel')) return;
+    var host = document.createElement('section');
+    host.id = 'anaPanel';
+    host.style.cssText = 'margin:18px auto;max-width:1100px;padding:14px 16px;background:#0f1621;border:1px solid #1e2a3d;border-radius:14px;color:#dbe6f5;font-size:14px;line-height:1.9;direction:rtl;text-align:right';
+    var sel = 'background:#131c2b;color:#dbe6f5;border:1px solid #24334a;border-radius:8px;padding:4px 8px';
+    host.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
+      + '<b style="color:#9fc3ff">لوحة التحليل</b><span>'
+      + '<select id="anaAsset" style="' + sel + '">'
+      + '<option value="f-xau">الذهب</option><option value="f-gbpusd">GBP/USD</option><option value="f-eurusd">EUR/USD</option>'
+      + '<option value="c-btc">بيتكوين</option><option value="i-us30">داو</option></select> '
+      + '<select id="anaTf" style="' + sel + '"><option>M15</option><option>M30</option><option>H1</option>'
+      + '<option selected>H4</option><option>D1</option></select></span></div>'
+      + '<div id="anaBody">سجّل الدخول بكود /login عشان اللوحة تظهر.</div>';
+    document.body.appendChild(host);
+    document.getElementById('anaAsset').onchange = load;
+    document.getElementById('anaTf').onchange = load;
+    load();
+  }
+  function load() {
+    var a = (document.getElementById('anaAsset') || {}).value || 'f-xau';
+    var t = (document.getElementById('anaTf') || {}).value || 'H4';
+    var body = document.getElementById('anaBody');
+    if (!body) return;
+    var token = tk();
+    if (!token) { body.textContent = 'سجّل الدخول بكود /login عشان اللوحة تظهر.'; return; }
+    body.textContent = 'بنحمّل…';
+    fetch(API + '/panel.json?asset=' + a + '&tf=' + t, { headers: { authorization: 'Bearer ' + token }, cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) body.innerHTML = String(d.html || '');
+        else body.textContent = (d && d.error === 'unauthorized') ? 'التوكن انتهى — اطلب كود جديد بأمر /login.' : 'تعذر تحميل اللوحة.';
+      })
+      .catch(function () { body.textContent = 'تعذر الاتصال.'; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();
+</script>
+
 </body>
 </html>
