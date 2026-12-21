@@ -3753,6 +3753,82 @@ function renderStatus() {
   setInterval(tick, 30000);
 })();
 
+/* ===== أسعار حية من نفس مصدر البوت (Swissquote للفوركس/الذهب · Kraken للكريبتو) ===== */
+(function liveBook() {
+  var IDS = ['f-xau', 'f-eurusd', 'f-gbpusd', 'f-usdjpy', 'f-usdcad', 'c-btc', 'c-eth'];
+  var NAMES = {
+    'f-xau': 'XAU/USD · الذهب',
+    'f-eurusd': 'EUR/USD · يورو/دولار',
+    'f-gbpusd': 'GBP/USD · إسترليني/دولار',
+    'f-usdjpy': 'USD/JPY · دولار/ين',
+    'f-usdcad': 'USD/CAD · دولار/كندي',
+    'c-btc': 'BTC/USD · بيتكوين',
+    'c-eth': 'ETH/USD · إيثيريوم'
+  };
+  var DEC = { 'f-usdjpy': 3 };
+  var box = null, body = null, stamp = null;
+
+  function dec(id, v) {
+    var d = DEC[id];
+    if (d == null) d = id.charAt(0) === 'c' ? 1 : (id === 'f-xau' ? 2 : 5);
+    return Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  function build() {
+    if (document.getElementById('live-book')) return;
+    var host = document.getElementById('status');
+    if (!host || !host.parentNode) return;
+    box = document.createElement('div');
+    box.id = 'live-book';
+    box.setAttribute('dir', 'rtl');
+    box.style.cssText = 'margin:10px 0 14px;border:1px solid #1f2a37;border-radius:14px;background:#0d1420;overflow:hidden;font-family:inherit';
+    box.innerHTML =
+      '<div style="padding:9px 12px;background:#111c2b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<strong style="font-size:13px;color:#e6edf6">أسعار حية — Swissquote (فوركس/ذهب) و Kraken (كريبتو)</strong>' +
+        '<span id="live-book-stamp" style="font-size:11px;color:#7d8ea3">جارٍ التحميل…</span>' +
+      '</div>' +
+      '<div id="live-book-body" style="padding:6px 12px 10px;font-size:13px"></div>';
+    host.parentNode.insertBefore(box, host.nextSibling);
+    body = document.getElementById('live-book-body');
+    stamp = document.getElementById('live-book-stamp');
+  }
+
+  function render(q) {
+    build();
+    if (!body) return;
+    var rows = '';
+    IDS.forEach(function (id) {
+      var x = q && q[id];
+      if (!x || !(Number(x.mid) > 0)) {
+        rows += '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #16202e;color:#8b9bb0">' +
+          '<span>' + (NAMES[id] || id) + '</span><span>—</span></div>';
+        return;
+      }
+      var bid = x.bid != null ? dec(id, x.bid) : '—';
+      var ask = x.ask != null ? dec(id, x.ask) : '—';
+      var sp = (x.bid != null && x.ask != null) ? (Number(x.ask) - Number(x.bid)) : null;
+      var spTxt = sp == null ? '' : (id.charAt(0) === 'c' ? (Math.round(sp * 100) / 100) : Math.round(sp * 100000) / 10);
+      rows += '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #16202e;gap:10px">' +
+        '<span style="color:#dbe6f3">' + (NAMES[id] || id) + '</span>' +
+        '<span style="font-variant-numeric:tabular-nums;color:#9fb3c8;white-space:nowrap">' +
+          'بيع <b style="color:#ff7a7a">' + bid + '</b> · شراء <b style="color:#57d38c">' + ask + '</b>' +
+          (spTxt !== '' ? ' <span style="color:#6b7d92;font-size:11px">(فرق ' + spTxt + ')</span>' : '') +
+        '</span></div>';
+    });
+    body.innerHTML = rows;
+    if (stamp) stamp.textContent = 'آخر تحديث ' + fmtClock(Date.now()) + ' · كل ١٠ ثواني';
+  }
+
+  function tick() {
+    fetch('https://market-bot.sellysoly.workers.dev/quotes?ids=' + IDS.join(','), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok && j.quotes) render(j.quotes); })
+      .catch(function () {});
+  }
+  setTimeout(tick, 1200);
+  setInterval(tick, 10000);
+})();
+
 function renderAll() {
   renderStatus();
   renderWatch();
