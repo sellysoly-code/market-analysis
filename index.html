@@ -3808,7 +3808,10 @@ function renderStatus() {
       var bid = x.bid != null ? dec(id, x.bid) : '—';
       var ask = x.ask != null ? dec(id, x.ask) : '—';
       var sp = (x.bid != null && x.ask != null) ? (Number(x.ask) - Number(x.bid)) : null;
-      var spTxt = sp == null ? '—' : (id.charAt(0) === 'c' ? (Math.round(sp * 100) / 100) + ' دولار' : (Math.round(sp * Math.pow(10, DEC[id] != null ? DEC[id] : 4) * 10) / 10) + ' نقطة');
+      /* v92: مقياس نقطة واحد لكل أداة — ذهب ٠.٠١ · فوركس ٠.٠٠٠١ · ين ٠.٠١ · كريبتو بالدولار */
+      var PIP = { 'f-xau': 0.01, 'f-xag': 0.01, 'f-usdjpy': 0.01, 'c-btc': 1, 'c-eth': 1 };
+      var pip = PIP[id] != null ? PIP[id] : 0.0001;
+      var spTxt = sp == null ? '—' : (pip === 1 ? (Math.round(sp * 100) / 100) + ' دولار' : (Math.round((sp / pip) * 10) / 10) + ' نقطة');
       rows += '<div class="lb-row" style="padding:9px 0;border-bottom:1px solid #16202e">' +
         '<div style="font-size:14px;font-weight:700;color:#e6edf6;margin-bottom:6px">' + (NAMES[id] || id) + '</div>' +
         '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:3px">' +
