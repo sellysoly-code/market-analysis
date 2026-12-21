@@ -4160,7 +4160,7 @@ function rsiHTML(d) {
 function opportunityHTML(d, news) {
   const okChain = d.chain.filter((c) => c.ok).length;
   const confCount = d.tech.length + d.numList.length;
-  const blocked = !news || !news.ok || !!news.nearHigh;
+  const blocked = !!(news && news.ok && news.nearHigh);   // غياب الأخبار مش حاجز — الحاجز خبر مؤثر قريب بس
   const isOpp = d.setup && d.setup.ok && okChain >= 2 && confCount >= 2 && !blocked && d.stage === 3;
   if (!isOpp) {
     return stageHTML(d) + '<div class="no-trade">مفيش فرصة دلوقتي</div>' +
