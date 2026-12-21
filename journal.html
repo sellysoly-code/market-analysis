@@ -77,8 +77,12 @@ function render(d) {
         '<div>اللوت: <i>' + (t.size == null ? '—' : t.size) + '</i></div>' +
         '<div>نوع الأمر: <i>' + (t.orderType || '—') + '</i></div>' +
         '<div>الدخول: <i>' + fmt(t.entry, 5) + '</i></div>' +
-        '<div>الستوب: <i>' + (t.stop == null ? '—' : fmt(t.stop, 5)) + '</i></div>' +
-        '<div>هدف ١: <i>' + (t.tp1 == null ? '—' : fmt(t.tp1, 5)) + '</i></div>' +
+        '<div>الستوب: <i>' + (t.stopUse == null ? '—' : fmt(t.stopUse, 5)) + (t.stopCalc ? ' <span class="tag miss">محسوب بالبوت</span>' : '') + '</i></div>' +
+        '<div>هدف ١: <i>' + ((t.targets && t.targets[0]) ? fmt(t.targets[0].price, 5) + (t.stopCalc ? ' (بوت)' : '') : (t.tp1 == null ? '—' : fmt(t.tp1, 5))) + '</i></div>' +
+        '<div>هدف ٢: <i>' + ((t.targets && t.targets[1]) ? fmt(t.targets[1].price, 5) : '—') + '</i></div>' +
+        '<div>هدف ٣: <i>' + ((t.targets && t.targets[2]) ? fmt(t.targets[2].price, 5) : '—') + '</i></div>' +
+        '<div>فلوس الهدف ١: <i>' + ((t.targets && t.targets[0] && t.targets[0].money != null) ? '+' + fmt(t.targets[0].money) + ' $' : '—') + '</i></div>' +
+        '<div>فلوس الاستوب: <i>' + (t.riskMoney == null ? '—' : '-' + fmt(t.riskMoney) + ' $') + '</i></div>' +
         '<div>المخاطرة: <i>' + (t.riskMoney == null ? '—' : fmt(t.riskMoney) + ' $') + '</i></div>' +
         '<div>R:R مخطط: <i>' + (t.rrPlan == null ? '—' : '1:' + t.rrPlan) + '</i></div>' +
         '<div>R محقق: <i>' + (t.rReal == null ? '—' : t.rReal) + '</i></div>' +
