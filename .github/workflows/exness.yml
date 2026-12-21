@@ -1,0 +1,28 @@
+name: exness-quotes
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch quotes
+        run: |
+          set -e
+          URL="https://www.exness.com/api/quotes/prev/?instruments=EURUSD,XAUUSD,BTCUSD,US30,GBPUSD,GBPJPY&intervals=1d"
+          curl -sS --max-time 40 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            -H "accept: application/json" -H "referer: https://www.exness.com/" "$URL" -o exness.json || true
+          head -c 200 exness.json || true
+          if ! head -c 1 exness.json | grep -q '{'; then echo "REJECTED: not json"; rm -f exness.json; exit 0; fi
+      - name: Commit
+        run: |
+          if [ ! -f exness.json ]; then echo "nothing to commit"; exit 0; fi
+          git config user.name "quotes-bot"
+          git config user.email "quotes-bot@users.noreply.github.com"
+          git add exness.json
+          git commit -m "exness quotes $(date -u +%FT%TZ)" || echo "no change"
+          git push || echo "push failed"
