@@ -1108,7 +1108,7 @@ main { padding-bottom: 150px; }
 </section>
 
 <section id="view-scan" class="view" hidden>
-  <div class="panel-head"><h2>حلّل شارتي</h2><span class="hint">سكالبينج — 1H للاتجاه و5M للدخول</span></div>
+  <div class="panel-head"><h2>حلّل شارتي</h2><span class="hint">1H للاتجاه · 15m للتأكيد · 5m لتوقيت الدخول</span></div>
 
   <div class="scan-warn">
     <b>قراءة فنية لسيناريو محتمل — مش توصية ولا ضمان ربح.</b>
@@ -1116,7 +1116,7 @@ main { padding-bottom: 150px; }
   </div>
 
   <div class="sub-card">
-    <div class="sub-h">١) ارفع صورتين من الموبايل</div>
+    <div class="sub-h">١) ارفع تلات صور من الموبايل (١H + ١٥ دقيقة + ٥ دقايق)</div>
     <div class="up-row">
       <label class="up-box" for="up-h1">
         <input id="up-h1" type="file" accept="image/*" hidden>
@@ -1133,20 +1133,12 @@ main { padding-bottom: 150px; }
     </div>
 
     <div class="up-row" style="margin-top:10px">
-      <label class="up-box" for="up-h3">
-        <input id="up-h3" type="file" accept="image/*" hidden>
-        <span class="up-lbl">فريم تالت (اختياري)</span>
-        <img id="pv-h3" class="up-pv" alt="">
-        <span id="nm-h3" class="up-nm">١٥ دقيقة / ٤ ساعات / يومي</span>
+      <label class="up-box" for="up-m15">
+        <input id="up-m15" type="file" accept="image/*" hidden>
+        <span class="up-lbl">شارت ١٥ دقيقة (15m)</span>
+        <img id="pv-m15" class="up-pv" alt="">
+        <span id="nm-m15" class="up-nm">اختار صورة</span>
       </label>
-      <div style="flex:1">
-        <div class="sub-fine" id="h3-why">الفريم التالت بيتطلب لما التحليل محتاج تأكيد للاتجاه العام. لو مش مرفوع، التحليل بيكمل بالفريمين والثقة أقل.</div>
-        <select id="scan-tf3" class="sub-input" style="margin-top:6px">
-          <option value="15m">١٥ دقيقة</option>
-          <option value="4h" selected>٤ ساعات</option>
-          <option value="1d">يومي</option>
-        </select>
-      </div>
     </div>
 
     <div class="sub-h" style="margin-top:12px">٢) الأصل</div>
@@ -5924,7 +5916,7 @@ if (freshBtn) {
 (function () {
   'use strict';
   var API = 'https://market-bot.sellysoly.workers.dev';
-  var files = { h1: null, m5: null, h3: null };
+  var files = { h1: null, m15: null, m5: null };
   var busy = false;
 
   function el(id) { return document.getElementById(id); }
@@ -6189,15 +6181,23 @@ if (freshBtn) {
     var T2 = pickTarget(t2Ref, 1.8, 'المستوى اللي بعده على الساعة');
     var T3 = pickTarget(t3Ref, 3, 'أبعد مستوى/سيولة على الساعة');
     tp1 = T1.px; tp2 = T2.px; tp3 = T3.px;
+    var T4 = pickTarget(dir === 'up' ? resLevels[3] : supLevels[3], 4.2, 'مستوى أبعد/سيولة');
+    var T5 = pickTarget(dir === 'up' ? resLevels[4] : supLevels[4], 5.6, 'أبعد مستوى على اليومي');
+    var tp4 = T4.px, tp5 = T5.px;
+    why.tp4 = T4.why; why.tp5 = T5.why;
     why.tp1 = T1.why; why.tp2 = T2.why; why.tp3 = T3.why;
     // ترتيب الأهداف إجباري: TP1 أقرب، وبعده TP2، وبعده TP3
     if (risk > 0) {
       if (dir === 'up') {
         if (tp2 < tp1 + risk * 0.3) { tp2 = tp1 + risk * 0.3; why.tp2 = 'هدف ١.٣R — المستوى الأقرب كان قريب أوي من TP1'; }
         if (tp3 < tp2 + risk * 0.3) { tp3 = tp2 + risk * 0.3; why.tp3 = 'هدف ١.٦R — مفيش مستوى أبعد مناسب على الساعة'; }
+        if (tp4 < tp3 + risk * 0.3) { tp4 = tp3 + risk * 0.5; why.tp4 = 'هدف ٢R — مفيش مستوى أبعد مناسب'; }
+        if (tp5 < tp4 + risk * 0.3) { tp5 = tp4 + risk * 0.7; why.tp5 = 'هدف ٣R — مفيش مستوى أبعد مناسب'; }
       } else if (dir === 'down') {
         if (tp2 > tp1 - risk * 0.3) { tp2 = tp1 - risk * 0.3; why.tp2 = 'هدف ١.٣R — المستوى الأقرب كان قريب أوي من TP1'; }
         if (tp3 > tp2 - risk * 0.3) { tp3 = tp2 - risk * 0.3; why.tp3 = 'هدف ١.٦R — مفيش مستوى أبعد مناسب على الساعة'; }
+        if (tp4 > tp3 - risk * 0.3) { tp4 = tp3 - risk * 0.5; why.tp4 = 'هدف ٢R — مفيش مستوى أبعد مناسب'; }
+        if (tp5 > tp4 - risk * 0.3) { tp5 = tp4 - risk * 0.7; why.tp5 = 'هدف ٣R — مفيش مستوى أبعد مناسب'; }
       }
     }
 
@@ -6261,8 +6261,9 @@ if (freshBtn) {
     return {
       ok: ok, dir: dir, score: score, total: total,
       wait: wait,
-      confidence: (h3 && h3.length > 20) ? 'عالية' : 'أقل — الفريم التالت مش مرفوع',
-      entry: entryRef, zoneLo: zLo, zoneHi: zHi, stop: stop, tp1: tp1, tp2: tp2, tp3: tp3,
+      confidence: (h3 && h3.length > 20) ? 'عالية — ١H + ١٥م + ٥م' : 'متوسطة — ١٥ دقيقة مش متاحة من المصدر',
+      entry: entryRef, risk: risk, zoneLo: zLo, zoneHi: zHi, stop: stop, tp1: tp1, tp2: tp2, tp3: tp3, tp4: tp4, tp5: tp5,
+      tps: [{ px: tp1, why: why.tp1 }, { px: tp2, why: why.tp2 }, { px: tp3, why: why.tp3 }, { px: tp4, why: why.tp4 }, { px: tp5, why: why.tp5 }],
       why: why, rr: risk > 0 ? Math.abs(tp1 - entryRef) / risk : null,
       atr5: atr5, tools: tools, agree: agree, against: against, reasons: reasons,
       session: ss, struct: struct
@@ -6426,7 +6427,7 @@ if (freshBtn) {
       (symbolNote ? '<div class="sub-fine">' + symbolNote + '</div>' : '') +
       '<div class="sub-fine">الثقة: ' + (res.confidence || '—') + '</div>' +
       '<div class="cf-head ' + (res.ok ? (res.dir === 'up' ? 'up' : 'down') : 'wait') + '">' +
-        (res.ok ? dirTxt + ' · سكالب' : 'انتظر') +
+        (res.ok ? 'القرار: ادخل صفقة ' + dirTxt : 'القرار: استنى') +
         '<span class="cf-score">نقاط التأكيد ' + res.score + ' / ' + res.total + '</span></div>';
 
     var plan = '';
@@ -6444,16 +6445,15 @@ if (freshBtn) {
         '<div class="cf-grid">' +
         '<div><span>الاستوب</span><b dir="ltr" class="down">' + fmt(res.stop) + '</b></div>' +
         '<div><span>R:R (هدف أول)</span><b dir="ltr">' + (res.rr ? res.rr.toFixed(1) + 'R' : '—') + '</b></div>' +
-        '<div><span>TP1</span><b dir="ltr" class="up">' + fmt(res.tp1) + '</b></div>' +
-        '<div><span>TP2</span><b dir="ltr" class="up">' + fmt(res.tp2) + '</b></div>' +
-        '<div><span>TP3</span><b dir="ltr" class="up">' + fmt(res.tp3) + '</b></div>' +
+        (res.tps || []).map(function (t, i) {
+          var rr = res.risk > 0 ? Math.abs(t.px - res.entry) / res.risk : null;
+          return '<div><span>هدف ' + (i + 1) + (rr ? ' · ' + rr.toFixed(1) + 'R' : '') + '</span><b dir="ltr" class="up">' + fmt(t.px) + '</b></div>';
+        }).join('') +
         '<div><span>ATR 5M</span><b dir="ltr">' + fmt(res.atr5) + '</b></div>' +
         '</div>' +
         '<div class="cf-why">' +
           '<div><span>الاستوب</span><i>' + res.why.stop + '</i></div>' +
-          '<div><span>TP1</span><i>' + res.why.tp1 + '</i></div>' +
-          '<div><span>TP2</span><i>' + res.why.tp2 + '</i></div>' +
-          '<div><span>TP3</span><i>' + res.why.tp3 + '</i></div>' +
+          (res.tps || []).map(function (t, i) { return '<div><span>هدف ' + (i + 1) + '</span><i>' + t.why + '</i></div>'; }).join('') +
         '</div>' +
         '<p class="sub-fine">استوب صغير = احتمال ضرب الاستوب أعلى، وده سكالبينج مش سوينج.</p>';
     }
@@ -6502,7 +6502,7 @@ if (freshBtn) {
   async function analyze() {
     if (busy) return;
     var msg = el('scan-msg');
-    if (!files.h1 || !files.m5) { msg.textContent = 'لازم صورتين: شارت الساعة وشارت ٥ دقايق.'; return; }
+    if (!files.h1 || !files.m15 || !files.m5) { msg.textContent = 'لازم تلات صور: شارت الساعة (1H) + ١٥ دقيقة (15m) + ٥ دقايق (5m).'; return; }
     var assetId = el('scan-sym').value;
     var asset = assetBySelect(assetId);
     if (!asset) { msg.textContent = 'اختار الأصل الأول.'; return; }
@@ -6513,11 +6513,11 @@ if (freshBtn) {
     try {
       var r = await fetch(API + '/chart/read', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ h1: files.h1, m5: files.m5 })
+        body: JSON.stringify({ h1: files.h1, m15: files.m15, m5: files.m5 })
       });
       var j = await r.json();
       if (j && j.ok) {
-        var d1 = (j.h1 && j.h1.data) || {}, d5 = (j.m5 && j.m5.data) || {};
+        var d1 = (j.h1 && j.h1.data) || {}, d5 = (j.m5 && j.m5.data) || {}, d15 = (j.m15 && j.m15.data) || {};
         var guess = symbolFromText(d1.symbol) || symbolFromText(d5.symbol);
         var live = (window.priceFor ? window.priceFor(asset.id) : null);
         var modelPx = Number(d1.last_price);
@@ -6533,6 +6533,7 @@ if (freshBtn) {
         var bits = [];
         if (d1.trend) bits.push('اتجاه الساعة: ' + (d1.trend === 'up' ? 'صاعد' : d1.trend === 'down' ? 'هابط' : 'عرضي'));
         if (d1.structure) bits.push(d1.structure);
+        if (d15.trend) bits.push('اتجاه ١٥ دقيقة: ' + (d15.trend === 'up' ? 'صاعد' : d15.trend === 'down' ? 'هابط' : 'عرضي'));
         if (d5.momentum) bits.push('زخم ٥ دقايق: ' + (d5.momentum === 'up' ? 'صاعد' : d5.momentum === 'down' ? 'هابط' : 'مسطح'));
         aiText = bits.join(' · ');
       }
@@ -6543,10 +6544,7 @@ if (freshBtn) {
       var m5 = await window.TradeData.candlesFor(asset, '5m', 300);
       if (!h1 || !h1.length || !m5 || !m5.length) throw new Error('الشموع مش متاحة للأصل ده دلوقتي');
       var h3 = null;
-      if (files.h3) {
-        var tf3 = (el('scan-tf3') || {}).value || '4h';
-        try { h3 = await window.TradeData.candlesFor(asset, tf3, 300); } catch (e) { h3 = null; }
-      }
+      try { h3 = await window.TradeData.candlesFor(asset, '15m', 300); } catch (e) { h3 = null; }
       var res = decide(h1, m5, h3);
       render(res, asset, aiText, symbolNote);
       savePlan(asset, res);
@@ -6557,7 +6555,7 @@ if (freshBtn) {
       var out = el('scan-out'); if (out) out.innerHTML = '';
     }
     busy = false;
-    if (btn) { btn.disabled = false; btn.textContent = 'حلّل الشارتين'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'حلّل التلات فريمات'; }
   }
 
   /* ---------- حفظ الخطة + زرار التحديث ---------- */
@@ -6673,8 +6671,8 @@ if (freshBtn) {
     }
     var bt = el('scan-bt');
     if (bt) bt.addEventListener('click', backtestMode);
-    var c3 = el('up-h3');
-    if (c3) c3.addEventListener('change', function () { pickFile('h3', c3); });
+    var c15 = el('up-m15');
+    if (c15) c15.addEventListener('change', function () { pickFile('m15', c15); });
     var a = el('up-h1'), b = el('up-m5'), g = el('scan-go');
     if (a) a.addEventListener('change', function () { pickFile('h1', a); });
     if (b) b.addEventListener('change', function () { pickFile('m5', b); });
