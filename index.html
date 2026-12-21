@@ -962,7 +962,7 @@ main { padding-bottom: 150px; }
 
 <main>
   <p class="disclaimer-top">أداة تحليل وقراءة سوق — مش توصية بشراء أو بيع، ومفيش ضمان ربح.</p>
-  <div class="tv-tape-wrap"><div class="tv-tape-label">أسعار تريدنج فيو مباشرة — فيد أوندا (XAUUSD · BTCUSD · EURUSD · USDCAD · WTI)</div><div class="tradingview-widget-container" id="tv-tape"><div class="tradingview-widget-container__widget"></div></div></div>
+  <div class="tv-tape-wrap"><div class="tv-tape-label">أسعار لحظية — بيد وآسك من نفس مصدر البوت (Swissquote · Kraken)</div><div id="own-tape" dir="ltr" style="display:flex;gap:8px;overflow-x:auto;padding:8px 10px 10px;-webkit-overflow-scrolling:touch"></div></div>
   <a class="bot-link" href="https://t.me/tdaol_market_bot" target="_blank" rel="noopener">الإشعارات ومتابعة الصفقة على تيليجرام — @tdaol_market_bot</a>
 
   <section id="view-market" class="view">
@@ -5070,16 +5070,40 @@ if (freshBtn) {
 
 
 <script>
+/* v91: شريط أسعار بتاعنا — أرقام بخانات كل أداة (فوركس ٤ · ذهب ٢ · ين ٣ · كريبتو ٢) بدل ويدجت تريدنج فيو اللي بيقرّب التغيير لـ 0.00 */
 (function(){
-  var host=document.getElementById('tv-tape');
-  if(!host) return;
-  var cfg={"symbols":[{"proName":"OANDA:XAUUSD","title":"الذهب"},{"proName":"OANDA:BTCUSD","title":"بيتكوين"},{"proName":"OANDA:EURUSD","title":"يورو/دولار"},{"proName":"OANDA:USDCAD","title":"دولار/كندي"},{"proName":"OANDA:WTICOUSD","title":"النفط"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"compact","colorTheme":"dark","locale":"ar"};
-  var sc=document.createElement('script');
-  sc.type='text/javascript';
-  sc.async=true;
-  sc.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
-  sc.innerHTML=JSON.stringify(cfg);
-  host.appendChild(sc);
+  var host = document.getElementById('own-tape');
+  if (!host) return;
+  var ITEMS = [
+    { id: 'f-xau', t: 'XAU', d: 2 },
+    { id: 'f-eurusd', t: 'EUR', d: 4 },
+    { id: 'f-gbpusd', t: 'GBP', d: 4 },
+    { id: 'f-usdjpy', t: 'JPY', d: 3 },
+    { id: 'f-usdcad', t: 'CAD', d: 4 },
+    { id: 'c-btc', t: 'BTC', d: 2 },
+    { id: 'c-eth', t: 'ETH', d: 2 }
+  ];
+  var ids = ITEMS.map(function (x) { return x.id; }).join(',');
+  function chip(it, q) {
+    var x = q && q[it.id];
+    var ok = x && Number(x.mid) > 0;
+    var px = ok ? Number(x.bid != null ? x.bid : x.mid).toLocaleString('en-US', { minimumFractionDigits: it.d, maximumFractionDigits: it.d }) : '—';
+    return '<span style="flex:0 0 auto;display:inline-flex;align-items:baseline;gap:6px;padding:6px 9px;border:1px solid #1f2a37;border-radius:9px;background:#111c2b">' +
+      '<b style="font-size:12px;color:#9fb3c8;font-weight:700">' + it.t + '</b>' +
+      '<b dir="ltr" style="font-size:15px;color:#e6edf6;font-variant-numeric:tabular-nums;white-space:nowrap">' + px + '</b></span>';
+  }
+  function paint(q) {
+    host.innerHTML = ITEMS.map(function (it) { return chip(it, q); }).join('');
+  }
+  paint(null);
+  function tick() {
+    fetch('https://market-bot.sellysoly.workers.dev/quotes?ids=' + ids, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok && j.quotes) paint(j.quotes); })
+      .catch(function () {});
+  }
+  setTimeout(tick, 1000);
+  setInterval(tick, 10000);
 })();
 </script>
 <script>
