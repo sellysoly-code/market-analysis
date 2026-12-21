@@ -1619,6 +1619,20 @@ main { padding-bottom: 150px; }
         if (q.open[k] == null || q.close[k] == null) continue;
         out.push({ t: res.timestamp[k] * 1000, o: q.open[k], h: q.high[k], l: q.low[k], c: q.close[k], v: q.volume[k] || 0 });
       }
+      // الذهب عند Yahoo عقود آجلة (GC=F) — بنحوّل السلسلة لسعر السبوت بنفس فرق الأساس اللحظي
+      if (symbol === 'GC=F' && out.length) {
+        try {
+          const sr = await fetch('https://api.gold-api.com/price/XAU', { cache: 'no-store' });
+          const sj = await sr.json();
+          const spot = Number(sj && sj.price);
+          const lastC = out[out.length - 1].c;
+          if (isFinite(spot) && spot > 0 && isFinite(lastC) && Math.abs(spot - lastC) < lastC * 0.05) {
+            const basis = spot - lastC;
+            out.forEach((b) => { b.o += basis; b.h += basis; b.l += basis; b.c += basis; });
+            window.__xauBasis = { basis: basis, spot: spot, at: Date.now() };
+          }
+        } catch (e) { /* لو المصدر وقع نكمل بالآجل */ }
+      }
       if (cfg.agg && cfg.agg > 1) {
         const agg = [];
         for (let k = 0; k < out.length; k += cfg.agg) {
@@ -3591,6 +3605,7 @@ function priceFor(id) {
   }
   const f = state.fx[id.slice(2)];
   // الدهب في جدول العملات بالجنيه المصري (سعر الأونصة بالجنيه) — الكارت مكتوب عليه XAU/USD فبنحوله لدولار
+  if (id === 'f-xau' && state.xauSpot && isFinite(state.xauSpot.price)) return state.xauSpot.price;
   if (id === 'f-xau' && f && f.rate && state.fx.usd && state.fx.usd.rate) return f.rate / state.fx.usd.rate;
   return f ? f.rate : NaN;
 }
@@ -3700,7 +3715,28 @@ function renderStatus() {
   note.textContent = state.tab === 'crypto'
     ? 'أسعار الكريبتو لحظية من Binance — السعر بيتحدث كل ثانية، وإحصائيات 24 ساعة كل 30 ثانية. الأرقام بالدولار (USDT).'
     : `العملات أسعار مرجعية يومية مش لحظية${state.fxDate ? ' — آخر يوم بيانات: ' + state.fxDate : ''}. الأرقام: كام جنيه مصري للأصل الواحد.`;
+  if (state.tab !== 'crypto' && state.xauSpot) {
+    const d = state.xauSpot.diff;
+    note.textContent += ' · الذهب XAU/USD: سبوت من ' + (state.xauSpot.source || 'مصدر سبوت') + ' — آخر تحديث ' + fmtClock(state.xauSpot.at) +
+      (d != null && Math.abs(d) >= 3 ? ' — الفرق عن TradingView ' + (d > 0 ? '+' : '') + d + ' نقطة' : ' — مطابق لـ TradingView');
+  }
 }
+
+/* سعر الذهب السبوت من السيرفر (Swissquote/gold-api) + مقارنة TradingView */
+(function xauSpot() {
+  function tick() {
+    fetch('https://market-bot.sellysoly.workers.dev/spot/xau', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok || !isFinite(j.price)) return;
+        state.xauSpot = { price: j.price, at: j.at || Date.now(), source: j.source, tv: j.tv, diff: j.diff };
+        try { renderAll(); } catch (e) {}
+      })
+      .catch(function () {});
+  }
+  setTimeout(tick, 800);
+  setInterval(tick, 30000);
+})();
 
 function renderAll() {
   renderStatus();
