@@ -962,7 +962,7 @@ main { padding-bottom: 150px; }
 
 <main>
   <p class="disclaimer-top">أداة تحليل وقراءة سوق — مش توصية بشراء أو بيع، ومفيش ضمان ربح.</p>
-  <div class="tv-tape-wrap"><div class="tv-tape-label">أسعار تريدنج فيو مباشرة — فيد أوندا (XAUUSD · EURUSD · USDCAD · WTI) · مؤشر الدولار من TVC (مش على أوندا)</div><div class="tradingview-widget-container" id="tv-tape"><div class="tradingview-widget-container__widget"></div></div></div>
+  <div class="tv-tape-wrap"><div class="tv-tape-label">أسعار تريدنج فيو مباشرة — فيد أوندا (XAUUSD · BTCUSD · EURUSD · USDCAD · WTI)</div><div class="tradingview-widget-container" id="tv-tape"><div class="tradingview-widget-container__widget"></div></div></div>
   <a class="bot-link" href="https://t.me/tdaol_market_bot" target="_blank" rel="noopener">الإشعارات ومتابعة الصفقة على تيليجرام — @tdaol_market_bot</a>
 
   <section id="view-market" class="view">
@@ -3765,7 +3765,7 @@ function renderStatus() {
     'c-btc': 'BTC/USD · بيتكوين',
     'c-eth': 'ETH/USD · إيثيريوم'
   };
-  var DEC = { 'f-usdjpy': 3 };
+  var DEC = { 'f-usdjpy': 3, 'f-xau': 2, 'f-eurusd': 4, 'f-gbpusd': 4, 'f-usdcad': 4, 'c-btc': 2, 'c-eth': 2 };
   var box = null, body = null, stamp = null;
 
   function dec(id, v) {
@@ -3784,7 +3784,7 @@ function renderStatus() {
     box.style.cssText = 'margin:10px 0 14px;border:1px solid #1f2a37;border-radius:14px;background:#0d1420;overflow:hidden;font-family:inherit';
     box.innerHTML =
       '<div style="padding:9px 12px;background:#111c2b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
-        '<strong style="font-size:13px;color:#e6edf6">أسعار حية — Swissquote (فوركس/ذهب) و Kraken (كريبتو)</strong>' +
+        '<strong style="font-size:13px;color:#e6edf6">أسعار حية — السعر من Swissquote مؤقتًا (اكسنس مش متاح) · كريبتو من Kraken</strong>' +
         '<span id="live-book-stamp" style="font-size:11px;color:#7d8ea3">جارٍ التحميل…</span>' +
       '</div>' +
       '<div id="live-book-body" style="padding:6px 12px 10px;font-size:13px"></div>';
@@ -3800,20 +3800,30 @@ function renderStatus() {
     IDS.forEach(function (id) {
       var x = q && q[id];
       if (!x || !(Number(x.mid) > 0)) {
-        rows += '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #16202e;color:#8b9bb0">' +
-          '<span>' + (NAMES[id] || id) + '</span><span>—</span></div>';
+        rows += '<div style="padding:8px 0;border-bottom:1px solid #16202e;color:#8b9bb0">' +
+          '<div style="font-size:14px;font-weight:600;color:#dbe6f3">' + (NAMES[id] || id) + '</div>' +
+          '<div style="font-size:12px;color:#6b7d92">مش متاح دلوقتي</div></div>';
         return;
       }
       var bid = x.bid != null ? dec(id, x.bid) : '—';
       var ask = x.ask != null ? dec(id, x.ask) : '—';
       var sp = (x.bid != null && x.ask != null) ? (Number(x.ask) - Number(x.bid)) : null;
-      var spTxt = sp == null ? '' : (id.charAt(0) === 'c' ? (Math.round(sp * 100) / 100) : Math.round(sp * 100000) / 10);
-      rows += '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #16202e;gap:10px">' +
-        '<span style="color:#dbe6f3">' + (NAMES[id] || id) + '</span>' +
-        '<span style="font-variant-numeric:tabular-nums;color:#9fb3c8;white-space:nowrap">' +
-          'بيع <b style="color:#ff7a7a">' + bid + '</b> · شراء <b style="color:#57d38c">' + ask + '</b>' +
-          (spTxt !== '' ? ' <span style="color:#6b7d92;font-size:11px">(فرق ' + spTxt + ')</span>' : '') +
-        '</span></div>';
+      var spTxt = sp == null ? '—' : (id.charAt(0) === 'c' ? (Math.round(sp * 100) / 100) + ' دولار' : (Math.round(sp * Math.pow(10, DEC[id] != null ? DEC[id] : 4) * 10) / 10) + ' نقطة');
+      rows += '<div class="lb-row" style="padding:9px 0;border-bottom:1px solid #16202e">' +
+        '<div style="font-size:14px;font-weight:700;color:#e6edf6;margin-bottom:6px">' + (NAMES[id] || id) + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:3px">' +
+          '<span style="font-size:13px;color:#9fb3c8">بيع (BID)</span>' +
+          '<b dir="ltr" style="font-size:17px;font-weight:700;color:#ff7a7a;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:visible">' + bid + '</b>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:3px">' +
+          '<span style="font-size:13px;color:#9fb3c8">شراء (ASK)</span>' +
+          '<b dir="ltr" style="font-size:17px;font-weight:700;color:#57d38c;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:visible">' + ask + '</b>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">' +
+          '<span style="font-size:12px;color:#7d8ea3">الفرق (SPREAD)</span>' +
+          '<b dir="ltr" style="font-size:13px;color:#8b9bb0;font-variant-numeric:tabular-nums;white-space:nowrap">' + spTxt + '</b>' +
+        '</div>' +
+      '</div>';
     });
     body.innerHTML = rows;
     if (stamp) stamp.textContent = 'آخر تحديث ' + fmtClock(Date.now()) + ' · كل ١٠ ثواني';
@@ -5063,7 +5073,7 @@ if (freshBtn) {
 (function(){
   var host=document.getElementById('tv-tape');
   if(!host) return;
-  var cfg={"symbols":[{"proName":"OANDA:XAUUSD","title":"الذهب"},{"proName":"OANDA:BTCUSD","title":"بيتكوين"},{"proName":"OANDA:EURUSD","title":"يورو/دولار"},{"proName":"OANDA:USDCAD","title":"دولار/كندي"},{"proName":"TVC:DXY","title":"مؤشر الدولار"},{"proName":"OANDA:WTICOUSD","title":"النفط"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"compact","colorTheme":"dark","locale":"ar"};
+  var cfg={"symbols":[{"proName":"OANDA:XAUUSD","title":"الذهب"},{"proName":"OANDA:BTCUSD","title":"بيتكوين"},{"proName":"OANDA:EURUSD","title":"يورو/دولار"},{"proName":"OANDA:USDCAD","title":"دولار/كندي"},{"proName":"OANDA:WTICOUSD","title":"النفط"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"compact","colorTheme":"dark","locale":"ar"};
   var sc=document.createElement('script');
   sc.type='text/javascript';
   sc.async=true;
@@ -5270,7 +5280,6 @@ if (freshBtn) {
     'c-btc': 'OANDA:BTCUSD',
     'f-eurusd': 'OANDA:EURUSD',
     'f-usdcad': 'OANDA:USDCAD',
-    'f-dxy': 'TVC:DXY',
     'f-wti': 'OANDA:WTICOUSD'
   };
   function sym(id) { return MAP[id] || null; }
@@ -5288,7 +5297,7 @@ if (freshBtn) {
     var id = el.getAttribute('data-tv');
     var s = sym(id);
     el.setAttribute('data-tvm', '1');
-    if (!s) { el.innerHTML = '<div class="tv-src-note">مش متاح على أوندا</div>'; return; }
+    if (!s) { el.innerHTML = ''; return; }
     var box = document.createElement('div');
     box.className = 'tradingview-widget-container';
     box.style.height = '74px';
