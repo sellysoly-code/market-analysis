@@ -1546,6 +1546,7 @@ main { padding-bottom: 150px; }
     },
     // candles: [{o,h,l,c,v,t}]
     async candles(symbol, interval, limit, startTime) {
+      if (!symbol) return [];
       let lastErr = null;
       for (const host of BINANCE_HOSTS) {
         try {
