@@ -1015,6 +1015,7 @@ main { padding-bottom: 150px; }
       <button id="notify-btn" class="btn ghost small" type="button">تشغيل الإشعارات</button>
     </div>
     <p id="opps-time" class="hint opps-time"></p>
+    <div id="nearest-card" style="margin:10px 0 12px;padding:12px;border:1px solid #24334a;border-radius:14px;background:#0f1621;color:#dbe6f5;font-size:13.5px;line-height:1.8;direction:rtl;text-align:right">بيجيب أقرب صفقة…</div>
     <div id="opps-list" class="opps-list"></div>
     <h3 class="view-h">استراتيجيات بقواعد</h3>
     <div id="strategies" class="list"></div>
@@ -3784,7 +3785,7 @@ function renderStatus() {
     box.style.cssText = 'margin:10px 0 14px;border:1px solid #1f2a37;border-radius:14px;background:#0d1420;overflow:hidden;font-family:inherit';
     box.innerHTML =
       '<div style="padding:9px 12px;background:#111c2b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
-        '<strong style="font-size:13px;color:#e6edf6">أسعار حية — السعر من Swissquote مؤقتًا (اكسنس مش متاح) · كريبتو من Kraken</strong>' +
+        '<strong style="font-size:12.5px;color:#e6edf6">المصدر: Swissquote مؤقتًا (اكسنس مش متاح) · كريبتو Kraken</strong>' +
         '<span id="live-book-stamp" style="font-size:11px;color:#7d8ea3">جارٍ التحميل…</span>' +
       '</div>' +
       '<div id="live-book-body" style="padding:6px 12px 10px;font-size:13px"></div>';
@@ -6895,5 +6896,36 @@ if (freshBtn) {
 })();
 </script>
 
+<!-- v113: كارت أقرب صفقة -->
+<script>
+(function () {
+  var API = 'https://market-bot.sellysoly.workers.dev';
+  function paint(d) {
+    var el = document.getElementById('nearest-card');
+    if (!el) return;
+    if (!d || !d.ok) { el.textContent = 'أقرب صفقة: البيانات مش راجعة دلوقتي.'; return; }
+    var dir = d.dir === 'up' ? 'شراء' : d.dir === 'down' ? 'بيع' : '—';
+    var h = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">'
+      + '<b style="font-size:14px">🎯 أقرب صفقة: ' + (d.name || d.asset) + '</b>'
+      + '<span style="color:' + (d.cc >= 3 ? '#57d38c' : '#f0c060') + ';font-weight:700">' + d.cc + ' من ٥</span></div>';
+    h += '<div style="margin-top:4px">الاتجاه: <b>' + dir + '</b> · السعر <b dir="ltr">' + (d.price != null ? Number(d.price).toLocaleString('en-US', { maximumFractionDigits: 4 }) : '—') + '</b>'
+      + (d.entry != null ? ' · الدخول المقترح <b dir="ltr">' + Number(d.entry).toLocaleString('en-US', { maximumFractionDigits: 4 }) + '</b>' : '') + '</div>';
+    if (d.stop != null) h += '<div>لو اتأكدت: استوب <b dir="ltr">' + Number(d.stop).toLocaleString('en-US', { maximumFractionDigits: 4 }) + '</b>'
+      + (d.tps && d.tps.length ? ' · أهداف <span dir="ltr">' + d.tps.map(function (x) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: 4 }); }).join(' / ') + '</span>' : '')
+      + (d.rr ? ' · R:R 1:' + d.rr : '') + '</div>';
+    if (d.confirmed && d.confirmed.length) h += '<div style="color:#57d38c">✅ ' + d.confirmed.join(' · ') + '</div>';
+    if (d.missing && d.missing.length) h += '<div style="color:#f0c060">⏳ ناقص: ' + d.missing.join(' · ') + '</div>';
+    if (d.next) h += '<div style="margin-top:4px">👉 مستني: <b>' + d.next + '</b></div>';
+    el.innerHTML = h;
+  }
+  function tick() {
+    fetch(API + '/nearest.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(paint).catch(function () {});
+  }
+  setTimeout(tick, 1200);
+  setInterval(tick, 30000);
+})();
+</script>
 </body>
 </html>
