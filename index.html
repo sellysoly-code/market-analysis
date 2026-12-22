@@ -5865,9 +5865,9 @@ if (freshBtn) {
   function line(price, color, style, title, width) {
     if (!series || !isFinite(price)) return;
     // مانع تكدّس الأسعار على المحور: لو فيه خط قريب بنرسم الخط من غير لافتة
-    var near = labeled.some(function (p) { return Math.abs(p - price) / (price || 1) < 0.0035; });
-    if (!near && labeled.length < 7) labeled.push(price);
-    series.createPriceLine({ price: price, color: color, lineWidth: width || 1, lineStyle: style, axisLabelVisible: !near && labeled.length <= 7, title: near ? '' : title });
+    var near = labeled.some(function (p) { return Math.abs(p - price) / (price || 1) < 0.006; });
+    if (!near && labeled.length < 5) labeled.push(price);
+    series.createPriceLine({ price: price, color: color, lineWidth: width || 1, lineStyle: style, axisLabelVisible: !near && labeled.length <= 5, title: near ? '' : title });
   }
 
   function render() {
@@ -5927,15 +5927,17 @@ if (freshBtn) {
       if (lastL) line(lastL.l ? lastL.l : lastL.price, '#8FA3B8AA', 1, 'سيولة SSL');
     }
 
-    // ٥) سحب السيولة
+    // ٥) سحب السيولة — آخر ٣ بس عشان مايتكوّمش علامات فوق بعض
     if (L.sweep) {
       var levels = highs.slice(-6).map(function (p) { return p.price; }).concat(lows.slice(-6).map(function (p) { return p.price; }));
+      var sweeps = [];
       curBars.slice(-60).forEach(function (b) {
         levels.forEach(function (lv) {
-          if (b.h > lv && b.c < lv) marks.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#C98A8A', shape: 'arrowDown', text: 'سحب سيولة' });
-          if (b.l < lv && b.c > lv) marks.push({ time: Math.floor(b.t / 1000), position: 'belowBar', color: '#C98A8A', shape: 'arrowUp', text: 'سحب سيولة' });
+          if (b.h > lv && b.c < lv) sweeps.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#C98A8A', shape: 'arrowDown', text: 'سحب سيولة' });
+          if (b.l < lv && b.c > lv) sweeps.push({ time: Math.floor(b.t / 1000), position: 'belowBar', color: '#C98A8A', shape: 'arrowUp', text: 'سحب سيولة' });
         });
       });
+      sweeps.slice(-3).forEach(function (m) { marks.push(m); });
     }
 
     // ٦) EQH / EQL
