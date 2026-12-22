@@ -5927,17 +5927,15 @@ if (freshBtn) {
       if (lastL) line(lastL.l ? lastL.l : lastL.price, '#8FA3B8AA', 1, 'سيولة SSL');
     }
 
-    // ٥) سحب السيولة — آخر ٣ بس عشان مايتكوّمش علامات فوق بعض
+    // ٥) سحب السيولة
     if (L.sweep) {
       var levels = highs.slice(-6).map(function (p) { return p.price; }).concat(lows.slice(-6).map(function (p) { return p.price; }));
-      var sweeps = [];
       curBars.slice(-60).forEach(function (b) {
         levels.forEach(function (lv) {
-          if (b.h > lv && b.c < lv) sweeps.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#C98A8A', shape: 'arrowDown', text: 'سحب سيولة' });
-          if (b.l < lv && b.c > lv) sweeps.push({ time: Math.floor(b.t / 1000), position: 'belowBar', color: '#C98A8A', shape: 'arrowUp', text: 'سحب سيولة' });
+          if (b.h > lv && b.c < lv) marks.push({ time: Math.floor(b.t / 1000), position: 'aboveBar', color: '#C98A8A', shape: 'arrowDown', text: 'سحب سيولة' });
+          if (b.l < lv && b.c > lv) marks.push({ time: Math.floor(b.t / 1000), position: 'belowBar', color: '#C98A8A', shape: 'arrowUp', text: 'سحب سيولة' });
         });
       });
-      sweeps.slice(-3).forEach(function (m) { marks.push(m); });
     }
 
     // ٦) EQH / EQL
