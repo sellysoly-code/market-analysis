@@ -3339,7 +3339,20 @@ function fmtNum(v, d) {
   });
 }
 
-function fmtPrice(v) {
+function decOfAsset(a) {
+  a = String(a || '');
+  if (a === 'f-xau' || a === 'f-xag' || a === 'c-btc' || a === 'c-eth' || a === 'f-dxy' || a === 'f-wti' || a === 'f-brent') return 2;
+  if (a === 'f-usdjpy' || a === 'f-gbpjpy') return 3;
+  if (a.indexOf('i-') === 0) return 1;
+  if (a.indexOf('f-') === 0) return 5;
+  return null;
+}
+
+function fmtPrice(v, asset) {
+  if (asset) {
+    var dd = decOfAsset(asset);
+    if (dd != null) return fmtNum(v, dd);
+  }
   return fmtNum(v, decimalsFor(v));
 }
 
@@ -6908,10 +6921,10 @@ if (freshBtn) {
     var h = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">'
       + '<b style="font-size:14px">🎯 أقرب صفقة: ' + (d.name || d.asset) + '</b>'
       + '<span style="color:' + (d.cc >= 3 ? '#57d38c' : '#f0c060') + ';font-weight:700">' + d.cc + ' من ٥</span></div>';
-    h += '<div style="margin-top:4px">الاتجاه: <b>' + dir + '</b> · السعر <b dir="ltr">' + (d.price != null ? Number(d.price).toLocaleString('en-US', { maximumFractionDigits: 4 }) : '—') + '</b>'
-      + (d.entry != null ? ' · الدخول المقترح <b dir="ltr">' + Number(d.entry).toLocaleString('en-US', { maximumFractionDigits: 4 }) + '</b>' : '') + '</div>';
-    if (d.stop != null) h += '<div>لو اتأكدت: استوب <b dir="ltr">' + Number(d.stop).toLocaleString('en-US', { maximumFractionDigits: 4 }) + '</b>'
-      + (d.tps && d.tps.length ? ' · أهداف <span dir="ltr">' + d.tps.map(function (x) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: 4 }); }).join(' / ') + '</span>' : '')
+    h += '<div style="margin-top:4px">الاتجاه: <b>' + dir + '</b> · السعر <b dir="ltr">' + (d.price != null ? fmtPrice(Number(d.price), d.asset) : '—') + '</b>'
+      + (d.entry != null ? ' · الدخول المقترح <b dir="ltr">' + fmtPrice(Number(d.entry), d.asset) + '</b>' : '') + '</div>';
+    if (d.stop != null) h += '<div>لو اتأكدت: استوب <b dir="ltr">' + fmtPrice(Number(d.stop), d.asset) + '</b>'
+      + (d.tps && d.tps.length ? ' · أهداف <span dir="ltr">' + d.tps.map(function (x) { return fmtPrice(Number(x), d.asset); }).join(' / ') + '</span>' : '')
       + (d.rr ? ' · R:R 1:' + d.rr : '') + '</div>';
     if (d.confirmed && d.confirmed.length) h += '<div style="color:#57d38c">✅ ' + d.confirmed.join(' · ') + '</div>';
     if (d.missing && d.missing.length) h += '<div style="color:#f0c060">⏳ ناقص: ' + d.missing.join(' · ') + '</div>';
