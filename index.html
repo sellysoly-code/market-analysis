@@ -4580,6 +4580,7 @@ async function fetchBars(asset, tf, days) {
   const sym = asset.yf || asset.sym;
   const since = Date.now() - days * 24 * 3600 * 1000;
   const out = [];
+  if (!sym) return out;
   if (asset.prov === 'yahoo') {
     // ياهو بيرجّع أطول مدى متاح في طلب واحد (15 دقيقة = شهر، ساعة = 3 شهور)
     const rows = await window.TradeData.candlesFor(asset, tf, 2000);
